@@ -71,14 +71,18 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand navbar-dark ">
+    <nav class="navbar navbar-expand-lg navbar-dark ">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Lei dos 60 Dias · câncer de mama</span>
+    <span class="navbar-title">Lei dos 60 Dias</span>
     </a>
   </div>
-          <ul class="navbar-nav navbar-nav-scroll ms-auto">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
     <a class="nav-link" href="./index.html#como-ler">
  <span class="menu-text">Como ler</span></a>
@@ -96,7 +100,8 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Copiar link</span></a>
   </li>  
 </ul>
-            <div id="quarto-search" class="" title="Search"></div>
+              <div id="quarto-search" class="" title="Search"></div>
+          </div> <!-- /navcollapse -->
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -122,22 +127,28 @@ ul.task-list li input[type="checkbox"] {
 </div>
 
 <div class="p-controles">
-  <div class="chips" id="visoes" role="tablist" aria-label="Visões do mapa"></div>
-  <select id="sel-periodo" class="form-select" aria-label="Período do diagnóstico" style="width:auto"></select>
-  <input id="busca" class="form-control busca" type="search" list="busca-lista" placeholder="Buscar cidade, estado ou região" aria-label="Buscar cidade, estado ou região" autocomplete="off">
-  <datalist id="busca-lista"></datalist>
+  <div class="chips-wrap"><div class="chips" id="visoes" role="tablist" aria-label="Visões do mapa"></div></div>
+  <button type="button" class="btn-filtros" id="btn-filtros" aria-controls="filtros-painel" aria-expanded="false">Filtros</button>
+  <div class="filtros-painel" id="filtros-painel" aria-label="Filtros">
+    <div class="fp-topo"><b>Filtros</b><button type="button" class="fechar" id="fp-fechar" aria-label="Fechar">×</button></div>
+    <div class="fp-item"><span class="fp-rot">Mostrar por</span><div class="seg" id="sel-unidade" role="radiogroup" aria-label="Unidade do mapa"></div></div>
+    <label class="fp-item"><span class="fp-rot">Período</span><select id="sel-periodo" class="form-select"></select></label>
+    <label class="fp-item"><span class="fp-rot">Estado</span><select id="sel-uf" class="form-select"></select></label>
+    <label class="fp-item fp-busca"><span class="fp-rot">Buscar</span><input id="busca" class="form-control" type="search" list="busca-lista" placeholder="Cidade, estado ou região" autocomplete="off"></label>
+    <datalist id="busca-lista"></datalist>
+  </div>
 </div>
 
 <div class="mapa-wrap page-columns page-full" id="mapa-wrap">
   <div class="mapa-ctrl">
-    <button class="mapa-btn" id="z-mais" aria-label="Aproximar" title="Aproximar">+</button>
-    <button class="mapa-btn" id="z-menos" aria-label="Afastar" title="Afastar">−</button>
+    <button class="mapa-btn zb" id="z-mais" aria-label="Aproximar" title="Aproximar">+</button>
+    <button class="mapa-btn zb" id="z-menos" aria-label="Afastar" title="Afastar">−</button>
     <button class="mapa-btn" id="z-reset" aria-label="Voltar ao Brasil" title="Voltar ao Brasil">↺</button>
   </div>
-  <div class="mapa-uf"><select id="sel-uf" aria-label="Escolha um estado"></select></div>
-  <svg id="mapa" role="img" aria-label="Mapa de pontos dos municípios"></svg>
+  <svg id="mapa" role="img" aria-label="Mapa de pontos"></svg>
   <div class="dica" id="dica"></div>
-  <aside class="ficha" id="ficha" aria-label="Ficha do município"><button class="fechar" id="ficha-fechar" aria-label="Fechar">×</button><div id="ficha-corpo"></div></aside>
+  <div class="aviso-toque" id="aviso-toque">Use dois dedos para mover e dar zoom no mapa</div>
+  <aside class="ficha" id="ficha" aria-label="Ficha"><div class="puxador" id="puxador" aria-hidden="true"></div><button class="fechar" id="ficha-fechar" aria-label="Fechar">×</button><div id="ficha-corpo"></div></aside>
 </div>
 <div class="legenda" id="legenda"></div>
 
@@ -151,9 +162,11 @@ ul.task-list li input[type="checkbox"] {
       <li><b>O que é medido:</b> a % de mulheres que começaram o 1º tratamento do câncer de mama no SUS mais de 60 dias depois do diagnóstico (Lei 12.732/2012).</li>
       <li><b>1º tratamento:</b> só entra quem teve o remédio (quimio, terapia-alvo ou hormonioterapia) como 1º tratamento: antes da cirurgia ("prévia") ou com câncer já espalhado no diagnóstico (paliativa no estádio IV).</li>
       <li><b>Adjuvância fica de fora:</b> quando a cirurgia vem antes, a quimio é "adjuvante" e não mede a lei. Por isso este painel mostra 44%, e o indicador oficial (PAINEL-Oncologia), que mistura os dois casos, mostra 60%.</li>
-      <li><b>Pontos:</b> 1 ponto = 1 município (onde a mulher mora); o tamanho é o número de mulheres.</li>
-      <li><b>Cores:</b> azul = abaixo do Brasil; cinza-claro = perto do Brasil; laranja = acima. Na "Mudança no tempo", o centro é zero.</li>
-      <li><b>Ponto cinza vazado:</b> sem valor publicado (menos de 10 pacientes, ou valor protegido para não revelar grupos pequenos).</li>
+      <li><b>Pontos:</b> 1 ponto = 1 município (onde a mulher mora), ou 1 região de saúde em "Mostrar por: Região de saúde"; o tamanho é o número de mulheres.</li>
+      <li><b>Cores em 5 classes:</b> azul escuro = muito abaixo do Brasil; azul claro = abaixo; cinza = perto (dentro de poucos pontos do Brasil); laranja claro = acima; laranja escuro = muito acima. Os cortes aparecem na legenda. Na "Mudança no tempo", o centro é zero.</li>
+      <li><b>Taxa suavizada no mapa:</b> nos municípios, a cor usa a taxa suavizada (empirical Bayes), que puxa os municípios pequenos para perto da média do estado e evita cores extremas por acaso. A ficha e a tabela mostram a taxa bruta com o IC 95%. "Fora do município" e as regiões de saúde usam a taxa bruta.</li>
+      <li><b>Pontinho cinza:</b> município sem dados suficientes (menos de 10 pacientes, ou valor protegido para não revelar grupos pequenos). Só indica onde há municípios.</li>
+      <li><b>No celular:</b> role a página com um dedo; use dois dedos para mover e dar zoom no mapa; toque num ponto para abrir a ficha.</li>
       <li><b>Períodos:</b> ano do diagnóstico. "Mudança no tempo" compara 2014–18 com 2022–25. "Mortalidade" é por estado (taxa por 100 mil mulheres, padronizada por idade).</li>
       <li><b>Associação, não causa:</b> as diferenças mostram onde o atraso é maior, não por quê.</li>
     </ul>
