@@ -245,7 +245,7 @@ ul.task-list li input[type="checkbox"] {
     const ih = or.find(r => r.modelo === est.mod && r.termo === "idhm");
     if (ih) d.push({ t: "IDHM (por 0,1)", or: Math.pow(ih.or, 0.1), lo: Math.pow(ih.ic_inf, 0.1), hi: Math.pow(ih.ic_sup, 0.1) });
     const w = S.largura("g-or");
-    S.desenhar("g-or", Plot.plot({ width: w, height: 60 + d.length * 30, marginLeft: Math.min(320, w * 0.55), x: { type: "log", label: "OR (escala log)", grid: true, ticks: [0.5, 0.75, 1, 1.5, 2, 3] },
+    S.desenhar("g-or", Plot.plot({ width: w, height: 60 + d.length * 30, marginLeft: Math.min(320, w * 0.55), x: { type: "log", label: "OR (escala log)", grid: true, ticks: [0.5, 0.75, 1, 1.5, 2, 3], tickFormat: v => S.f2(v).replace(",00", "") },
       y: { domain: d.map(r => r.t), label: null },
       marks: [Plot.ruleX([1], { stroke: "#111" }), Plot.ruleY(d, { y: "t", x1: "lo", x2: "hi", stroke: r => r.lo > 1 ? S.LA : r.hi < 1 ? S.AZ : "#aaa", strokeWidth: 3 }),
         Plot.dot(d, { y: "t", x: "or", fill: r => r.lo > 1 ? S.LA : r.hi < 1 ? S.AZ : "#888", r: 6, tip: true, title: r => `${r.t}\nOR ${S.f2(r.or)} (IC 95%: ${S.f2(r.lo)}–${S.f2(r.hi)})` })] }));
