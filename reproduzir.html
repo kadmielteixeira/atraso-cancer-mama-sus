@@ -71,110 +71,32 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg navbar-dark ">
+    <nav class="navbar navbar-expand navbar-dark ">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Lei dos 60 Dias no câncer de mama</span>
+    <span class="navbar-title">Lei dos 60 Dias · câncer de mama</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-  <span class="navbar-toggler-icon"></span>
-</button>
-          <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
+          <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./index.html">
- <span class="menu-text">Início</span></a>
+    <a class="nav-link" href="./index.html#como-ler">
+ <span class="menu-text">Como ler</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./pergunta.html">
- <span class="menu-text">A pergunta</span></a>
+    <a class="nav-link" href="./analises.html">
+ <span class="menu-text">Análises</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./explorar.html">
- <span class="menu-text">Explorar o Brasil</span></a>
+    <a class="nav-link" href="./dados.html">
+ <span class="menu-text">Baixar dados</span></a>
   </li>  
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-resultados" role="button" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Resultados</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-resultados">    
-        <li>
-    <a class="dropdown-item" href="./tendencia.html">
- <span class="dropdown-text">Tendência e pandemia</span></a>
+  <li class="nav-item">
+    <a class="nav-link" href="./#copiar-link">
+ <span class="menu-text">Copiar link</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="./tempo.html">
- <span class="dropdown-text">Tempo até o tratamento</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./mortalidade.html">
- <span class="dropdown-text">Mortalidade</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./fatores.html">
- <span class="dropdown-text">Fatores associados</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./distancia.html">
- <span class="dropdown-text">Longe de casa</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./hospitais.html">
- <span class="dropdown-text">Hospitais</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./equidade.html">
- <span class="dropdown-text">Equidade</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-modelos" role="button" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Modelos</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-modelos">    
-        <li>
-    <a class="dropdown-item" href="./modelos.html">
- <span class="dropdown-text">O que os modelos aprenderam</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./predicao.html">
- <span class="dropdown-text">Predição</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./robustez.html">
- <span class="dropdown-text">Robustez</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./poshoc.html">
- <span class="dropdown-text">Pós-hoc (Andersen)</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sobre" role="button" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Sobre</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-sobre">    
-        <li>
-    <a class="dropdown-item" href="./metodos.html">
- <span class="dropdown-text">Métodos e limitações</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./dados.html">
- <span class="dropdown-text">Baixar os dados</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./reproduzir.html">
- <span class="dropdown-text">Reproduzir</span></a>
-  </li>  
-    </ul>
-  </li>
 </ul>
-              <div id="quarto-search" class="" title="Search"></div>
-          </div> <!-- /navcollapse -->
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -195,14 +117,6 @@ ul.task-list li input[type="checkbox"] {
 <h1 class="titulo">Refaça tudo do zero, a partir do DATASUS</h1>
 <div id="passos"></div>
 <p>Todo o processamento foi feito em <strong>R</strong>, com controle de versão (git), seeds fixas e pacotes registrados no <code>renv.lock</code>. Os dados brutos não estão no repositório (são grandes e já são públicos no DATASUS); o código baixa tudo do FTP oficial. A pasta local dos dados é indicada pela variável de ambiente <code>DATASUS_MAMA_DADOS</code>. Cada decisão metodológica, com data, motivo e impacto, está em <code>DECISOES.md</code>.</p>
-<div class="perguntas">
-<p><span class="ct">Perguntas para explorar</span></p>
-<ol type="1">
-<li>Abra o <code>DECISOES.md</code> no repositório e encontre a decisão que define o 1º tratamento pela finalidade SIGTAP. Qual foi o motivo?</li>
-<li>Por que fixar a seed é importante para refazer o bootstrap e a validação cruzada?</li>
-<li>Quais arquivos do repositório geram as tabelas deste site?</li>
-</ol>
-</div>
 <script>
 (function () {
   const passos = [
@@ -212,7 +126,7 @@ ul.task-list li input[type="checkbox"] {
     ["Análises descritivas e séries", "<code>R/03_analises.R</code> e <code>R/04_sarima_corrigido.R</code>: proporções, Kaplan-Meier, série temporal e contrafactual da pandemia."],
     ["Mortalidade", "<code>R/05_mortalidade.R</code>: taxas padronizadas por idade, joinpoint e análise ecológica."],
     ["Aprendizado de máquina", "Scripts <code>ml/01</code> a <code>ml/17</code>: CNES, distâncias, base de modelagem, modelos, avaliação, interpretação, agrupamento e pós-hoc."],
-    ["Tabelas do site", "<code>Rscript site/R/gerar_dados.R</code> (agregados com supressão) e <code>Rscript site/R/gerar_mapas.R</code> (malhas); depois, <code>quarto render site</code>."],
+    ["Tabelas do site", "<code>Rscript site/R/gerar_dados.R</code> (agregados com supressão), <code>Rscript site/R/gerar_mapas.R</code> (malhas) e <code>Rscript site/R/gerar_painel.R</code> (dados do painel); depois, <code>quarto render site</code>."],
     ["Conferir a proteção", "<code>Rscript site/R/auditoria.R</code> varre o repositório e confirma que não há n &lt; 10, identificadores individuais nem caminhos locais."]];
   document.getElementById("passos").innerHTML = '<div class="grid2">' + passos.map((p, i) =>
     `<div class="card"><span class="ct">${i + 1}. ${p[0]}</span><p>${p[1]}</p></div>`).join("") + "</div>" +
@@ -374,8 +288,8 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
-    <div class="nav-footer-left">Fonte: DATASUS (SIA/SUS, CNES, SIM) e IBGE · elaboração própria. Associação, não causalidade.</div>   
-    <div class="nav-footer-right">Código MIT · dados agregados CC BY 4.0</div>
+    <div class="nav-footer-left">Fonte: DATASUS (SIA/SUS, CNES, SIM) e IBGE · Associações, não causalidade · <a href="index.html#fontes">Fontes e método</a></div>   
+    <div class="nav-footer-right">Código MIT · dados agregados CC BY 4.0 · <a href="https://github.com/kadmielteixeira/atraso-cancer-mama-sus">GitHub</a></div>
   </div>
 </footer>
 

@@ -1,0 +1,638 @@
+cod_mun,cnes,nome_estab,n,pct
+110012,7068336,Hospital De Amor Amazonia,91,80.2
+110020,7068336,Hospital De Amor Amazonia,555,52.8
+110030,7068336,Hospital De Amor Amazonia,25,60
+120040,2001586,Fundhacre,376,41
+150080,2334321,Hospital Ophir Loyola,430,48.8
+150140,2334321,Hospital Ophir Loyola,1498,45.1
+150240,2334321,Hospital Ophir Loyola,118,57.6
+150330,2334321,Hospital Ophir Loyola,25,48
+170550,2600536,Hospital Regional De Araguaina,27,37
+172100,2786117,Hospital Geral De Palmas Dr Francisco Ayres,195,56.9
+210300,7891067,Hospital Macrorregional De Caxias Dr Everaldo f Aragao,67,49.3
+210530,2531348,Hospital Sao Rafael,367,64
+210750,2697696,Instituto Maranhense De Oncologia Aldenora Belo Imoab,65,16.9
+210750,2646536,Hospital De Oncologia Do Maranhao Dr Tarquinio Lopes Filho,24,54.2
+211120,2697696,Instituto Maranhense De Oncologia Aldenora Belo Imoab,91,34.1
+211120,2646536,Hospital De Oncologia Do Maranhao Dr Tarquinio Lopes Filho,34,35.3
+211130,2697696,Instituto Maranhense De Oncologia Aldenora Belo Imoab,2264,29.5
+220770,4009444,Mat Dr Marques Basto e Hosp Inf Dr Mirocles Veras,185,9.2
+221060,2726998,Associacao Piauiense De Combate Ao Cancer Alcenor Almeida,31,35.5
+221100,2726998,Associacao Piauiense De Combate Ao Cancer Alcenor Almeida,1053,30.7
+230020,3021114,Santa Casa De Misericordia De Sobral,20,50
+230030,2651394,Santa Casa De Misericordia De Fortaleza,29,41.4
+230260,3021114,Santa Casa De Misericordia De Sobral,40,45
+230270,2564211,Hospital Maternidade Sao Vicente De Paulo Hmsvp,29,65.5
+230280,2723220,Hospital Haroldo Juacaba,46,34.8
+230350,2723220,Hospital Haroldo Juacaba,44,50
+230350,2723190,Crio Centro Regional Integrado De Oncologia,36,36.1
+230370,2723220,Hospital Haroldo Juacaba,207,29.5
+230370,2723190,Crio Centro Regional Integrado De Oncologia,128,26.6
+230370,2611686,Hospital Cura Dars,36,38.9
+230410,2723220,Hospital Haroldo Juacaba,53,60.4
+230440,2723220,Hospital Haroldo Juacaba,2219,32.8
+230440,2723190,Crio Centro Regional Integrado De Oncologia,1975,30.6
+230440,2611686,Hospital Cura Dars,598,25.3
+230523,2723220,Hospital Haroldo Juacaba,37,45.9
+230523,2723190,Crio Centro Regional Integrado De Oncologia,29,51.7
+230540,2723220,Hospital Haroldo Juacaba,31,41.9
+230550,2564211,Hospital Maternidade Sao Vicente De Paulo Hmsvp,59,57.6
+230550,2723220,Hospital Haroldo Juacaba,30,40
+230640,2723220,Hospital Haroldo Juacaba,45,31.1
+230710,2564211,Hospital Maternidade Sao Vicente De Paulo Hmsvp,43,60.5
+230760,2723220,Hospital Haroldo Juacaba,34,38.2
+230765,2723220,Hospital Haroldo Juacaba,174,32.8
+230765,2723190,Crio Centro Regional Integrado De Oncologia,65,36.9
+230765,2611686,Hospital Cura Dars,24,45.8
+230770,2723190,Crio Centro Regional Integrado De Oncologia,54,22.2
+230770,2723220,Hospital Haroldo Juacaba,54,42.6
+230870,2723220,Hospital Haroldo Juacaba,34,35.3
+230960,2723220,Hospital Haroldo Juacaba,26,42.3
+230960,2723190,Crio Centro Regional Integrado De Oncologia,25,44
+230970,2723220,Hospital Haroldo Juacaba,49,42.9
+231130,2723220,Hospital Haroldo Juacaba,50,40
+231180,2723220,Hospital Haroldo Juacaba,44,36.4
+231240,2723220,Hospital Haroldo Juacaba,29,37.9
+231290,3021114,Santa Casa De Misericordia De Sobral,324,40.7
+231330,2723220,Hospital Haroldo Juacaba,47,29.8
+231340,3021114,Santa Casa De Misericordia De Sobral,38,60.5
+240010,2409194,Hospital Dr Luiz Antonio,28,64.3
+240020,2409194,Hospital Dr Luiz Antonio,56,26.8
+240200,2409194,Hospital Dr Luiz Antonio,147,40.1
+240310,2409194,Hospital Dr Luiz Antonio,79,32.9
+240570,2409194,Hospital Dr Luiz Antonio,29,41.4
+240800,2371707,Hospital Wilson Rosado,210,18.1
+240800,2410265,Centro De Oncologia e Hematologia De Mossoro Eireli,193,21.8
+240810,2409194,Hospital Dr Luiz Antonio,1677,25
+240810,2656930,Hospital Rio Grande,44,34.1
+241260,2409194,Hospital Dr Luiz Antonio,41,41.5
+250180,2399741,Hospital Napoleao Laureano Mantido Pela Fund Laureano,92,58.7
+250180,2399776,Hospital Sao Vicente De Paulo,53,66
+250370,2399741,Hospital Napoleao Laureano Mantido Pela Fund Laureano,48,52.1
+250400,2315793,Hospital Escola Da Fap,504,43.8
+250400,2676060,Hospital Universitario Alcides Carneiro,208,18.8
+250750,2399741,Hospital Napoleao Laureano Mantido Pela Fund Laureano,881,54.9
+251080,2605473,Complexo Hospitalar Dep Janduhy Carneiro,80,40
+251210,2399741,Hospital Napoleao Laureano Mantido Pela Fund Laureano,35,45.7
+251370,2399741,Hospital Napoleao Laureano Mantido Pela Fund Laureano,120,62.5
+251370,2399776,Hospital Sao Vicente De Paulo,56,64.3
+251620,2605473,Complexo Hospitalar Dep Janduhy Carneiro,54,40.7
+260005,0000582,Hospital De Cancer De Pernambuco,133,45.9
+260120,3369293,Hospital Memorial Arcoverde Ltda,110,30.9
+260170,0000582,Hospital De Cancer De Pernambuco,37,62.2
+260190,2427419,Hospital Regional Do Agreste Dr Waldemiro Ferreira,29,41.4
+260290,0000582,Hospital De Cancer De Pernambuco,182,47.3
+260290,0000434,Imip,57,33.3
+260345,0000582,Hospital De Cancer De Pernambuco,109,46.8
+260345,0000434,Imip,66,40.9
+260345,0000477,Hospital Oswaldo Cruz,40,52.5
+260400,0000582,Hospital De Cancer De Pernambuco,79,45.6
+260410,2427419,Hospital Regional Do Agreste Dr Waldemiro Ferreira,360,41.4
+260410,7498810,Hospital Mestre Vitalino,109,26.6
+260410,0000582,Hospital De Cancer De Pernambuco,26,42.3
+260520,0000582,Hospital De Cancer De Pernambuco,42,59.5
+260600,2639009,Casa De Saude Perpetuo Socorro,85,42.4
+260600,0000582,Hospital De Cancer De Pernambuco,44,27.3
+260600,0000434,Imip,31,41.9
+260620,0000582,Hospital De Cancer De Pernambuco,43,53.5
+260640,0000582,Hospital De Cancer De Pernambuco,32,43.8
+260680,0000582,Hospital De Cancer De Pernambuco,114,46.5
+260720,0000582,Hospital De Cancer De Pernambuco,58,41.4
+260790,0000582,Hospital De Cancer De Pernambuco,585,47.5
+260790,0000434,Imip,302,26.8
+260790,0000477,Hospital Oswaldo Cruz,123,47.2
+260890,0000582,Hospital De Cancer De Pernambuco,55,58.2
+260890,0000434,Imip,23,43.5
+260960,0000582,Hospital De Cancer De Pernambuco,461,46
+260960,0000434,Imip,111,25.2
+260960,0000477,Hospital Oswaldo Cruz,76,46.1
+261000,0000582,Hospital De Cancer De Pernambuco,35,51.4
+261060,0000582,Hospital De Cancer De Pernambuco,27,48.1
+261070,0000582,Hospital De Cancer De Pernambuco,371,45.6
+261070,0000434,Imip,110,26.4
+261070,0000477,Hospital Oswaldo Cruz,62,35.5
+261090,0000582,Hospital De Cancer De Pernambuco,55,45.5
+261110,9262407,Hospital Dom Tomas,350,22.6
+261110,2430711,Hospital Dom Malan,211,27
+261160,0000582,Hospital De Cancer De Pernambuco,1333,43.4
+261160,0000434,Imip,890,27.9
+261160,0000477,Hospital Oswaldo Cruz,428,38.1
+261180,0000582,Hospital De Cancer De Pernambuco,23,56.5
+261220,9262407,Hospital Dom Tomas,26,38.5
+261250,2427419,Hospital Regional Do Agreste Dr Waldemiro Ferreira,54,40.7
+261370,0000582,Hospital De Cancer De Pernambuco,73,45.2
+261390,0000582,Hospital De Cancer De Pernambuco,42,61.9
+261530,0000582,Hospital De Cancer De Pernambuco,38,47.4
+261630,0000582,Hospital De Cancer De Pernambuco,28,60.7
+261640,0000434,Imip,107,24.3
+261640,0000582,Hospital De Cancer De Pernambuco,71,53.5
+261640,0000477,Hospital Oswaldo Cruz,21,47.6
+270030,2005417,Chama,356,45.2
+270240,2005417,Chama,32,56.2
+270430,2007037,Santa Casa De Misericordia De Maceio,1219,42.7
+270630,2005417,Chama,72,62.5
+270930,2006197,Hospital Universitario Prof Alberto Antunes,48,68.8
+270930,2007037,Santa Casa De Misericordia De Maceio,26,38.5
+280030,2816210,Hospital Governador Joao Alves Filho,397,47.4
+280030,0002283,Hospital De Cirurgia,346,35.8
+280210,0002283,Hospital De Cirurgia,48,41.7
+280290,2816210,Hospital Governador Joao Alves Filho,43,32.6
+280350,2816210,Hospital Governador Joao Alves Filho,65,47.7
+280480,2816210,Hospital Governador Joao Alves Filho,93,36.6
+280480,0002283,Hospital De Cirurgia,88,45.5
+280670,2816210,Hospital Governador Joao Alves Filho,48,41.7
+280740,2816210,Hospital Governador Joao Alves Filho,27,51.9
+290070,0003786,Hospital Aristides Maltez,73,54.8
+290070,0003921,Cican,32,62.5
+290460,2402076,Complexo Hospitalar De Vitoria Da Conquista Chvc,28,35.7
+290570,0003786,Hospital Aristides Maltez,134,48.5
+290570,0003921,Cican,59,50.8
+290570,2802104,Hospital Santo Antonio,36,44.4
+290650,0003786,Hospital Aristides Maltez,27,63
+290650,0003921,Cican,22,50
+290750,0003786,Hospital Aristides Maltez,28,57.1
+291072,2301318,Hospital Municipal De Teixeira De Freitas,26,50
+291080,2601680,Hospital Dom Pedro De Alcantara,967,31.4
+291170,2402076,Complexo Hospitalar De Vitoria Da Conquista Chvc,46,23.9
+291460,0003786,Hospital Aristides Maltez,45,66.7
+291470,0003786,Hospital Aristides Maltez,22,54.5
+291750,0003786,Hospital Aristides Maltez,23,56.5
+291800,2772280,Hospital Calixto Midlej Filho,32,65.6
+291840,2430711,Hospital Dom Malan,83,38.6
+291840,2802104,Hospital Santo Antonio,80,52.5
+291840,9262407,Hospital Dom Tomas,60,35
+291920,0003786,Hospital Aristides Maltez,110,39.1
+291920,0003921,Cican,66,42.4
+291920,2802104,Hospital Santo Antonio,33,39.4
+292400,0003786,Hospital Aristides Maltez,33,63.6
+292530,2301318,Hospital Municipal De Teixeira De Freitas,54,68.5
+292740,0003786,Hospital Aristides Maltez,1542,49.4
+292740,0003921,Cican,1029,41.8
+292740,2802104,Hospital Santo Antonio,813,37.9
+292860,0003786,Hospital Aristides Maltez,26,57.7
+292870,2799286,Hospital Maternidade Luiz Argolo,80,37.5
+292920,0003921,Cican,42,42.9
+293010,0003786,Hospital Aristides Maltez,24,50
+293010,9262407,Hospital Dom Tomas,21,52.4
+293050,2601680,Hospital Dom Pedro De Alcantara,31,38.7
+293070,0003786,Hospital Aristides Maltez,44,50
+293070,2802104,Hospital Santo Antonio,44,47.7
+293135,2301318,Hospital Municipal De Teixeira De Freitas,117,53
+293290,0003786,Hospital Aristides Maltez,25,52
+293330,2402076,Complexo Hospitalar De Vitoria Da Conquista Chvc,323,35.9
+293330,2407205,Samur,145,57.9
+310400,2165058,Hospital Doutor Helio Angotti,156,59
+310620,2200457,Associacao Mario Penna,694,52.3
+310620,0027014,Santa Casa De Belo Horizonte,651,50.5
+310620,2695324,Hospital Da Baleia,534,46.8
+310670,2126494,Hospital Publico Regional Prefeito Osvaldo Rezende Franco,359,63.8
+310730,2149990,Hospital Santa Casa De Montes Claros,31,38.7
+310730,2219646,Hospital Dilson Godinho,30,36.7
+311330,2195453,Hospital Do Cancer De Muriae,60,23.3
+311530,2195453,Hospital Do Cancer De Muriae,56,44.6
+311550,2761092,Hospital Bom Pastor,27,51.9
+311800,2200457,Associacao Mario Penna,21,47.6
+311830,2200457,Associacao Mario Penna,42,64.3
+311830,2695324,Hospital Da Baleia,31,32.3
+311860,0027014,Santa Casa De Belo Horizonte,204,65.2
+311860,2200457,Associacao Mario Penna,201,64.7
+311860,0027049,Hosp Das Clinicas Da Univ Fed De Minas Gerais Ebserh,77,40.3
+312090,2148293,Hospital Imaculada Conceicao,94,39.4
+312980,2200457,Associacao Mario Penna,58,70.7
+312980,2695324,Hospital Da Baleia,34,67.6
+312980,0027014,Santa Casa De Belo Horizonte,23,56.5
+313115,2205440,Hospital Marcio Cunha,29,34.5
+313170,2215586,Hospital Nossa Senhora Das Dores,97,33
+313350,2159252,Hospital Sao Joao De Deus,36,52.8
+313380,2105780,Hospital Manoel Goncalves,61,45.9
+313420,2090236,Fundacao Pio Xii Barretos,117,41
+313620,2215586,Hospital Nossa Senhora Das Dores,72,41.7
+313670,2153025,Ascomcer Instituto De Prevencao e Tratamento Do Cancer,393,24.4
+313670,2153106,Instituto Oncologico Do Brasil,355,24.8
+314330,2219646,Hospital Dilson Godinho,331,39.3
+314390,2195453,Hospital Do Cancer De Muriae,232,22.4
+314460,2761092,Hospital Bom Pastor,24,41.7
+314480,2200457,Associacao Mario Penna,42,64.3
+314520,2159252,Hospital Sao Joao De Deus,68,38.2
+314700,9650105,Santa Casa De Misericordia De Patos De Minas,31,48.4
+314710,2105780,Hospital Manoel Goncalves,33,69.7
+314710,2159252,Hospital Sao Joao De Deus,29,48.3
+314790,2775999,Irmandade Da Santa Casa De Misericordia De Passos,213,9.4
+314800,2196972,Hospital Sao Lucas,62,29
+314800,9650105,Santa Casa De Misericordia De Patos De Minas,61,31.1
+314810,2209195,Hospital Santa Casa De Patrocinio,56,19.6
+314930,0027014,Santa Casa De Belo Horizonte,41,43.9
+315110,2195453,Hospital Do Cancer De Muriae,32,37.5
+315210,2111640,Hospital Nossa Senhora Das Dores,91,38.5
+315460,2695324,Hospital Da Baleia,135,59.3
+315460,2200457,Associacao Mario Penna,64,68.8
+315460,0027014,Santa Casa De Belo Horizonte,43,55.8
+315670,2695324,Hospital Da Baleia,35,60
+315780,2200457,Associacao Mario Penna,59,61
+315780,2695324,Hospital Da Baleia,49,71.4
+315780,0027014,Santa Casa De Belo Horizonte,43,46.5
+316040,2159252,Hospital Sao Joao De Deus,31,41.9
+316200,2761092,Hospital Bom Pastor,23,43.5
+316860,2184834,Hospital Bom Samaritano,125,21.6
+316860,2118661,Hospital Bom Samaritano,37,40.5
+317010,2165058,Hospital Doutor Helio Angotti,405,52.1
+317040,2090236,Fundacao Pio Xii Barretos,52,53.8
+317120,0026840,Complexo Hospitalar Sao Francisco,38,68.4
+317120,2200457,Associacao Mario Penna,32,65.6
+317130,2111640,Hospital Nossa Senhora Das Dores,40,67.5
+320130,0011738,Hospital Santa Rita De Cassia,321,21.8
+320130,0011746,Hospital Da Santa Casa De Misericordia De Vitoria,129,34.9
+320150,2448521,Hospital Sao Jose,179,39.7
+320240,0011738,Hospital Santa Rita De Cassia,132,24.2
+320320,2465833,Hospital Rio Doce,112,47.3
+320490,0011738,Hospital Santa Rita De Cassia,56,39.3
+320490,2465833,Hospital Rio Doce,54,64.8
+320500,0011738,Hospital Santa Rita De Cassia,447,24.2
+320500,0011746,Hospital Da Santa Casa De Misericordia De Vitoria,80,33.8
+320510,0011738,Hospital Santa Rita De Cassia,58,22.4
+320520,0011738,Hospital Santa Rita De Cassia,336,28.3
+320520,2494442,Hospital Evangelico De Vila Velha,157,45.2
+320530,0011738,Hospital Santa Rita De Cassia,357,32.8
+330010,0025186,h Foa Ecossistema Em Saude e Educacao Escola Medica,154,79.2
+330040,2280051,Santa Casa De Misericordia De Barra Mansa,258,46.5
+330045,2273462,Ms Inca Hospital Do Cancer Iii,233,55.8
+330045,2269899,Hospital Mario Kroeff,167,71.3
+330100,2287447,Hospital Escola Alvaro Alvim,549,54.1
+330100,2287285,Hospital Dr Beda,323,58.8
+330170,2273462,Ms Inca Hospital Do Cancer Iii,462,56.9
+330170,2269899,Hospital Mario Kroeff,448,72.8
+330170,2280167,Hospital Universitario Clementino Fraga Filho,33,36.4
+330190,2296241,Hospital Regional Darcy Vargas,211,71.6
+330190,0012505,Hospital Universitario Antonio Pedro,47,51.1
+330190,2273462,Ms Inca Hospital Do Cancer Iii,43,48.8
+330200,2273462,Ms Inca Hospital Do Cancer Iii,86,53.5
+330240,2287447,Hospital Escola Alvaro Alvim,90,68.9
+330250,2273462,Ms Inca Hospital Do Cancer Iii,134,56
+330250,2269899,Hospital Mario Kroeff,45,75.6
+330260,2280051,Santa Casa De Misericordia De Barra Mansa,51,70.6
+330270,2296241,Hospital Regional Darcy Vargas,159,70.4
+330270,0012505,Hospital Universitario Antonio Pedro,44,47.7
+330270,2273462,Ms Inca Hospital Do Cancer Iii,36,55.6
+330285,2273462,Ms Inca Hospital Do Cancer Iii,103,55.3
+330320,2273462,Ms Inca Hospital Do Cancer Iii,88,56.8
+330320,2269899,Hospital Mario Kroeff,51,64.7
+330330,0012505,Hospital Universitario Antonio Pedro,570,44.4
+330330,2273462,Ms Inca Hospital Do Cancer Iii,114,51.8
+330330,2296241,Hospital Regional Darcy Vargas,78,53.8
+330340,2292386,Hospital Sao Jose,249,83.9
+330350,2273462,Ms Inca Hospital Do Cancer Iii,413,59.6
+330350,2269899,Hospital Mario Kroeff,220,75.5
+330350,2280167,Hospital Universitario Clementino Fraga Filho,27,40.7
+330390,2275562,Hospital Alcides Carneiro,715,36.6
+330414,2273462,Ms Inca Hospital Do Cancer Iii,69,63.8
+330414,2269899,Hospital Mario Kroeff,54,77.8
+330420,2280051,Santa Casa De Misericordia De Barra Mansa,165,55.2
+330455,2273462,Ms Inca Hospital Do Cancer Iii,4162,59
+330455,2269899,Hospital Mario Kroeff,3223,70.4
+330455,2269384,Hospital Federal Do Andarai,374,81.6
+330490,2296241,Hospital Regional Darcy Vargas,652,76.7
+330490,0012505,Hospital Universitario Antonio Pedro,339,44
+330490,2273462,Ms Inca Hospital Do Cancer Iii,281,56.2
+330500,2287285,Hospital Dr Beda,33,48.5
+330510,2273462,Ms Inca Hospital Do Cancer Iii,299,50.8
+330510,2269899,Hospital Mario Kroeff,228,70.2
+330510,2269384,Hospital Federal Do Andarai,31,67.7
+330610,0025186,h Foa Ecossistema Em Saude e Educacao Escola Medica,98,67.3
+350160,2079798,Hospital Das Clinicas Da Unicamp De Campinas,142,45.8
+350160,2090236,Fundacao Pio Xii Barretos,24,54.2
+350210,2078775,Santa Casa De Aracatuba Hospital Sagrado Coracao De Jesus,38,50
+350210,2090236,Fundacao Pio Xii Barretos,31,41.9
+350210,7066376,Hospital De Amor Jales,27,63
+350280,2078775,Santa Casa De Aracatuba Hospital Sagrado Coracao De Jesus,282,36.9
+350280,2090236,Fundacao Pio Xii Barretos,54,50
+350320,2082527,Santa Casa De Araraquara,298,32.2
+350390,2080680,Hospital Das Clinicas Luzia De Pinho Melo,41,63.4
+350400,2083094,Hospital Regional De Assis,127,40.9
+350410,2079798,Hospital Das Clinicas Da Unicamp De Campinas,74,56.8
+350410,2704900,Hospital Universitario Sao Francisco Na Prov De Deus,71,63.4
+350450,2748223,Hospital Das Clinicas Da Faculdade De Medicina De Botucatu,109,28.4
+350520,2083086,Hospital Amaral Carvalho Jau,57,50.9
+350550,2090236,Fundacao Pio Xii Barretos,411,45.5
+350570,2078287,Centro De Referencia Da Saude Da Mulher,202,47
+350570,6123740,Instituto Do Cancer Do Estado De Sao Paulo,154,53.2
+350570,2688689,Santa Casa De Sao Paulo Hospital Central Sao Paulo,42,42.9
+350600,2790602,Hospital Estadual Bauru,480,37.7
+350635,2754843,Hospital Santo Amaro,58,56.9
+350650,2078775,Santa Casa De Aracatuba Hospital Sagrado Coracao De Jesus,104,36.5
+350650,7066376,Hospital De Amor Jales,70,71.4
+350700,2083086,Hospital Amaral Carvalho Jau,49,34.7
+350760,2704900,Hospital Universitario Sao Francisco Na Prov De Deus,104,48.1
+350760,2079798,Hospital Das Clinicas Da Unicamp De Campinas,53,50.9
+350850,2748029,Santa Casa De Sao Jose Campos,33,51.5
+350900,2078287,Centro De Referencia Da Saude Da Mulher,55,49.1
+350920,2078287,Centro De Referencia Da Saude Da Mulher,41,63.4
+350950,2082128,Hospital e Maternidade Celso Pierro,662,46.4
+350950,2079798,Hospital Das Clinicas Da Unicamp De Campinas,469,40.5
+351000,2083094,Hospital Regional De Assis,26,46.2
+351050,2085194,Hospital Sao Francisco De Assis,62,40.3
+351060,2078287,Centro De Referencia Da Saude Da Mulher,201,55.7
+351060,6123740,Instituto Do Cancer Do Estado De Sao Paulo,152,45.4
+351110,2089327,Hospital Padre Albino Catanduva,123,40.7
+351200,2090236,Fundacao Pio Xii Barretos,27,59.3
+351300,2078287,Centro De Referencia Da Saude Da Mulher,136,61
+351300,6123740,Instituto Do Cancer Do Estado De Sao Paulo,103,46.6
+351340,3126838,Hospital Regional Do Vale Do Paraiba,39,35.9
+351340,2748029,Santa Casa De Sao Jose Campos,36,61.1
+351350,2754843,Hospital Santo Amaro,88,56.8
+351380,2080273,Hospital Estadual Mario Covas De Santo Andre,124,83.1
+351380,6123740,Instituto Do Cancer Do Estado De Sao Paulo,124,53.2
+351380,2078287,Centro De Referencia Da Saude Da Mulher,109,63.3
+351410,2083086,Hospital Amaral Carvalho Jau,50,30
+351440,2755130,Hospital Domingos Leonardo Ceravolo Presidente Prudente,32,46.9
+351500,2078287,Centro De Referencia Da Saude Da Mulher,146,63.7
+351500,6123740,Instituto Do Cancer Do Estado De Sao Paulo,116,56.9
+351510,6123740,Instituto Do Cancer Do Estado De Sao Paulo,24,45.8
+351550,7066376,Hospital De Amor Jales,112,72.3
+351570,2080680,Hospital Das Clinicas Luzia De Pinho Melo,67,70.1
+351570,2078287,Centro De Referencia Da Saude Da Mulher,57,64.9
+351570,6123740,Instituto Do Cancer Do Estado De Sao Paulo,37,43.2
+351620,2705982,Santa Casa De Franca,394,28.2
+351630,2078287,Centro De Referencia Da Saude Da Mulher,61,62.3
+351630,6123740,Instituto Do Cancer Do Estado De Sao Paulo,54,50
+351640,2078287,Centro De Referencia Da Saude Da Mulher,78,55.1
+351640,6123740,Instituto Do Cancer Do Estado De Sao Paulo,54,38.9
+351740,2090236,Fundacao Pio Xii Barretos,77,55.8
+351840,2081644,Hospital Frei Galvao,73,32.9
+351840,2081512,Santa Casa De Misericordia De Guaratingueta,64,62.5
+351840,2748029,Santa Casa De Sao Jose Campos,44,47.7
+351870,2754843,Hospital Santo Amaro,287,57.1
+351880,2078287,Centro De Referencia Da Saude Da Mulher,541,56.4
+351880,6123740,Instituto Do Cancer Do Estado De Sao Paulo,397,60.2
+351880,2080680,Hospital Das Clinicas Luzia De Pinho Melo,127,58.3
+351907,2079798,Hospital Das Clinicas Da Unicamp De Campinas,232,42.7
+351970,2081695,Conjunto Hospitalar Sorocaba,50,68
+351970,2708779,Santa Casa De Sorocaba,23,43.5
+352050,2079798,Hospital Das Clinicas Da Unicamp De Campinas,173,40.5
+352140,2081458,Santa Casa De Limeira,25,56
+352210,2079720,Hospital Guilherme Alvaro Santos,29,58.6
+352210,6123740,Instituto Do Cancer Do Estado De Sao Paulo,24,45.8
+352220,2078287,Centro De Referencia Da Saude Da Mulher,77,57.1
+352220,6123740,Instituto Do Cancer Do Estado De Sao Paulo,55,38.2
+352230,2027186,Santa Casa De Misericordia De Itapeva,52,76.9
+352230,2081695,Conjunto Hospitalar Sorocaba,47,55.3
+352230,2083086,Hospital Amaral Carvalho Jau,34,64.7
+352240,2027186,Santa Casa De Misericordia De Itapeva,54,61.1
+352250,2078287,Centro De Referencia Da Saude Da Mulher,121,46.3
+352250,6123740,Instituto Do Cancer Do Estado De Sao Paulo,79,38
+352260,2096498,Hospital Municipal Dr Tabajara Ramos,53,69.8
+352260,2079798,Hospital Das Clinicas Da Unicamp De Campinas,41,41.5
+352270,2082527,Santa Casa De Araraquara,33,42.4
+352310,2080680,Hospital Das Clinicas Luzia De Pinho Melo,153,71.2
+352310,2078287,Centro De Referencia Da Saude Da Mulher,104,42.3
+352310,6123740,Instituto Do Cancer Do Estado De Sao Paulo,58,55.2
+352340,2786435,Hcsvp Hospital Sao Vicente,107,52.3
+352350,2748223,Hospital Das Clinicas Da Faculdade De Medicina De Botucatu,54,29.6
+352390,2083086,Hospital Amaral Carvalho Jau,169,68.6
+352390,2081695,Conjunto Hospitalar Sorocaba,34,70.6
+352390,2079798,Hospital Das Clinicas Da Unicamp De Campinas,21,47.6
+352430,2090236,Fundacao Pio Xii Barretos,35,31.4
+352480,7066376,Hospital De Amor Jales,98,53.1
+352500,2078287,Centro De Referencia Da Saude Da Mulher,62,54.8
+352500,6123740,Instituto Do Cancer Do Estado De Sao Paulo,39,56.4
+352530,2083086,Hospital Amaral Carvalho Jau,356,32.3
+352720,2748029,Santa Casa De Sao Jose Campos,29,51.7
+352720,2081512,Santa Casa De Misericordia De Guaratingueta,28,46.4
+352840,2081695,Conjunto Hospitalar Sorocaba,34,70.6
+352850,2078287,Centro De Referencia Da Saude Da Mulher,48,60.4
+352900,2083116,Santa Casa De Marilia,377,14.6
+352930,2082527,Santa Casa De Araraquara,73,45.2
+352940,2080273,Hospital Estadual Mario Covas De Santo Andre,127,89
+352940,6123740,Instituto Do Cancer Do Estado De Sao Paulo,118,49.2
+352940,2078287,Centro De Referencia Da Saude Da Mulher,66,53
+353060,2080680,Hospital Das Clinicas Luzia De Pinho Melo,413,60.8
+353060,2078287,Centro De Referencia Da Saude Da Mulher,64,48.4
+353060,6123740,Instituto Do Cancer Do Estado De Sao Paulo,52,36.5
+353110,2079720,Hospital Guilherme Alvaro Santos,64,34.4
+353340,2079798,Hospital Das Clinicas Da Unicamp De Campinas,61,39.3
+353390,2090236,Fundacao Pio Xii Barretos,79,51.9
+353440,6123740,Instituto Do Cancer Do Estado De Sao Paulo,423,51.5
+353440,2078287,Centro De Referencia Da Saude Da Mulher,319,48.9
+353440,2688689,Santa Casa De Sao Paulo Hospital Central Sao Paulo,59,37.3
+353470,4049020,Santa Casa De Ourinhos,150,23.3
+353550,2083094,Hospital Regional De Assis,37,32.4
+353730,2090236,Fundacao Pio Xii Barretos,42,52.4
+353790,2081695,Conjunto Hospitalar Sorocaba,27,63
+353800,3126838,Hospital Regional Do Vale Do Paraiba,134,38.1
+353870,2772310,Santa Casa De Piracicaba,262,39.3
+353880,2083086,Hospital Amaral Carvalho Jau,33,33.3
+353880,2748223,Hospital Das Clinicas Da Faculdade De Medicina De Botucatu,32,34.4
+353930,2083086,Hospital Amaral Carvalho Jau,49,34.7
+353980,2080680,Hospital Das Clinicas Luzia De Pinho Melo,70,67.1
+353980,2078287,Centro De Referencia Da Saude Da Mulher,52,57.7
+354070,2090236,Fundacao Pio Xii Barretos,76,40.8
+354100,2079720,Hospital Guilherme Alvaro Santos,309,36.9
+354140,2755130,Hospital Domingos Leonardo Ceravolo Presidente Prudente,140,40
+354140,2080532,Santa Casa Hosp Dr Aristoteles Oliveira Martins Pres Prudent,123,47.2
+354340,2080400,Hospital Imaculada Conceicao,464,37.1
+354340,2082187,Hospital Das Clinicas Faepa Ribeirao Preto,366,17.5
+354390,2082888,Santa Casa De Rio Claro,314,26.8
+354520,2083086,Hospital Amaral Carvalho Jau,98,70.4
+354520,2081695,Conjunto Hospitalar Sorocaba,48,56.2
+354530,2081695,Conjunto Hospitalar Sorocaba,39,69.2
+354580,2079798,Hospital Das Clinicas Da Unicamp De Campinas,185,44.3
+354730,2078287,Centro De Referencia Da Saude Da Mulher,66,48.5
+354730,6123740,Instituto Do Cancer Do Estado De Sao Paulo,59,50.8
+354780,2080273,Hospital Estadual Mario Covas De Santo Andre,198,83.8
+354780,6123740,Instituto Do Cancer Do Estado De Sao Paulo,135,43.7
+354780,2025361,Hospital De Cancer De Sao Bernardo Do Campo Padre Anchieta,108,79.6
+354800,2079798,Hospital Das Clinicas Da Unicamp De Campinas,22,50
+354850,2025752,Santa Casa De Santos,109,52.3
+354850,2079720,Hospital Guilherme Alvaro Santos,77,67.5
+354870,2025361,Hospital De Cancer De Sao Bernardo Do Campo Padre Anchieta,844,42.8
+354870,6123740,Instituto Do Cancer Do Estado De Sao Paulo,62,53.2
+354870,2078287,Centro De Referencia Da Saude Da Mulher,34,52.9
+354880,2080125,Instituto Do Cancer Arnaldo Vieira De Carvalho,91,42.9
+354940,2705982,Santa Casa De Franca,46,41.3
+354940,2090236,Fundacao Pio Xii Barretos,34,35.3
+354970,2079798,Hospital Das Clinicas Da Unicamp De Campinas,31,51.6
+354980,2798298,Santa Casa De Misericordia De Sao Jose Do Rio Preto,578,56.7
+354980,2077396,Hospital De Base De Sao Jose Do Rio Preto,213,21.6
+355030,2078287,Centro De Referencia Da Saude Da Mulher,4837,52.9
+355030,6123740,Instituto Do Cancer Do Estado De Sao Paulo,3537,46.5
+355030,2077590,Ibcc,3017,54.4
+355040,2772310,Santa Casa De Piracicaba,31,48.4
+355060,2081695,Conjunto Hospitalar Sorocaba,54,68.5
+355100,2079720,Hospital Guilherme Alvaro Santos,265,36.6
+355100,2025752,Santa Casa De Santos,35,51.4
+355170,2082187,Hospital Das Clinicas Faepa Ribeirao Preto,104,12.5
+355190,2090236,Fundacao Pio Xii Barretos,25,56
+355210,2079798,Hospital Das Clinicas Da Unicamp De Campinas,26,50
+355220,2081695,Conjunto Hospitalar Sorocaba,539,61.4
+355220,2708779,Santa Casa De Sorocaba,434,29
+355240,2079798,Hospital Das Clinicas Da Unicamp De Campinas,276,42
+355250,2080680,Hospital Das Clinicas Luzia De Pinho Melo,180,65.6
+355250,2078287,Centro De Referencia Da Saude Da Mulher,62,61.3
+355250,6123740,Instituto Do Cancer Do Estado De Sao Paulo,51,52.9
+355280,2078287,Centro De Referencia Da Saude Da Mulher,138,63
+355280,6123740,Instituto Do Cancer Do Estado De Sao Paulo,132,45.5
+355400,2083086,Hospital Amaral Carvalho Jau,98,61.2
+355400,2081695,Conjunto Hospitalar Sorocaba,40,67.5
+355410,3126838,Hospital Regional Do Vale Do Paraiba,385,42.1
+355410,2748029,Santa Casa De Sao Jose Campos,72,52.8
+355500,2083086,Hospital Amaral Carvalho Jau,48,39.6
+355645,2078287,Centro De Referencia Da Saude Da Mulher,27,44.4
+355700,2081695,Conjunto Hospitalar Sorocaba,87,57.5
+355710,2077396,Hospital De Base De Sao Jose Do Rio Preto,117,25.6
+410040,0013846,Hospital Do Rocio,66,24.2
+410080,2577623,Hcl Hospital Do Cancer De Londrina,21,52.4
+410180,0013846,Hospital Do Rocio,94,30.9
+410180,0015644,Hospital Erasto Gaertner,69,20.3
+410420,0013846,Hospital Do Rocio,108,20.4
+410480,2737434,Ceonc,458,4.1
+410550,2586169,Hospital Do Cancer De Maringa,52,25
+410580,0013633,Hospital Angelina Caron,199,8
+410580,0015644,Hospital Erasto Gaertner,65,29.2
+410580,0015245,Hospital Universitario Evangelico Mackenzie,43,30.2
+410690,0015644,Hospital Erasto Gaertner,1534,17.3
+410690,3075516,Hospital Sao Vicente,547,27.6
+410690,0015245,Hospital Universitario Evangelico Mackenzie,427,41.9
+410765,0015644,Hospital Erasto Gaertner,95,18.9
+410765,0015245,Hospital Universitario Evangelico Mackenzie,24,50
+410800,2577623,Hcl Hospital Do Cancer De Londrina,23,52.2
+411370,2577623,Hcl Hospital Do Cancer De Londrina,787,48.2
+411480,2743469,Hospital Santa Rita,44,29.5
+411480,2586169,Hospital Do Cancer De Maringa,22,45.5
+411520,2743469,Hospital Santa Rita,386,16.8
+411820,0015644,Hospital Erasto Gaertner,208,24
+411840,2743469,Hospital Santa Rita,117,14.5
+411915,0015644,Hospital Erasto Gaertner,133,16.5
+411950,0015644,Hospital Erasto Gaertner,88,13.6
+412190,2577623,Hcl Hospital Do Cancer De Londrina,34,50
+412550,0015644,Hospital Erasto Gaertner,196,26
+412550,3075516,Hospital Sao Vicente,79,38
+412550,0013633,Hospital Angelina Caron,78,14.1
+412710,0013846,Hospital Do Rocio,40,32.5
+412770,2737434,Ceonc,149,9.4
+412770,2740338,Hospital Do Cancer De Cascavel Uopeccan,71,23.9
+412810,7845138,Uopeccan Filial Umuarama,100,27
+420195,2758164,Hospital Sao Jose,36,41.7
+420207,2758164,Hospital Sao Jose,24,41.7
+420240,2558254,Hospital Santo Antonio,438,52.3
+420280,2491710,Hospital Nossa Senhora Da Conceicao,40,37.5
+420320,2522691,Hospital e Maternidade Marieta Konder Bornhausen,120,46.7
+420390,2560771,Hospital Universitario Santa Terezinha,32,37.5
+420420,2537788,Hospital Regional Do Oeste,329,34
+420450,2306336,Hospital Sao Jose,29,51.7
+420540,0019445,Ceponsc,642,45.8
+420545,2758164,Hospital Sao Jose,48,27.1
+420650,2306336,Hospital Sao Jose,76,51.3
+420710,2522691,Hospital e Maternidade Marieta Konder Bornhausen,26,50
+420900,2560771,Hospital Universitario Santa Terezinha,59,18.6
+420940,2491710,Hospital Nossa Senhora Da Conceicao,82,31.7
+421010,2543044,Hospital Sao Braz,55,29.1
+421060,2306336,Hospital Sao Jose,35,28.6
+421170,2758164,Hospital Sao Jose,25,40
+421210,2537788,Hospital Regional Do Oeste,25,48
+421250,2522691,Hospital e Maternidade Marieta Konder Bornhausen,64,54.7
+421360,2543044,Hospital Sao Braz,63,27
+421480,2568713,Hospital Regional Alto Vale,89,34.8
+421480,2504332,Hospital e Maternidade Tereza Ramos,22,50
+421500,2521792,Hospital e Maternidade Sagrada Familia,30,56.7
+421580,2521792,Hospital e Maternidade Sagrada Familia,78,47.4
+421620,2436469,Hospital Municipal Sao Jose,66,57.6
+421660,0019445,Ceponsc,366,48.6
+421720,2537788,Hospital Regional Do Oeste,29,55.2
+421740,2306336,Hospital Sao Jose,29,41.4
+421770,2758164,Hospital Sao Jose,50,42
+421930,2560771,Hospital Universitario Santa Terezinha,77,36.4
+421950,2537788,Hospital Regional Do Oeste,56,51.8
+421970,2537788,Hospital Regional Do Oeste,35,48.6
+422000,2758164,Hospital Sao Jose,24,50
+430010,2244306,Hospital Universitario Santa Maria,33,51.5
+430040,2248190,Santa Casa De Uruguaiana,58,31
+430060,2237253,Irmandade Da Santa Casa De Misericordia De Porto Alegre,47,53.2
+430060,2262568,Hospital Sao Lucas Da Pucrs,43,27.9
+430060,2237601,Hospital De Clinicas,42,23.8
+430100,2252287,Hospital Bruno Born,36,30.6
+430220,2254611,Hospital Vida Saude,25,48
+430310,2237253,Irmandade Da Santa Casa De Misericordia De Porto Alegre,35,57.1
+430390,2232057,Hospital Regina Novo Hamburgo,78,62.8
+430460,2237601,Hospital De Clinicas,33,33.3
+430460,2262568,Hospital Sao Lucas Da Pucrs,28,46.4
+430466,2252694,Hospital Escola Da Ufpel,26,61.5
+430480,2241021,Hospital Tacchini,29,37.9
+430500,2261057,Hospital De Clinicas Ijui,24,50
+430510,2223538,Hospital Geral,341,32.6
+430600,2261057,Hospital De Clinicas Ijui,23,52.2
+430610,2263858,Hospital De Caridade Sao Vicente De Paulo,107,52.3
+430760,2232057,Hospital Regina Novo Hamburgo,43,58.1
+430850,2707918,Fundacao Hospitalar Santa Terezinha De Erechim,34,55.9
+430860,2241021,Hospital Tacchini,31,54.8
+430920,2237253,Irmandade Da Santa Casa De Misericordia De Porto Alegre,82,56.1
+430920,2237601,Hospital De Clinicas,66,16.7
+430920,2262568,Hospital Sao Lucas Da Pucrs,55,32.7
+430960,2254611,Hospital Vida Saude,48,47.9
+431120,2244306,Hospital Universitario Santa Maria,33,57.6
+431140,2252287,Hospital Bruno Born,75,25.3
+431180,2246929,Hospital De Clinicas,38,28.9
+431340,2232057,Hospital Regina Novo Hamburgo,304,68.4
+431390,2261057,Hospital De Clinicas Ijui,86,66.3
+431405,2227932,Hospital Bom Jesus,47,40.4
+431410,2246929,Hospital De Clinicas,257,28.8
+431410,2246988,Hospital Sao Vicente De Paulo,213,35.7
+431440,2252694,Hospital Escola Da Ufpel,395,42.5
+431490,2265052,Hospital Femina,583,13.7
+431490,2237571,Hospital Nossa Senhora Da Conceicao,447,12.8
+431490,2262568,Hospital Sao Lucas Da Pucrs,411,28.5
+431740,2244306,Hospital Universitario Santa Maria,37,45.9
+431750,2259907,Hospital Regional Das Missoes,85,38.8
+431750,2261057,Hospital De Clinicas Ijui,80,48.8
+431800,2259907,Hospital Regional Das Missoes,23,43.5
+431830,2248204,Santa Casa De Sao Gabriel,60,78.3
+431940,2244306,Hospital Universitario Santa Maria,28,42.9
+431960,2244306,Hospital Universitario Santa Maria,43,62.8
+432180,2254611,Hospital Vida Saude,61,44.3
+432190,2261057,Hospital De Clinicas Ijui,59,45.8
+432280,2241021,Hospital Tacchini,28,35.7
+432300,2237601,Hospital De Clinicas,69,23.2
+432300,2237253,Irmandade Da Santa Casa De Misericordia De Porto Alegre,57,40.4
+432300,2262568,Hospital Sao Lucas Da Pucrs,52,28.8
+500270,0009776,Hospital Do Cancer Dr Alfredo Abrao,876,43
+500270,0009717,Santa Casa,187,38.5
+500370,6201059,Hospital Cassems Unidade Dourados,98,61.2
+500660,6201059,Hospital Cassems Unidade Dourados,45,57.8
+500830,2756951,Hospital Nossa Senhora Auxiliadora,108,43.5
+510025,2090236,Fundacao Pio Xii Barretos,25,44
+510267,2396866,Santa Casa De Rondonopolis,25,60
+510340,2534444,Hospital De Cancer De Mato Grosso,511,44.6
+510340,2659107,Hospital Geral e Maternidade De Cuiaba,317,25.9
+510515,2534444,Hospital De Cancer De Mato Grosso,23,47.8
+510704,2396866,Santa Casa De Rondonopolis,42,47.6
+510704,2534444,Hospital De Cancer De Mato Grosso,26,53.8
+510760,2396866,Santa Casa De Rondonopolis,306,33.3
+510790,2795671,Hospital Santo Antonio,126,46.8
+510792,2795671,Hospital Santo Antonio,42,38.1
+510795,2534444,Hospital De Cancer De Mato Grosso,63,57.1
+510840,2534444,Hospital De Cancer De Mato Grosso,207,51.7
+510840,2659107,Hospital Geral e Maternidade De Cuiaba,110,27.3
+520025,2506815,Hospital De Cancer,53,69.8
+520025,0010456,Hospital De Base Do Distrito Federal,38,63.2
+520110,2442108,Hospital Evangelico Goiano Sa,367,20.4
+520140,2506815,Hospital De Cancer,505,55.2
+520450,2090236,Fundacao Pio Xii Barretos,64,39.1
+520510,2506815,Hospital De Cancer,51,49
+520549,0010456,Hospital De Base Do Distrito Federal,28,60.7
+520620,2506815,Hospital De Cancer,32,50
+520800,2506815,Hospital De Cancer,62,62.9
+520800,0010456,Hospital De Base Do Distrito Federal,36,63.9
+520870,2506815,Hospital De Cancer,1539,47.2
+520870,2338424,Hospital Das Clinicas,514,29.2
+521150,2090236,Fundacao Pio Xii Barretos,74,52.7
+521190,2506815,Hospital De Cancer,38,55.3
+521250,2506815,Hospital De Cancer,95,56.8
+521250,0010456,Hospital De Base Do Distrito Federal,65,58.5
+521310,2506815,Hospital De Cancer,34,64.7
+521760,0010456,Hospital De Base Do Distrito Federal,26,57.7
+521880,2090236,Fundacao Pio Xii Barretos,84,44
+522185,0010456,Hospital De Base Do Distrito Federal,78,66.7
+522185,0010510,Hospital Universitario De Brasilia,43,53.5
+530010,0010456,Hospital De Base Do Distrito Federal,1480,64.6
+530010,0010499,Hrt Hospital Regional De Taguatinga,758,67.9
+530040,0010456,Hospital De Base Do Distrito Federal,87,35.6
+530120,0010456,Hospital De Base Do Distrito Federal,57,56.1
+530120,0010510,Hospital Universitario De Brasilia,29,62.1
