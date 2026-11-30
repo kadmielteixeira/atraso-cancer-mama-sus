@@ -1,0 +1,36 @@
+---
+pagetitle: "Explorar o Brasil"
+---
+
+::: kicker
+Explorar o Brasil
+:::
+
+# Onde as mulheres esperam mais de 60 dias? {.titulo}
+
+```{=html}
+<div class="filtros">
+  <div id="c-nivel"></div><div id="c-periodo"></div><div id="c-tipo"></div><div id="c-fin"></div><div id="c-suave"></div>
+</div>
+<div id="g-mapa" class="grafico"></div>
+<p class="fonte">Cinza: menos de 10 pacientes, ou valor protegido para impedir a identificação de pequenos grupos. Azul: abaixo da média do Brasil no mesmo filtro; laranja: acima. Toque ou passe o mouse no mapa.</p>
+<div class="filtros"><div id="c-busca"></div></div>
+<div id="cartao"></div>
+<h2>Tabela</h2>
+<div id="t-tabela"></div>
+```
+
+A cor de cada estado ou município mostra a proporção de mulheres que começaram o primeiro tratamento sistêmico (quimioterapia, terapia-alvo ou hormonioterapia, prévia ou paliativa no estádio IV) **mais de 60 dias** depois do diagnóstico, pelo local onde moram. No Brasil, foram 44,2% entre 2009 e 2025, mas a variação é enorme: de 25,2% no Paraná a 72,8% no Amazonas. Nos municípios pequenos, a taxa bruta oscila muito por acaso; a **taxa suavizada** (empirical Bayes) puxa esses valores para perto da média do estado, na medida da incerteza. Municípios com menos de 10 pacientes, ou cujo valor permitiria descobrir um grupo pequeno, aparecem em cinza.
+
+::: perguntas
+[Perguntas para explorar]{.ct}
+
+1. Qual estado tem a maior proporção de atraso em 2022–2025? Ela subiu ou desceu em relação a 2009–2013?
+2. Procure o seu município (ou o mais próximo). Ele está acima ou abaixo da média do Brasil? E do seu estado?
+3. Troque o tipo de terapia para "Hormonioterapia". Em quantos estados mais da metade das mulheres esperou mais de 60 dias?
+4. Compare a taxa bruta e a suavizada de um município pequeno. Por que elas são diferentes?
+:::
+
+```{=html}
+<script src="js/explorar.js"></script>
+```

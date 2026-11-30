@@ -1,0 +1,103 @@
+---
+pagetitle: "Fatores associados"
+---
+
+::: kicker
+Resultados · resposta à pergunta
+:::
+
+# Fatores associados ao descumprimento da Lei dos 60 Dias {.titulo}
+
+```{=html}
+<div class="filtros"><div id="c-mod"></div><div id="c-grupo"></div></div>
+<div id="g-forest" class="grafico"></div>
+<p class="fonte">Odds ratios (OR) ajustadas com IC 95%, treino 2009–2018 (ajustadas também por UF, mês e ano do diagnóstico, não mostrados). "Fora do município": modelo sem a distância contínua (as duas variáveis andam juntas). Passe o mouse ou toque em um ponto para ler a explicação.</p>
+```
+
+::: grid2
+::: card
+[Como ler uma OR]{.ct}
+A **chance** (odds) é p ÷ (1 − p). Na hormonioterapia, 58,2% atrasam: chance = 0,582 ÷ 0,418 = **1,39**. Na quimio, 42,8%: chance = 0,428 ÷ 0,572 = **0,75**. A **OR** divide uma chance pela outra: 1,39 ÷ 0,75 = **1,86**. OR = 1: sem associação; > 1: mais chance de atraso; < 1: menos chance. Se o IC 95% cruza o 1, a associação é incerta.
+:::
+::: {.card .lar}
+[Cuidado: OR não é "risco X vezes maior"]{.ct}
+Quando o desfecho é frequente (aqui, 44%), a OR exagera o risco relativo. Na hormonioterapia, a OR bruta é 1,86, mas o risco é **1,36 vez** maior (0,582 ÷ 0,428). A OR **ajustada** (no gráfico, 1,94 no multinível) compara mulheres parecidas nos outros fatores.
+:::
+:::
+
+Os fatores do **serviço** têm as maiores associações: hospital sem habilitação oncológica (OR 2,57) e UNACON em comparação com CACON (OR 1,98). Na **paciente**, pesam a hormonioterapia (1,94), a doença metastática (paliativa no estádio IV, 1,30), a idade mais avançada e a raça/cor preta (1,20). No **território**, tratar fora do município de residência (1,22). O modelo **multinível** compara pacientes dentro do mesmo hospital; a **logística** compara na população toda. Tudo é associação: nenhuma OR prova que o fator causa o atraso.
+
+## Associações que mudaram no tempo
+
+```{=html}
+<div id="g-tempo" class="grafico"></div>
+<p class="fonte">Regressão logística (sem o ano), ajustada no treino (2009–2018) e reestimada no teste principal (2022–2025).</p>
+```
+
+::: perguntas
+[Perguntas para explorar]{.ct}
+
+1. Qual fator tem a maior OR? Ele é da paciente, do serviço ou do território?
+2. Troque de "Multinível" para "Logística". Qual OR muda mais? Por que comparar dentro do mesmo hospital pode mudar a associação?
+3. No gráfico do tempo, qual associação ficou mais forte em 2022–2025 e qual se inverteu?
+4. Por que a OR da hormonioterapia no gráfico (1,94) é diferente da OR do exemplo (1,86)?
+:::
+
+```{=html}
+<script>
+(async function () {
+  const S = window.S60;
+  const [or, fc, ot] = await Promise.all([S.carregar("or_modelo_A", ["or", "ic_inf", "ic_sup"]), S.carregar("fora_cadeia", ["or", "ic_inf", "ic_sup"]),
+    S.carregar("or_treino_vs_2022_25", ["or_treino", "or_2022_25", "razao"])]);
+  const LINHAS = [
+    ["Paciente", "tipoHormonioterapia", "Mulheres com hormonioterapia como 1º tratamento, comparadas às com quimio/terapia-alvo."],
+    ["Paciente", "finalidadePaliativa IV", "Doença já metastática no diagnóstico, comparada ao tratamento prévio à cirurgia."],
+    ["Paciente", "idade 70 vs 50", "Uma mulher de 70 anos comparada a uma de 50 (idade modelada como curva; sem IC)."],
+    ["Paciente", "idade 35 vs 50", "Uma mulher de 35 anos comparada a uma de 50 (sem IC)."],
+    ["Paciente", "estadio0-I", "Estádio inicial (0–I) comparado ao estádio III."],
+    ["Paciente", "estadioII", "Estádio II comparado ao estádio III."],
+    ["Paciente", "raca_corPreta", "Mulheres pretas comparadas às brancas."],
+    ["Paciente", "raca_corParda", "Mulheres pardas comparadas às brancas."],
+    ["Paciente", "raca_corNão informado", "Raça/cor em branco no registro, comparada à branca."],
+    ["Serviço", "habilitacaoOutros/sem habilitação", "Hospital sem habilitação de CACON/UNACON comparado a um CACON (centro completo de câncer)."],
+    ["Serviço", "habilitacaoUNACON", "UNACON (unidade para os cânceres mais comuns) comparada a CACON."],
+    ["Serviço", "habilitacaoComplexo hospitalar", "Complexo hospitalar comparado a CACON."],
+    ["Serviço", "naturezaPrivada sem fins lucrativos", "Hospital filantrópico (ex.: Santas Casas) comparado ao público."],
+    ["Serviço", "naturezaPrivada empresarial", "Hospital privado com fins lucrativos (atende pelo SUS) comparado ao público."],
+    ["Serviço", "volume p75 vs p50", "Hospital de volume alto (percentil 75) comparado ao volume mediano."],
+    ["Serviço", "volume p25 vs p50", "Hospital de volume baixo (percentil 25) comparado ao volume mediano."],
+    ["Território", "FORA", "Tratar fora do município onde mora, comparado a tratar no próprio município."]];
+  const est = { mod: "Multinível", grupo: "Todos" };
+  S.radio("c-mod", "Modelo", ["Multinível", "Logística"], est.mod, v => { est.mod = v; forest(); });
+  S.select("c-grupo", "Bloco", ["Todos", "Paciente", "Serviço", "Território"], est.grupo, v => { est.grupo = v; forest(); });
+  function forest() {
+    const fcM = est.mod === "Multinível" ? "multinivel_sem_distancia_nagq0" : "hospital_sem_distancia";
+    const d = LINHAS.filter(l => est.grupo === "Todos" || l[0] === est.grupo).map((l, i) => {
+      const r = l[1] === "FORA" ? fc.find(x => x.modelo === fcM) : or.find(x => x.modelo === est.mod && x.termo === l[1]);
+      return r ? { bloco: l[0], rot: l[1] === "FORA" ? "Fora do município de residência" : S.rot(l[1]), or: r.or, lo: r.ic_inf, hi: r.ic_sup, expl: l[2], i } : null; }).filter(Boolean);
+    const w = S.largura("g-forest");
+    const ordem = d.map(x => x.rot);
+    S.desenhar("g-forest", Plot.plot({ width: w, height: 70 + d.length * 30, marginLeft: Math.min(300, w * 0.5), marginRight: 50,
+      x: { type: "log", domain: [0.6, 4], label: "OR de começar depois de 60 dias (escala log) → mais atraso", grid: true, ticks: [0.75, 1, 1.5, 2, 3] },
+      y: { domain: ordem, label: null }, color: { domain: ["Paciente", "Serviço", "Território"], range: [S.AZ, S.LA, "#555"], legend: true },
+      marks: [Plot.ruleX([1], { stroke: "#111", strokeWidth: 1.5 }),
+        Plot.ruleY(d.filter(x => x.lo != null), { y: "rot", x1: "lo", x2: "hi", stroke: "bloco", strokeWidth: 3 }),
+        Plot.dot(d, { y: "rot", x: "or", fill: d => d.lo == null ? "white" : d.bloco, stroke: "bloco", strokeWidth: 2, r: 6 }),
+        Plot.text(d, { y: "rot", x: 4, text: d => S.f2(d.or), textAnchor: "end", dx: 44, fontWeight: "bold" }),
+        Plot.tip(d, Plot.pointer({ y: "rot", x: "or", title: r => `${r.rot}\nOR ${S.f2(r.or)}${r.lo != null ? " (IC 95%: " + S.f2(r.lo) + "–" + S.f2(r.hi) + ")" : ""}\n${r.expl}` }))] }));
+  }
+  function tempo() {
+    const ord = ["habilitacaoOutros/sem habilitação", "fora_municipio", "tipoHormonioterapia", "finalidadePaliativa IV", "raca_corPreta", "raca_corParda", "habilitacaoUNACON", "estadioIV"];
+    const d = ord.map(t => ot.find(x => x.termo === t)).filter(Boolean).map(r => ({ rot: S.rot(r.termo), a: r.or_treino, b: r.or_2022_25 }));
+    const long = d.flatMap(r => [{ rot: r.rot, p: "Treino 2009–2018", or: r.a }, { rot: r.rot, p: "2022–2025", or: r.b }]);
+    const w = S.largura("g-tempo");
+    S.desenhar("g-tempo", Plot.plot({ width: w, height: 70 + d.length * 32, marginLeft: Math.min(300, w * 0.5),
+      x: { type: "log", label: "OR (escala log)", grid: true, ticks: [0.5, 0.75, 1, 1.5, 2, 3, 5] }, y: { domain: d.map(r => r.rot), label: null },
+      color: { domain: ["Treino 2009–2018", "2022–2025"], range: [S.AZ, S.LA], legend: true },
+      marks: [Plot.ruleX([1], { stroke: "#111" }), Plot.link(d, { y1: "rot", y2: "rot", x1: "a", x2: "b", stroke: "#aaa", strokeWidth: 2, markerEnd: "arrow" }),
+        Plot.dot(long, { y: "rot", x: "or", fill: "p", r: 6, tip: true, title: r => `${r.rot}\n${r.p}: OR ${S.f2(r.or)}` })] }));
+  }
+  forest(); tempo(); window.addEventListener("resize", () => { forest(); tempo(); });
+})();
+</script>
+```

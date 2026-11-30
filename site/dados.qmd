@@ -1,0 +1,72 @@
+---
+pagetitle: "Baixar os dados"
+---
+
+::: kicker
+Dados abertos
+:::
+
+# Baixe as tabelas agregadas {.titulo}
+
+```{=html}
+<div id="t-arquivos"></div>
+```
+
+Todas as tabelas são **agregadas**: nenhuma linha corresponde a uma pessoa, e não há CNS, datas individuais ou microdados. Células com menos de 10 pacientes foram suprimidas, assim como as células em que a contagem de mulheres com ou sem atraso seria menor que 10, e foi aplicada **supressão complementar** para que nenhum valor suprimido possa ser recuperado por subtração de totais. Valores suprimidos aparecem vazios. Licença dos dados: **CC BY 4.0** (cite a fonte: DATASUS e este projeto). Código: **MIT**.
+
+## Dicionário das colunas mais usadas
+
+| Coluna | Significado |
+|---|---|
+| `nivel` | BR (Brasil), REG (região), UF, RS (região de saúde) |
+| `geo`, `nome`, `pai` | código, nome e nível acima (ex.: a região da UF) |
+| `periodo` | período do diagnóstico: Total, 2009–2013, 2014–2018, 2019–2021, 2022–2025 |
+| `tipo` | Todos, Quimio/terapia-alvo, Hormonioterapia |
+| `fin` | finalidade: Todos, Prévia, Paliativa estádio IV |
+| `var`, `cat` | variável de corte (raca = raça/cor; faixa = faixa etária) e a categoria |
+| `n` | número de mulheres (vazio = suprimido) |
+| `pct`, `ic_inf`, `ic_sup` | % que começou depois de 60 dias e IC 95% de Wilson |
+| `mediana` | mediana de dias entre o diagnóstico e o início |
+| `pct_eb` | % suavizada por empirical Bayes (municípios) |
+| `suprimido` | 1 se a célula foi suprimida por proteção |
+| `cod_mun` | código IBGE do município de residência (6 dígitos) |
+| `cnes` | código do estabelecimento no CNES (instituição) |
+| `or`, `or_inf`, `or_sup` | odds ratio e IC 95% (ranking: intercepto aleatório do multinível) |
+| `taxa_aj` | taxa estimada para uma paciente de perfil médio no hospital |
+
+::: perguntas
+[Perguntas para explorar]{.ct}
+
+1. Baixe `geo_resumo.csv` e calcule, numa planilha, a diferença entre 2009–2013 e 2022–2025 no seu estado.
+2. Em `municipios.csv`, quantos municípios do seu estado têm valor publicado? Por que os outros não aparecem?
+3. Em `hospitais.csv`, compare `pct_bruta` e `taxa_aj` de dois hospitais. Por que elas podem ordenar os hospitais de formas diferentes?
+:::
+
+```{=html}
+<script>
+(function () {
+  const S = window.S60;
+  const A = [
+    ["geo_resumo.csv", "Brasil, regiões, UFs e regiões de saúde × período × tipo × finalidade; e × raça/cor e faixa etária"],
+    ["municipios.csv", "Municípios de residência × período × tipo × finalidade (taxa bruta, IC 95% e suavizada)"],
+    ["municipios_nomes.csv", "Código e nome dos municípios (IBGE)"], ["serie_mensal.csv", "Série mensal e anual por Brasil, região e UF"],
+    ["sarima_contrafactual.csv", "Esperado sem pandemia (SARIMA corrigido), Brasil"], ["kaplan_meier.csv", "Curvas de Kaplan-Meier agregadas (meses)"],
+    ["mortalidade_taxas.csv", "Taxa de mortalidade padronizada por idade, Brasil, regiões e UFs"], ["mortalidade_apc.csv", "Joinpoint: variação anual por segmento"],
+    ["mortalidade_aapc.csv", "Joinpoint: variação anual média"], ["mortalidade_ecologico.csv", "Análise ecológica atraso × mortalidade"],
+    ["or_modelo_A.csv", "Odds ratios da logística e do multinível (modelo A)"], ["or_treino_vs_2022_25.csv", "ORs no treino e em 2022–2025"],
+    ["fora_cadeia.csv", "Fora do município: cadeia de modelos"], ["fora_faixas_distancia.csv", "Fora do município por faixa de distância"], ["fora_periodo.csv", "Fora do município por período"],
+    ["hospitais.csv", "Hospitais: taxa bruta, ranking ajustado (intercepto aleatório) e grupo"], ["hospitais_ano.csv", "Hospitais por ano (taxa bruta)"],
+    ["icc_mor.csv", "ICC e MOR do multinível"], ["clusters_grupos.csv", "Grupos de hospitais (PAM/Gower, k = 6)"], ["clusters_perfil.csv", "Perfil dos grupos de hospitais"],
+    ["or_condicional_vs_marginal.csv", "ORs condicionais (mesmo hospital) e marginais"], ["justica.csv", "Justiça dos modelos por subgrupo (teste 2022–2025)"],
+    ["desempenho_resumo.csv", "Desempenho dos modelos (todos os conjuntos)"], ["desempenho_bootstrap.csv", "Desempenho com IC 95% por bootstrap"],
+    ["desempenho_por_ano.csv", "Desempenho por ano do teste"], ["desempenho_geografico.csv", "Validação geográfica"],
+    ["validacao_adversarial.csv", "Validação adversarial (com o volume)"], ["validacao_adversarial_sem_volume.csv", "Validação adversarial (sem o volume)"],
+    ["shap_importancia.csv", "Importância SHAP (XGBoost)"], ["shap_dependencia.csv", "SHAP médio por faixa"], ["shap_principal_vs_mice.csv", "SHAP sem e com MICE"],
+    ["modelo_A_vs_B.csv", "Modelos A e B"], ["recalibracao.csv", "Recalibração do intercepto"], ["sensibilidades.csv", "Análises de sensibilidade"],
+    ["poshoc_desempenho.csv", "Pós-hoc: desempenho por bloco"], ["poshoc_variancia.csv", "Pós-hoc: variância entre hospitais explicada"], ["poshoc_or.csv", "Pós-hoc: ORs das novas variáveis"],
+    ["fluxograma.csv", "Contagens do fluxograma da coorte"]];
+  const ls = A.map(a => ({ a: a[0], d: a[1] }));
+  S.tabela("t-arquivos", ls, [{ k: "a", t: "Arquivo (CSV)", html: r => `<a href="dados/${r.a}" download>${r.a}</a>` }, { k: "d", t: "Conteúdo" }], { max: 40, ordem: null });
+})();
+</script>
+```

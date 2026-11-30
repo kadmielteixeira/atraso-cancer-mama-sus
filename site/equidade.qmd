@@ -1,0 +1,86 @@
+---
+pagetitle: "Equidade"
+---
+
+::: kicker
+Resultados
+:::
+
+# A desigualdade racial tem dois mecanismos {.titulo}
+
+```{=html}
+<div class="filtros"><div id="c-var"></div><div id="c-local"></div><div id="c-per"></div></div>
+<div id="g-grupos" class="grafico"></div>
+<p class="fonte">% de início depois de 60 dias por grupo, com IC 95%. Grupos pequenos ficam ocultos (dados protegidos). Raça/cor como registrada na APAC.</p>
+<h2>Dentro ou entre os hospitais?</h2>
+<div id="g-mec" class="grafico"></div>
+<p class="fonte">OR em relação a mulheres brancas, treino 2009–2018. Logística: compara na população toda. Multinível: compara mulheres atendidas no mesmo hospital.</p>
+<h2>Os modelos erram mais para quem?</h2>
+<div class="filtros"><div id="c-mod"></div></div>
+<div id="g-just" class="grafico"></div>
+<p class="fonte">Intercepto de calibração no teste 2022–2025: quanto mais positivo, mais o modelo <b>subestima</b> o risco de atraso daquele grupo. Indígenas: poucas pacientes no teste para concluir.</p>
+```
+
+Para as **mulheres pardas**, a OR cai de 1,18 para **1,04** quando se compara dentro do mesmo hospital: a desvantagem vem sobretudo de **onde** elas são atendidas (mais frequentemente em hospitais que atrasam mais), um mecanismo de **composição**. Para as **mulheres pretas**, a OR passa de 1,26 para **1,20**: a diferença **persiste dentro do serviço**, por processos que os dados públicos não mostram. Os modelos também erram de forma desigual: o XGBoost subestima mais o risco de pardas (+0,37) e pretas (+0,33) do que o de brancas (+0,23). Cada mecanismo pede uma ação diferente: entre os serviços (parda) e dentro deles (preta).
+
+::: perguntas
+[Perguntas para explorar]{.ct}
+
+1. Escolha a sua região. Em qual grupo de raça/cor a proporção de atraso é maior? A diferença existe em todos os períodos?
+2. Troque para "Faixa etária". O atraso aumenta com a idade em todas as regiões?
+3. No gráfico dos mecanismos, por que a OR das mulheres pardas quase chega a 1 no multinível e a das pretas não?
+4. No gráfico de justiça, qual modelo subestima menos o risco de mulheres pretas?
+:::
+
+```{=html}
+<script>
+(async function () {
+  const S = window.S60;
+  const [geo, ocm, ju] = await Promise.all([S.carregar("geo_resumo", ["n", "pct", "ic_inf", "ic_sup"]),
+    S.carregar("or_condicional_vs_marginal", ["or_condicional_mult", "or_logistica"]), S.carregar("justica", ["n", "cal_int", "auc"])]);
+  const locais = [{ v: "BR|BR", t: "Brasil" }].concat(S.REGIOES.map(r => ({ v: "REG|" + r, t: "Região " + r })),
+    Object.keys(S.UF_NOME).sort((a, b) => S.UF_NOME[a].localeCompare(S.UF_NOME[b], "pt-BR")).map(k => ({ v: "UF|" + k, t: S.UF_NOME[k] })));
+  const est = { var: "raca", local: "BR|BR", per: "Total", mod: "XGBoost" };
+  S.radio("c-var", "Comparar por", ["Raça/cor", "Faixa etária"], "Raça/cor", v => { est.var = v === "Raça/cor" ? "raca" : "faixa"; grupos(); });
+  S.select("c-local", "Local", locais, est.local, v => { est.local = v; grupos(); });
+  S.select("c-per", "Período", S.PERIODOS, est.per, v => { est.per = v; grupos(); });
+  const ORD = { raca: ["Branca", "Parda", "Preta", "Amarela", "Indígena", "Não informado"], faixa: ["<40", "40-49", "50-59", "60-69", "70+", "Ignorada"] };
+  function grupos() {
+    const [nv, g] = est.local.split("|");
+    const d = geo.filter(r => r.nivel === nv && r.geo === g && r.periodo === est.per && r.var === est.var);
+    const tot = geo.find(r => r.nivel === nv && r.geo === g && r.periodo === est.per && r.var === "Todos" && r.tipo === "Todos" && r.fin === "Todos");
+    const dom = ORD[est.var].filter(c => d.some(r => r.cat === c));
+    const w = S.largura("g-grupos");
+    S.desenhar("g-grupos", Plot.plot({ width: w, height: 60 + dom.length * 42, marginLeft: 110, x: { domain: [0, 90], label: "% depois de 60 dias", grid: true },
+      y: { domain: dom, label: null },
+      marks: [Plot.barX(d.filter(r => r.pct != null), { y: "cat", x: "pct", fill: r => r.cat === "Preta" || r.cat === "Parda" ? S.LA : S.AZ, fillOpacity: 0.85 }),
+        Plot.ruleY(d.filter(r => r.pct != null), { y: "cat", x1: "ic_inf", x2: "ic_sup", stroke: "#111" }),
+        Plot.text(d, { y: "cat", x: r => r.pct == null ? 2 : r.ic_sup, text: r => r.pct == null ? "protegido" : S.f1(r.pct) + "%", dx: r => r.pct == null ? 0 : 6, textAnchor: "start", fill: r => r.pct == null ? "#888" : "#111" }),
+        tot && tot.pct != null ? Plot.ruleX([tot.pct], { stroke: "#111", strokeDasharray: "4,3" }) : null,
+        Plot.tip(d, Plot.pointer({ y: "cat", x: r => r.pct == null ? 0 : r.pct, title: r => `${r.cat}: ${r.pct == null ? "protegido" : S.f1(r.pct) + "% (IC 95%: " + S.f1(r.ic_inf) + "–" + S.f1(r.ic_sup) + ")"}${r.n ? "\n" + S.f0(r.n) + " mulheres" : ""}` }))],
+      caption: tot && tot.pct != null ? `Tracejado: total do local (${S.f1(tot.pct)}%).` : "" }));
+  }
+  function mecanismos() {
+    const d = ocm.filter(r => r.variavel === "raca_cor" && (r.nivel === "Parda" || r.nivel === "Preta"))
+      .flatMap(r => [{ g: r.nivel, m: "Logística (população toda)", or: r.or_logistica }, { g: r.nivel, m: "Multinível (mesmo hospital)", or: r.or_condicional_mult }]);
+    const w = S.largura("g-mec");
+    S.desenhar("g-mec", Plot.plot({ width: w, height: 200, marginLeft: 70, x: { domain: [0.95, 1.35], label: "OR vs mulheres brancas", grid: true }, y: { domain: ["Parda", "Preta"], label: null },
+      color: { domain: ["Logística (população toda)", "Multinível (mesmo hospital)"], range: ["#9DB3D6", S.AZ], legend: true },
+      marks: [Plot.ruleX([1], { stroke: "#111" }), Plot.dot(d, { y: "g", x: "or", fill: "m", r: 8, tip: true, title: r => `${r.g} · ${r.m}\nOR ${S.f2(r.or)}` }),
+        Plot.text(d, { y: "g", x: "or", text: r => S.f2(r.or), dy: -14 })] }));
+  }
+  const mods = [...new Set(ju.map(r => r.modelo))];
+  S.select("c-mod", "Modelo", mods, est.mod, v => { est.mod = v; just(); });
+  function just() {
+    const d = ju.filter(r => r.variavel === "raca_cor" && r.modelo === est.mod && r.grupo !== "Indígena");
+    const w = S.largura("g-just");
+    S.desenhar("g-just", Plot.plot({ width: w, height: 60 + d.length * 38, marginLeft: 110, x: { label: "Intercepto de calibração (> 0: subestima o risco)", grid: true },
+      y: { domain: ORD.raca.filter(c => d.some(r => r.grupo === c)), label: null },
+      marks: [Plot.ruleX([0], { stroke: "#111" }), Plot.barX(d, { y: "grupo", x: "cal_int", fill: r => r.grupo === "Preta" || r.grupo === "Parda" ? S.LA : S.AZ, tip: true,
+        title: r => `${r.grupo} · ${r.modelo}\nintercepto ${S.f2(r.cal_int)} · AUC ${S.f3(r.auc)} · n ${S.f0(r.n)}` }),
+        Plot.text(d, { y: "grupo", x: "cal_int", text: r => S.f2(r.cal_int), dx: r => r.cal_int >= 0 ? 18 : -18 })] }));
+  }
+  grupos(); mecanismos(); just(); window.addEventListener("resize", () => { grupos(); mecanismos(); just(); });
+})();
+</script>
+```

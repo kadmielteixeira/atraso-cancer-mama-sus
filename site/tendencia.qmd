@@ -1,0 +1,66 @@
+---
+pagetitle: "Tendência e pandemia"
+---
+
+::: kicker
+Resultados
+:::
+
+# A pandemia reduziu o atraso em 2020; depois, ele ficou acima do esperado {.titulo}
+
+```{=html}
+<div class="filtros"><div id="c-local"></div><div id="c-media"></div></div>
+<div id="g-serie" class="grafico"></div>
+<p class="fonte">Proporção mensal de início depois de 60 dias, por mês do diagnóstico. Meses com grupos pequenos ficam em branco (dados protegidos). A faixa laranja (só para o Brasil) é o "esperado sem pandemia" do modelo SARIMA corrigido, treinado até fev/2020, com IC 95%.</p>
+<h2>Por ano</h2>
+<div id="g-ano" class="grafico"></div>
+```
+
+A linha azul mostra, mês a mês, a porcentagem de mulheres que começaram o tratamento depois de 60 dias. No Brasil, a tendência é de alta: de **41%** em 2009 para cerca de **50%** em 2022. Para estimar o efeito da pandemia, um modelo **SARIMA**, que aprende a tendência e o padrão de repetição ao longo do ano, foi treinado até fevereiro de 2020 e projetou como teria sido sem a pandemia. Entre março e dezembro de 2020 o atraso ficou cerca de **6 pontos abaixo** do esperado, provavelmente porque menos mulheres chegaram ao diagnóstico e o perfil mudou; de 2022 em diante, ficou **3 a 5 pontos acima**, com incerteza ampla. É uma associação temporal, não um efeito causal comprovado.
+
+::: perguntas
+[Perguntas para explorar]{.ct}
+
+1. Em que mês de 2020 o atraso no Brasil foi mais baixo? Ele ficou dentro ou fora da faixa do esperado?
+2. Escolha a sua região. A queda de 2020 também aparece? E a alta depois de 2022?
+3. Compare dois estados de regiões diferentes: qual teve a maior alta entre 2009 e 2024?
+4. Por que a média móvel de 12 meses ajuda a ler a série?
+:::
+
+```{=html}
+<script>
+(async function () {
+  const S = window.S60;
+  const [serie, cf] = await Promise.all([
+    S.carregar("serie_mensal", ["ano", "mes", "n", "pct", "ic_inf", "ic_sup"]),
+    S.carregar("sarima_contrafactual", ["observado", "previsto_sem_pandemia", "ic95_inf", "ic95_sup"])]);
+  cf.forEach(d => { d.data = new Date(d.mes_diag + "T00:00:00"); });
+  const locais = [{ v: "BR|BR", t: "Brasil" }].concat(S.REGIOES.map(r => ({ v: "REG|" + r, t: "Região " + r })),
+    Object.keys(S.UF_NOME).sort((a, b) => S.UF_NOME[a].localeCompare(S.UF_NOME[b], "pt-BR")).map(k => ({ v: "UF|" + k, t: S.UF_NOME[k] })));
+  const est = { local: "BR|BR", media: true };
+  S.select("c-local", "Local de residência", locais, est.local, v => { est.local = v; desenhar(); });
+  S.caixaSel("c-media", "Média móvel de 12 meses", est.media, v => { est.media = v; desenhar(); });
+  function desenhar() {
+    const [nv, g] = est.local.split("|");
+    const m = serie.filter(d => d.nivel === nv && d.geo === g && d.mes > 0).map(d => ({ data: new Date(d.ano, d.mes - 1, 1), pct: d.pct, n: d.n })).sort((a, b) => a.data - b.data);
+    m.forEach((d, i) => { const jan = m.slice(Math.max(0, i - 11), i + 1).filter(x => x.pct != null); d.mm = jan.length >= 9 && i >= 11 ? d3.mean(jan, x => x.pct) : null; });
+    const w = S.largura("g-serie"), br = est.local === "BR|BR";
+    const marks = [Plot.ruleY([50], { stroke: "#ddd" }), Plot.ruleX([new Date(2020, 2, 1)], { stroke: "#999", strokeDasharray: "4,3" }),
+      Plot.text([{ x: new Date(2020, 2, 1) }], { x: "x", frameAnchor: "top", text: () => "pandemia", dx: 4, textAnchor: "start", fill: "#666" })];
+    if (br) marks.push(Plot.areaY(cf, { x: "data", y1: d => 100 * d.ic95_inf, y2: d => 100 * d.ic95_sup, fill: S.LA, fillOpacity: 0.18 }),
+      Plot.line(cf, { x: "data", y: d => 100 * d.previsto_sem_pandemia, stroke: S.LA, strokeWidth: 2, strokeDasharray: "6,4" }));
+    marks.push(Plot.line(m, { x: "data", y: "pct", stroke: S.AZ, strokeWidth: est.media ? 1 : 1.8, strokeOpacity: est.media ? 0.45 : 1 }));
+    if (est.media) marks.push(Plot.line(m, { x: "data", y: "mm", stroke: S.AZ, strokeWidth: 3 }));
+    marks.push(Plot.tip(m, Plot.pointerX({ x: "data", y: "pct", title: d => `${d3.timeFormat("%m/%Y")(d.data)}\n${d.pct == null ? "protegido" : S.f1(d.pct) + "% depois de 60 dias"}${d.n ? "\n" + S.f0(d.n) + " mulheres" : ""}` })));
+    S.desenhar("g-serie", Plot.plot({ width: w, height: Math.min(420, w * 0.62), y: { label: "% depois de 60 dias", grid: true, domain: br ? [25, 65] : undefined },
+      x: { label: "Mês do diagnóstico" }, marks }));
+    const a = serie.filter(d => d.nivel === nv && d.geo === g && d.mes === 0).sort((x, y) => x.ano - y.ano);
+    S.desenhar("g-ano", Plot.plot({ width: w, height: 260, y: { label: "% depois de 60 dias", grid: true }, x: { label: null, tickFormat: d => String(d), type: "band" },
+      marks: [Plot.barY(a, { x: "ano", y: "pct", fill: d => d.ano >= 2020 && d.ano <= 2021 ? S.LA : S.AZ, tip: true,
+        title: d => `${d.ano}: ${d.pct == null ? "protegido" : S.f1(d.pct) + "% (IC 95%: " + S.f1(d.ic_inf) + "–" + S.f1(d.ic_sup) + ")"}\n${S.f0(d.n)} mulheres` }),
+        Plot.ruleY([0])] }));
+  }
+  desenhar(); window.addEventListener("resize", desenhar);
+})();
+</script>
+```

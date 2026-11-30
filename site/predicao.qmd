@@ -1,0 +1,60 @@
+---
+pagetitle: "Predição"
+---
+
+::: kicker
+Modelos
+:::
+
+# Dá para prever o atraso no dia do diagnóstico? {.titulo}
+
+```{=html}
+<div class="filtros"><div id="c-teste"></div></div>
+<div id="g-ab" class="grafico"></div>
+<p class="fonte">Modelo B: só o que se sabe da paciente no diagnóstico (antes de escolher o hospital). Modelo A: + hospital e território. B+ (pós-hoc, pré-registrado): B + taxa histórica de atraso da região de saúde. AUC no teste escolhido.</p>
+<h2>Calibração: o modelo erra o nível do risco?</h2>
+<div id="g-cal" class="grafico"></div>
+<p class="fonte">Brier antes e depois de recalibrar só o intercepto (mover todas as previsões para cima ou para baixo, sem mudar a ordem). 0,25 = dizer "50%" para todas as mulheres.</p>
+```
+
+O **modelo B** usa só o que se sabe no dia do diagnóstico (idade, raça/cor, estádio, tipo de tratamento e onde a mulher mora) e chega a uma AUC de **0,58–0,60** no teste 2022–2025; o **modelo A**, que conhece o hospital e o território, chega a **0,60–0,64**. Acrescentar o histórico de atraso da **região de saúde** (B+) eleva o B para **0,66**. Nos anos futuros, os modelos erram o **nível** do risco: a logística previa, em média, 62% de atraso para 2022–2025, quando o real foi 49%, e o Brier (0,259) ficou pior que o de um "chute de 50%". Recalibrar só o intercepto corrige quase todo esse erro (Brier **0,243**). A mensagem é a mesma das outras páginas: o atraso nasce no sistema, e sem saber o hospital prever é ainda mais difícil.
+
+::: perguntas
+[Perguntas para explorar]{.ct}
+
+1. Em qual teste a diferença entre A e B é maior? Em qual algoritmo?
+2. Quanto a região de saúde (B+) acrescenta ao modelo B no teste principal?
+3. No gráfico de calibração, qual modelo ganha mais com a recalibração? Por que ele errava tanto antes?
+4. Um modelo com AUC 0,66 serviria para decidir o atendimento de uma paciente? Por quê?
+:::
+
+```{=html}
+<script>
+(async function () {
+  const S = window.S60;
+  const [ab, ph, rc] = await Promise.all([S.carregar("modelo_A_vs_B", ["A_auc", "B_auc", "A_brier", "B_brier"]),
+    S.carregar("poshoc_desempenho", ["auc", "auc_ic_inf", "auc_ic_sup"]), S.carregar("recalibracao", ["brier_original", "brier_recalibrado", "cal_int_original", "prev_obs", "prev_prevista"])]);
+  const TESTES = [{ v: "2022", t: "2022–2025 (principal)", p: "t2022_25" }, { v: "2020", t: "2020–2021", p: "t2020_21" }, { v: "2019", t: "2019", p: "t2019" }];
+  const est = { teste: "2022" };
+  S.select("c-teste", "Teste", TESTES.map(t => ({ v: t.v, t: t.t })), est.teste, v => { est.teste = v; tudo(); });
+  function tudo() {
+    const T = TESTES.find(t => t.v === est.teste);
+    const ab_ = ab.filter(r => String(r.teste).startsWith(est.teste));
+    const d = ab_.flatMap(r => [{ m: r.modelo, k: "B (diagnóstico)", auc: r.B_auc }, { m: r.modelo, k: "A (+ hospital e território)", auc: r.A_auc }]);
+    ph.filter(r => r.teste === T.p && r.etapa === "B2").forEach(r => d.push({ m: r.algoritmo === "glm" ? "Logística" : "XGBoost", k: "B+ (+ região de saúde)", auc: r.auc }));
+    const mods = [...new Set(d.map(r => r.m))];
+    const w = S.largura("g-ab");
+    S.desenhar("g-ab", Plot.plot({ width: w, height: 60 + mods.length * 52, marginLeft: 110, x: { domain: [0.5, 0.72], label: "AUC", grid: true }, y: { domain: mods, label: null },
+      color: { domain: ["B (diagnóstico)", "A (+ hospital e território)", "B+ (+ região de saúde)"], range: ["#9DB3D6", S.AZ, S.LA], legend: true },
+      marks: [Plot.ruleX([0.5], { stroke: "#999", strokeDasharray: "4,3" }), Plot.dot(d, { y: "m", x: "auc", fill: "k", r: 7, tip: true, title: r => `${r.m} · ${r.k}\nAUC ${S.f3(r.auc)}` })] }));
+    const c = rc.filter(r => r.teste === T.p).flatMap(r => [{ m: r.modelo, k: "Original", b: r.brier_original, po: r.prev_obs, pp: r.prev_prevista }, { m: r.modelo, k: "Recalibrado", b: r.brier_recalibrado, po: r.prev_obs, pp: r.prev_prevista }]);
+    const mods2 = [...new Set(c.map(r => r.m))];
+    S.desenhar("g-cal", Plot.plot({ width: w, height: 60 + mods2.length * 44, marginLeft: 110, x: { domain: [0.215, 0.265], label: "Brier (menor é melhor)", grid: true }, y: { domain: mods2, label: null },
+      color: { domain: ["Original", "Recalibrado"], range: ["#bbb", S.LA], legend: true },
+      marks: [Plot.ruleX([0.25], { stroke: "#111", strokeDasharray: "4,3" }), Plot.dot(c, { y: "m", x: "b", fill: "k", r: 7, tip: true,
+        title: r => `${r.m} · ${r.k}\nBrier ${S.f3(r.b)}\nprevisto em média: ${S.f1(100 * r.pp)}% · observado: ${S.f1(100 * r.po)}%` })] }));
+  }
+  tudo(); window.addEventListener("resize", tudo);
+})();
+</script>
+```

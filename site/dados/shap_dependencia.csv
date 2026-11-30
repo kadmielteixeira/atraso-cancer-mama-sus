@@ -1,0 +1,50 @@
+variavel,faixa,shap_medio,n
+idade,"[60,70)",0.1254,3754
+idade,"[40,50)",-0.0731,5323
+idade,"[30,40)",-0.2462,2579
+idade,"[70,80)",0.2208,1820
+idade,"[50,60)",0.0211,5440
+idade,"[80,120)",0.288,661
+idade,"[18,30)",-0.4651,423
+distancia_km,0 (mesmo município),-0.0035,9576
+distancia_km,50–150,0.0178,3253
+distancia_km,150–300,0.0898,1485
+distancia_km,> 300,0.1106,713
+distancia_km,1–50,0.0052,4973
+ano,2015,-0.0472,2150
+ano,2011,0.024,1651
+ano,2013,0.0019,1921
+ano,2014,-0.0259,2052
+ano,2010,0.0016,1479
+ano,2017,-0.0028,2499
+ano,2016,-0.0769,2280
+ano,2018,0.0905,2753
+ano,2012,0.0351,1732
+ano,2009,0.005,1483
+tipo,Quimio/terapia-alvo,-0.0729,18263
+tipo,Hormonioterapia,0.6529,1737
+finalidade,Paliativa IV,0.1628,4742
+finalidade,Prévia,-0.0471,15258
+estadio,IV,0.0782,5169
+estadio,III,-0.046,12076
+estadio,II,0.0644,1987
+estadio,0-I,0.0245,768
+raca_cor,Parda,0.0482,5808
+raca_cor,Branca,-0.0708,8918
+raca_cor,Não informado,0.0479,3908
+raca_cor,Preta,0.1155,1021
+raca_cor,Amarela,0.0243,341
+habilitacao,UNACON,0.0254,12585
+habilitacao,Complexo hospitalar,-0.0138,447
+habilitacao,CACON,-0.0752,6661
+habilitacao,Outros/sem habilitação,0.198,307
+natureza,Privada sem fins lucrativos,-2e-04,12078
+natureza,Privada empresarial,-0.1937,1269
+natureza,Pública,0.0561,6652
+regiao_res,Nordeste,-0.0762,5161
+regiao_res,Sul,-0.1943,3706
+regiao_res,Centro-Oeste,-0.028,1420
+regiao_res,Sudeste,0.1003,8971
+regiao_res,Norte,0.2111,742
+fora_municipio,No município,-0.0797,9576
+fora_municipio,Fora do município,0.0414,10424

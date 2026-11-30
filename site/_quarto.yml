@@ -1,0 +1,79 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - "dados/**"
+    - "fonts/**"
+    - "comum.js"
+    - "js/**"
+  render:
+    - "*.qmd"
+
+lang: pt-BR
+
+website:
+  title: "Lei dos 60 Dias no câncer de mama"
+  description: "Explore, com dados públicos do DATASUS, o início do tratamento do câncer de mama no SUS (2009–2025)."
+  site-url: "https://kadmielteixeira.github.io/atraso-cancer-mama-sus/"
+  repo-url: "https://github.com/kadmielteixeira/atraso-cancer-mama-sus"
+  navbar:
+    background: "#FFFFFF"
+    foreground: "#111111"
+    left:
+      - href: index.qmd
+        text: Início
+      - href: pergunta.qmd
+        text: A pergunta
+      - href: explorar.qmd
+        text: Explorar o Brasil
+      - text: Resultados
+        menu:
+          - href: tendencia.qmd
+            text: Tendência e pandemia
+          - href: tempo.qmd
+            text: Tempo até o tratamento
+          - href: mortalidade.qmd
+            text: Mortalidade
+          - href: fatores.qmd
+            text: Fatores associados
+          - href: distancia.qmd
+            text: Longe de casa
+          - href: hospitais.qmd
+            text: Hospitais
+          - href: equidade.qmd
+            text: Equidade
+      - text: Modelos
+        menu:
+          - href: modelos.qmd
+            text: O que os modelos aprenderam
+          - href: predicao.qmd
+            text: Predição
+          - href: robustez.qmd
+            text: Robustez
+          - href: poshoc.qmd
+            text: Pós-hoc (Andersen)
+      - text: Sobre
+        menu:
+          - href: metodos.qmd
+            text: Métodos e limitações
+          - href: dados.qmd
+            text: Baixar os dados
+          - href: reproduzir.qmd
+            text: Reproduzir
+  page-footer:
+    left: "Fonte: DATASUS (SIA/SUS, CNES, SIM) e IBGE · elaboração própria. Associação, não causalidade."
+    right: "Código MIT · dados agregados CC BY 4.0"
+
+format:
+  html:
+    theme: [cosmo, estilo.scss]
+    css: fontes.css
+    toc: false
+    smooth-scroll: true
+    link-external-newwindow: true
+    include-in-header:
+      text: |
+        <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.16/dist/plot.umd.min.js"></script>
+        <script src="comum.js"></script>
+

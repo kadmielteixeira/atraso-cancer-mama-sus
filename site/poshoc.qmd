@@ -1,0 +1,77 @@
+---
+pagetitle: "Pós-hoc (Andersen)"
+---
+
+::: kicker
+Modelos · análise exploratória
+:::
+
+# O que mais prevê o atraso é o passado do próprio hospital {.titulo}
+
+```{=html}
+<div class="filtros"><div id="c-teste"></div><div id="c-alg"></div></div>
+<div id="g-etapas" class="grafico"></div>
+<p class="fonte">AUC a cada bloco de variáveis acrescentado, em sequência fixa (pré-registrada): A original → + paciente (HER2) → + serviço (carga, oncologistas) → + território → + taxa de atraso do hospital no ano anterior. Barras: IC 95% por bootstrap.</p>
+<div id="g-var" class="grafico"></div>
+<h2>As associações das novas variáveis</h2>
+<div class="filtros"><div id="c-mod"></div></div>
+<div id="g-or" class="grafico"></div>
+```
+
+::: aviso
+**Análise exploratória pós-hoc, pré-registrada e rodada uma única vez.** As novas variáveis foram escolhidas depois de ver os resultados dos testes, guiadas pelo **modelo de Andersen** (fatores predisponentes, capacitantes e de necessidade). Para não "ajustar o resultado", elas foram escritas num documento antes de qualquer cálculo, e a análise rodou uma vez. Ela gera hipóteses; não confirma.
+:::
+
+Das variáveis novas, só uma mudou o desempenho: a **taxa de atraso que o próprio hospital teve no ano anterior** (com encolhimento empirical Bayes para hospitais pequenos). Com ela, a AUC sobe de cerca de **0,61 para 0,70** no teste principal, e a parte explicada da variação entre hospitais vai de 20% para **77%**: o atraso é uma característica **persistente** da instituição. Ela não diz *por que* o hospital atrasa, porque é a memória do próprio desfecho. As outras variáveis mostram associações coerentes, com ganho de previsão quase nulo: **HER2 positivo** (inferido pelo código do tratamento anti-HER2) OR 2,11; mais **oncologistas** no hospital, menos atraso (OR 0,90 por unidade de log); mais **serviços habilitados na região**, menos atraso (0,97); **municípios maiores**, mais atraso (1,04), talvez pelas filas nos polos; maior **IDHM**, menos atraso, com IC que cruza 1 no multinível.
+
+::: perguntas
+[Perguntas para explorar]{.ct}
+
+1. Em qual etapa a AUC dá o maior salto? Isso acontece nos três algoritmos?
+2. Por que HER2 pode ter OR 2,11 e, mesmo assim, quase não melhorar a AUC?
+3. No modelo "A+", a OR dos oncologistas muda em relação ao "A+novas"? O que isso sugere?
+4. Por que a taxa do ano anterior serve para prever, mas não para explicar?
+:::
+
+```{=html}
+<script>
+(async function () {
+  const S = window.S60;
+  const [ph, va, or] = await Promise.all([S.carregar("poshoc_desempenho", ["n", "auc", "auc_ic_inf", "auc_ic_sup", "brier"]),
+    S.carregar("poshoc_variancia", ["var_cnes", "prop_explicada_vs_nulo", "icc", "mor"]), S.carregar("poshoc_or", ["or", "ic_inf", "ic_sup"])]);
+  const ET = { A0: "A original", A1: "+ HER2", A2: "+ serviço", A3: "+ território", A4: "+ taxa do hospital", B0: "B original", B1: "B + território", B2: "B + taxa da região" };
+  const est = { teste: "t2022_25", alg: "mult", mod: "A+novas multinível" };
+  S.select("c-teste", "Teste", [{ v: "t2022_25", t: "2022–2025 (principal)" }, { v: "t2020_21", t: "2020–2021" }, { v: "t2019", t: "2019" }], est.teste, v => { est.teste = v; etapas(); });
+  S.select("c-alg", "Algoritmo", [{ v: "mult", t: "Multinível" }, { v: "glm", t: "Logística" }, { v: "xgb", t: "XGBoost" }], est.alg, v => { est.alg = v; etapas(); });
+  function etapas() {
+    const d = ph.filter(r => r.teste === est.teste && r.algoritmo === est.alg).map(r => ({ e: ET[r.etapa] || r.etapa, et: r.etapa, auc: r.auc, lo: r.auc_ic_inf, hi: r.auc_ic_sup, b: r.brier }));
+    const w = S.largura("g-etapas");
+    S.desenhar("g-etapas", Plot.plot({ width: w, height: 60 + d.length * 40, marginLeft: 150, x: { domain: [0.55, 0.75], label: "AUC", grid: true }, y: { domain: d.map(r => r.e), label: null },
+      marks: [Plot.ruleY(d, { y: "e", x1: "lo", x2: "hi", stroke: r => r.et === "A4" || r.et === "B2" ? S.LA : S.AZ, strokeWidth: 4 }),
+        Plot.dot(d, { y: "e", x: "auc", fill: r => r.et === "A4" || r.et === "B2" ? S.LA : S.AZ, r: 7, tip: true, title: r => `${r.e}\nAUC ${S.f3(r.auc)} (IC 95%: ${S.f3(r.lo)}–${S.f3(r.hi)}) · Brier ${S.f3(r.b)}` }),
+        Plot.text(d, { y: "e", x: "hi", text: r => S.f3(r.auc), dx: 26 })] }));
+  }
+  function variancia() {
+    const d = va.map(r => ({ e: r.rotulo, p: 100 * r.prop_explicada_vs_nulo, mor: r.mor }));
+    const w = S.largura("g-var");
+    S.desenhar("g-var", Plot.plot({ width: w, height: 60 + d.length * 34, marginLeft: Math.min(260, w * 0.48), x: { domain: [0, 100], label: "% da variação entre hospitais explicada", grid: true },
+      y: { domain: d.map(r => r.e), label: null },
+      marks: [Plot.barX(d, { y: "e", x: "p", fill: r => r.p > 50 ? S.LA : S.AZ, tip: true, title: r => `${r.e}\n${S.f1(r.p)}% explicada · MOR ${S.f2(r.mor)}` }),
+        Plot.text(d, { y: "e", x: "p", text: r => S.f0(r.p) + "%", dx: 18 })] }));
+  }
+  const mods = [...new Set(or.map(r => r.modelo))];
+  S.select("c-mod", "Modelo", mods, est.mod, v => { est.mod = v; ors(); });
+  function ors() {
+    const d = or.filter(r => r.modelo === est.mod && r.termo !== "idhm").map(r => ({ t: S.rot(r.termo), or: r.or, lo: r.ic_inf, hi: r.ic_sup }));
+    const ih = or.find(r => r.modelo === est.mod && r.termo === "idhm");
+    if (ih) d.push({ t: "IDHM (por 0,1)", or: Math.pow(ih.or, 0.1), lo: Math.pow(ih.ic_inf, 0.1), hi: Math.pow(ih.ic_sup, 0.1) });
+    const w = S.largura("g-or");
+    S.desenhar("g-or", Plot.plot({ width: w, height: 60 + d.length * 30, marginLeft: Math.min(320, w * 0.55), x: { type: "log", label: "OR (escala log)", grid: true, ticks: [0.5, 0.75, 1, 1.5, 2, 3] },
+      y: { domain: d.map(r => r.t), label: null },
+      marks: [Plot.ruleX([1], { stroke: "#111" }), Plot.ruleY(d, { y: "t", x1: "lo", x2: "hi", stroke: r => r.lo > 1 ? S.LA : r.hi < 1 ? S.AZ : "#aaa", strokeWidth: 3 }),
+        Plot.dot(d, { y: "t", x: "or", fill: r => r.lo > 1 ? S.LA : r.hi < 1 ? S.AZ : "#888", r: 6, tip: true, title: r => `${r.t}\nOR ${S.f2(r.or)} (IC 95%: ${S.f2(r.lo)}–${S.f2(r.hi)})` })] }));
+  }
+  etapas(); variancia(); ors(); window.addEventListener("resize", () => { etapas(); variancia(); ors(); });
+})();
+</script>
+```

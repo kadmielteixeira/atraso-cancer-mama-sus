@@ -1,0 +1,90 @@
+---
+pagetitle: "Mortalidade"
+---
+
+::: kicker
+Resultados
+:::
+
+# Mortalidade por câncer de mama: tendência e relação com o atraso {.titulo}
+
+```{=html}
+<div class="filtros"><div id="c-nivel"></div><div id="c-uf"></div></div>
+<div id="g-taxa" class="grafico"></div>
+<p class="fonte">Taxa de mortalidade por câncer de mama em mulheres, padronizada por idade (população mundial da OMS), por 100 mil. Óbitos: SIM/DATASUS; população: projeção do IBGE por sexo e idade. 2025 é preliminar (círculo vazado). Valores com menos de 10 óbitos ficam ocultos.</p>
+<div id="t-apc"></div>
+```
+
+::: aviso
+**Análise ecológica.** Não é possível acompanhar a sobrevida de cada paciente com dados públicos: o SIM (óbitos) não traz o cartão do SUS e não pode ser ligado às APACs (tratamento). Por isso, a relação entre atraso e mortalidade foi analisada no nível de **estado e ano**. Ela mostra padrões entre estados e **não permite conclusões sobre cada mulher**.
+:::
+
+```{=html}
+<h2>Os estados que atrasam mais têm mais mortes nos anos seguintes?</h2>
+<div class="filtros"><div id="c-mod"></div></div>
+<div id="g-eco" class="grafico"></div>
+<p class="fonte">Painel de 27 UFs × ano (exposição: 2009–2023). Regressão com efeitos fixos de UF e de ano e erro-padrão robusto agrupado por UF; um modelo para cada defasagem. Ponto: variação da taxa (por 100 mil) para cada 10 pontos percentuais a mais de atraso; barra: IC 95%.</p>
+```
+
+No Brasil, a taxa padronizada subiu de **12,4** (2009) para **13,9** mortes por 100 mil mulheres (2024), em média **+0,8% ao ano**. A regressão joinpoint encontrou três fases: alta de 1,1% ao ano até 2018, queda de 1,5% ao ano entre 2018 e 2021 e nova alta de 2,1% ao ano até 2024. O **Sul tem a taxa mais alta** em todos os anos (15,2 em 2024), seguido pelo Sudeste (14,4); o **Norte** (+2,9% ao ano) e o **Nordeste** (+1,9%) crescem mais, partindo de taxas mais baixas. Na análise ecológica, **nenhuma defasagem** (1 a 5 anos) mostrou associação entre a proporção de atraso e a mortalidade: todos os IC 95% incluem o zero. Isso **não contradiz** a evidência individual de que o atraso aumenta a mortalidade: o painel tem só 27 estados, a exposição varia pouco dentro de cada estado e a mortalidade de um ano reflete diagnósticos de muitos anos.
+
+::: perguntas
+[Perguntas para explorar]{.ct}
+
+1. Em "Brasil e regiões", qual região tem a maior taxa em 2024? E a maior alta (APC/AAPC) no período?
+2. Escolha um estado do Norte e um do Sul. As tendências são parecidas?
+3. No gráfico ecológico, alguma barra fica inteira acima do zero? O que isso quer dizer?
+4. Por que uma análise por estado não serve para dizer quanto o atraso aumenta o risco de morte de uma mulher?
+:::
+
+```{=html}
+<script>
+(async function () {
+  const S = window.S60;
+  const [tx, apc, aapc, eco] = await Promise.all([
+    S.carregar("mortalidade_taxas", ["ano", "obitos", "taxa", "ic_inf", "ic_sup"]),
+    S.carregar("mortalidade_apc", ["inicio", "fim", "apc", "apc_inf", "apc_sup", "p"]),
+    S.carregar("mortalidade_aapc", ["aapc", "aapc_inf", "aapc_sup"]),
+    S.carregar("mortalidade_ecologico", ["defasagem", "b", "ic_inf", "ic_sup", "p", "n_obs"])]);
+  tx.forEach(d => { d.prelim = d.preliminar === "TRUE"; });
+  const est = { nivel: "Brasil e regiões", uf: "SP", mod: "principal" };
+  S.radio("c-nivel", "Mostrar", ["Brasil e regiões", "Um estado"], est.nivel, v => { est.nivel = v; montarUF(); desenhar(); });
+  function montarUF() { const box = S.el("c-uf"); box.innerHTML = "";
+    if (est.nivel === "Um estado") S.select("c-uf", "Estado", Object.keys(S.UF_NOME).sort((a, b) => S.UF_NOME[a].localeCompare(S.UF_NOME[b], "pt-BR")).map(k => ({ v: k, t: S.UF_NOME[k] })), est.uf, v => { est.uf = v; desenhar(); }); }
+  const corReg = { Brasil: "#111", Norte: "#7FA7D9", Nordeste: S.AZ, "Centro-Oeste": "#999", Sudeste: "#F2B26B", Sul: S.LA };
+  function desenhar() {
+    const w = S.largura("g-taxa");
+    let d, cores, locs;
+    if (est.nivel === "Brasil e regiões") { d = tx.filter(r => r.nivel !== "UF"); locs = ["Brasil"].concat(S.REGIOES); cores = locs.map(l => corReg[l]); }
+    else { d = tx.filter(r => r.local === est.uf || r.local === "Brasil"); locs = ["Brasil", est.uf]; cores = ["#999", S.LA]; }
+    const fin = d.filter(r => !r.prelim), pre = d.filter(r => r.prelim);
+    const marks = [];
+    if (est.nivel === "Um estado") marks.push(Plot.areaY(fin.filter(r => r.local === est.uf && r.taxa != null), { x: "ano", y1: "ic_inf", y2: "ic_sup", fill: S.LA, fillOpacity: 0.15 }));
+    marks.push(Plot.line(fin, { x: "ano", y: "taxa", z: "local", stroke: "local", strokeWidth: d => d.local === "Brasil" ? 3.2 : 2.2 }),
+      Plot.dot(fin, { x: "ano", y: "taxa", fill: "local", r: 2.5 }),
+      Plot.dot(pre, { x: "ano", y: "taxa", stroke: "local", fill: "white", r: 4, strokeWidth: 2 }),
+      Plot.tip(d, Plot.pointer({ x: "ano", y: "taxa", title: r => `${r.local === "Brasil" ? "Brasil" : (S.UF_NOME[r.local] || r.local)} · ${r.ano}${r.prelim ? " (preliminar)" : ""}\n${r.taxa == null ? "oculto (< 10 óbitos)" : S.f1(r.taxa) + " por 100 mil (IC 95%: " + S.f1(r.ic_inf) + "–" + S.f1(r.ic_sup) + ")"}${r.obitos ? "\n" + S.f0(r.obitos) + " óbitos" : ""}` })));
+    S.desenhar("g-taxa", Plot.plot({ width: w, height: Math.min(420, w * 0.65), x: { label: "Ano do óbito", tickFormat: d => String(d) },
+      y: { label: "Óbitos por 100 mil mulheres (padronizada)", grid: true }, color: { domain: locs, range: cores, legend: true,
+        tickFormat: l => l === "Brasil" ? "Brasil" : (S.UF_NOME[l] || l) }, marks }));
+    const lt = est.nivel === "Brasil e regiões" ? locs : [];
+    if (lt.length) {
+      const ls = apc.filter(r => lt.includes(r.local)).map(r => ({ l: r.local, per: `${r.inicio}–${r.fim}`, apc: r.apc, ic: `${S.f1(r.apc_inf)} a ${S.f1(r.apc_sup)}` }));
+      aapc.filter(r => lt.includes(r.local)).forEach(r => ls.push({ l: r.local, per: "2009–2024 (média, AAPC)", apc: r.aapc, ic: `${S.f1(r.aapc_inf)} a ${S.f1(r.aapc_sup)}` }));
+      S.tabela("t-apc", ls, [{ k: "l", t: "Local" }, { k: "per", t: "Período (joinpoint)" }, { k: "apc", t: "Variação anual (%)", num: true, f: S.f1 }, { k: "ic", t: "IC 95%" }], { busca: false, max: 40, ordem: null });
+    } else S.html("t-apc", "<p class='fonte'>A tendência joinpoint (APC) foi calculada para o Brasil e as regiões.</p>");
+  }
+  S.radio("c-mod", "Modelo", ["principal", "ponderado pela população"], "principal", v => { est.mod = v === "principal" ? "principal" : "ponderado_pop"; eco_(); });
+  function eco_() {
+    const d = eco.filter(r => r.modelo === est.mod).map(r => ({ ...r, b10: r.b, l10: r.ic_inf, u10: r.ic_sup }));
+    const w = S.largura("g-eco");
+    S.desenhar("g-eco", Plot.plot({ width: w, height: 280, marginLeft: 90, x: { label: "Variação da mortalidade (por 100 mil) para +10 pp de atraso", grid: true },
+      y: { label: null, tickFormat: k => `${k} ${k === 1 ? "ano" : "anos"} depois`, type: "band", domain: [1, 2, 3, 4, 5] },
+      marks: [Plot.ruleX([0], { stroke: "#111", strokeWidth: 1.5 }), Plot.ruleY(d, { y: "defasagem", x1: "l10", x2: "u10", stroke: S.AZ, strokeWidth: 3 }),
+        Plot.dot(d, { y: "defasagem", x: "b10", fill: S.AZ, r: 6, tip: true,
+          title: r => `${r.defasagem} ${r.defasagem === 1 ? "ano" : "anos"} depois\nvariação: ${S.f2(r.b10)} (IC 95%: ${S.f2(r.l10)} a ${S.f2(r.u10)})\np = ${S.f2(r.p)} · ${r.n_obs} UF-anos` })] }));
+  }
+  montarUF(); desenhar(); eco_(); window.addEventListener("resize", () => { desenhar(); eco_(); });
+})();
+</script>
+```

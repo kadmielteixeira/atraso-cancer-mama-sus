@@ -1,0 +1,92 @@
+/*-- scss:defaults --*/
+$navy: #1F4E9A;
+$orange: #E07B00;
+$ink: #111111;
+$ink2: #333333;
+$rule: #CDD6E4;
+$body-bg: #FFFFFF;
+$body-color: $ink;
+$link-color: $navy;
+$primary: $navy;
+$font-size-root: 17px;
+$headings-font-weight: 700;
+$navbar-bg: #FFFFFF;
+
+/*-- scss:rules --*/
+body { font-size: 1.05rem; line-height: 1.5; }
+.navbar { border-bottom: 3px solid $navy; }
+.navbar-brand, .navbar-title { color: $navy !important; font-weight: 700; }
+.nav-link.active { color: $navy !important; font-weight: 700; }
+
+/* rótulo da seção + título com barra laranja */
+.kicker { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.16em; color: $navy; text-transform: uppercase; margin-top: 0.6rem; }
+h1.titulo { font-size: clamp(1.7rem, 4.5vw, 2.5rem); font-weight: 700; line-height: 1.12; margin: 0.2rem 0 1.2rem 0;
+  padding-bottom: 0.7rem; position: relative; border: none; }
+h1.titulo::after { content: ""; position: absolute; left: 0; bottom: 0; width: 96px; height: 6px; background: $orange; border-radius: 3px; }
+h2 { font-size: 1.45rem; color: $ink; margin-top: 2rem; border-bottom: none; }
+h3 { font-size: 1.15rem; color: $navy; }
+strong { color: $navy; }
+.lar strong, strong.lar { color: $orange; }
+
+/* cartões e números de destaque */
+.grid2, .grid3, .grid4 { display: grid; gap: 16px; margin: 1rem 0; }
+.grid2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.grid3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.grid4 { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.card { border: 2px solid $rule; border-left: 8px solid $navy; border-radius: 10px; padding: 14px 18px; background: #FFF; }
+.card.lar { border-left-color: $orange; }
+.card .ct { display: block; font-weight: 700; color: $navy; font-size: 1.1rem; margin-bottom: 6px; }
+.card.lar .ct { color: $orange; }
+.card p:last-child, .card ul:last-child { margin-bottom: 0; }
+.statbox { border-top: 6px solid $navy; padding-top: 10px; }
+.statbox.lar { border-top-color: $orange; }
+.stat { display: block; font-size: clamp(2.1rem, 6vw, 3.1rem); font-weight: 900; color: $navy; line-height: 1; letter-spacing: -0.02em; }
+.statbox.lar .stat { color: $orange; }
+.stat-label { display: block; color: $ink2; margin-top: 6px; line-height: 1.3; font-size: 0.98rem; }
+
+/* caixa de perguntas, avisos e frase */
+.perguntas { border: 3px solid $navy; border-radius: 12px; padding: 14px 20px; margin: 1.6rem 0; background: #F6F8FC; }
+.perguntas .ct { color: $navy; font-weight: 700; font-size: 1.1rem; display: block; margin-bottom: 6px; }
+.perguntas ol { margin-bottom: 0; padding-left: 1.3rem; }
+.aviso { border-left: 8px solid $orange; background: #FFF6EC; padding: 12px 16px; border-radius: 8px; margin: 1rem 0; }
+.frase { font-size: clamp(1.2rem, 3vw, 1.6rem); font-weight: 600; line-height: 1.35; border-left: 8px solid $orange; padding: 8px 0 8px 20px; margin: 1.6rem 0; }
+.frase b { color: $navy; }
+.fonte { font-size: 0.85rem; color: #555; margin-top: 4px; }
+.tag { display: inline-block; padding: 1px 12px; border-radius: 999px; border: 2px solid $navy; color: $navy; font-weight: 700; font-size: 0.85rem; margin: 0 6px 6px 0; }
+.tag.lar { border-color: $orange; color: $orange; }
+
+/* cartão do município/UF selecionado */
+.selcard { border: 2px solid $rule; border-left: 8px solid $orange; border-radius: 10px; padding: 12px 16px; margin: 0.6rem 0; }
+.selcard .nome { font-weight: 700; font-size: 1.25rem; color: $ink; }
+.selcard .big { font-size: 2.2rem; font-weight: 900; color: $orange; line-height: 1.05; }
+.selcard .muted { color: #555; font-size: 0.92rem; }
+
+/* PICOT */
+.picot-row { display: grid; grid-template-columns: 56px 1fr; align-items: center; border-bottom: 2px solid $rule; padding: 8px 0; }
+.picot-row:last-child { border-bottom: none; }
+.picot-l { font-size: 2.2rem; font-weight: 900; color: $navy; line-height: 1; }
+.picot-row.o .picot-l { color: $orange; }
+.picot-row .sub { display: block; font-size: 0.92rem; color: $ink2; }
+.pergunta { border: 3px solid $navy; border-radius: 12px; padding: 12px 18px; font-size: 1.15rem; font-weight: 700; color: $navy; margin: 1rem 0; }
+
+/* tabelas, gráficos e entradas */
+table { font-size: 0.95rem; }
+thead th { color: $navy; }
+.cell-output-display { overflow-x: auto; }
+figure svg, .cell-output-display svg { max-width: 100%; height: auto; }
+.filtros { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: flex-end; }
+@media (max-width: 600px) { body { font-size: 1rem; } }
+
+/* controles (JavaScript puro) */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: flex-end; margin: 0.6rem 0 0.8rem 0; }
+.ctrl { display: flex; flex-direction: column; min-width: 170px; max-width: 100%; }
+.ctrl > label { font-size: 0.85rem; font-weight: 700; color: $navy; margin-bottom: 2px; }
+.ctrl .radios { display: flex; gap: 14px; flex-wrap: wrap; padding: 4px 0; }
+.ctrl .radios label { font-weight: 400; color: $ink; }
+.ctrl label.chk { font-weight: 400; color: $ink; font-size: 0.95rem; }
+.grafico { width: 100%; margin: 0.4rem 0 0.2rem 0; overflow-x: auto; }
+.grafico figure { margin: 0; }
+.tabwrap { margin: 0.6rem 0 1rem 0; overflow-x: auto; }
+.tab-dados th { color: $navy; border-bottom: 3px solid $navy !important; white-space: nowrap; }
+.tab-dados td { white-space: nowrap; }
+@media (max-width: 600px) { .ctrl { min-width: 46%; } }

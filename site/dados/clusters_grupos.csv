@@ -1,0 +1,7 @@
+cluster,rotulo,n_estab,pacientes,atraso_ponderado,jaccard_bootstrap,alerta
+1,1 UNACON filantrópico,151,93547,0.443082087079222,0.830326690729799,""
+2,"2 CACON filantrópico, alto volume",37,68917,0.414063293526996,0.954235259125694,""
+3,3 UNACON público,81,62597,0.491780756266275,0.982308347870811,""
+4,"4 CACON público, alto volume",8,18194,0.461195998680884,0.548933651988425,"INSTÁVEL (Jaccard 0.55 < 0,60; 8 estabelecimentos): interpretar com cautela"
+5,5 UNACON privado empresarial,24,15217,0.318722481435237,1,""
+6,6 Sem habilitação oncológica,11,712,0.748595505617978,0.988837373737374,"n pequeno (11 estabelecimentos, 712 pacientes)"

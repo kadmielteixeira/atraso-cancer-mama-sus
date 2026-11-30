@@ -1,0 +1,63 @@
+---
+pagetitle: "Longe de casa"
+---
+
+::: kicker
+Resultados
+:::
+
+# Quanto mais longe de casa, maior o atraso {.titulo}
+
+```{=html}
+<div class="filtros"><div id="c-mod"></div></div>
+<div id="g-faixas" class="grafico"></div>
+<p class="fonte">OR de começar depois de 60 dias para quem trata fora do município, por faixa de distância (centro do município de residência até o do hospital), comparado a quem trata no próprio município. Treino 2009–2018, com IC 95%.</p>
+<h2>Por período</h2>
+<div id="g-periodo" class="grafico"></div>
+<p class="fonte">Regressão logística no treino (2009–2018) e no teste principal (2022–2025); sem IC por faixa nesta comparação.</p>
+```
+
+Tratar fora do município de residência associa-se a uma OR de **1,22** no multinível (cerca de **4 pontos percentuais** a mais de atraso). A associação cresce com a distância: de 1,16 até 50 km para **1,35** acima de 300 km na logística. Ela **persiste dentro do mesmo hospital** (o multinível compara pacientes do mesmo hospital), então não é explicada pelo tipo de hospital de destino. Em 2022–2025 ficou mais forte: acima de 300 km, OR de **1,64**. A distância é aproximada (entre os centros dos municípios), e tratar fora e a distância andam juntas; por isso os dois efeitos não entram juntos no mesmo modelo.
+
+::: perguntas
+[Perguntas para explorar]{.ct}
+
+1. A partir de qual faixa de distância a OR fica claramente maior que a de quem viaja até 50 km?
+2. Troque de modelo. O gradiente aparece nos dois?
+3. Em qual faixa a diferença entre 2009–2018 e 2022–2025 é maior?
+4. Por que comparar pacientes do mesmo hospital ajuda a descartar a explicação "quem viaja vai para hospitais piores"?
+:::
+
+```{=html}
+<script>
+(async function () {
+  const S = window.S60;
+  const [fx, per] = await Promise.all([S.carregar("fora_faixas_distancia", ["n", "or_logistica", "or_multinivel"]),
+    S.carregar("fora_periodo", ["or_logistica", "or_multinivel", "or_log_1_50", "or_log_50_150", "or_log_150_300", "or_log_300mais"])]);
+  const ic = s => s ? s.split("-").map(Number) : [null, null];
+  const rotF = { "1-50": "até 50 km", "50-150": "50–150 km", "150-300": "150–300 km", "300+": "mais de 300 km" };
+  let mod = "Multinível";
+  S.radio("c-mod", "Modelo", ["Multinível", "Logística"], mod, v => { mod = v; faixas(); });
+  function faixas() {
+    const d = fx.map(r => { const [lo, hi] = ic(mod === "Multinível" ? r.ic_mult : r.ic_log);
+      return { f: rotF[r.faixa] || r.faixa, or: mod === "Multinível" ? r.or_multinivel : r.or_logistica, lo, hi, n: r.n }; });
+    const w = S.largura("g-faixas");
+    S.desenhar("g-faixas", Plot.plot({ width: w, height: 300, marginLeft: 110, x: { domain: [0.9, 1.8], label: "OR (vs tratar no próprio município)", grid: true },
+      y: { domain: d.map(r => r.f), label: null },
+      marks: [Plot.ruleX([1], { stroke: "#111", strokeWidth: 1.5 }), Plot.ruleY(d, { y: "f", x1: "lo", x2: "hi", stroke: S.LA, strokeWidth: 4 }),
+        Plot.dot(d, { y: "f", x: "or", fill: S.LA, r: 7, tip: true, title: r => `${r.f}\nOR ${S.f2(r.or)} (IC 95%: ${S.f2(r.lo)}–${S.f2(r.hi)})\n${S.f0(r.n)} mulheres nessa faixa` }),
+        Plot.text(d, { y: "f", x: "hi", text: r => S.f2(r.or), dx: 22, fontWeight: "bold" })] }));
+  }
+  function periodo() {
+    const cols = [["or_log_1_50", "até 50 km"], ["or_log_50_150", "50–150 km"], ["or_log_150_300", "150–300 km"], ["or_log_300mais", "mais de 300 km"]];
+    const lp = { treino: "Treino 2009–2018", t2022_25: "2022–2025" };
+    const d = per.flatMap(r => cols.map(c => ({ f: c[1], p: lp[r.periodo] || r.periodo, or: r[c[0]] })));
+    const w = S.largura("g-periodo");
+    S.desenhar("g-periodo", Plot.plot({ width: w, height: 280, marginLeft: 110, x: { domain: [0.9, 1.8], label: "OR (logística)", grid: true },
+      y: { domain: cols.map(c => c[1]), label: null }, color: { domain: Object.values(lp), range: [S.AZ, S.LA], legend: true },
+      marks: [Plot.ruleX([1], { stroke: "#111" }), Plot.dot(d, { y: "f", x: "or", fill: "p", r: 7, tip: true, title: r => `${r.f} · ${r.p}\nOR ${S.f2(r.or)}` })] }));
+  }
+  faixas(); periodo(); window.addEventListener("resize", () => { faixas(); periodo(); });
+})();
+</script>
+```

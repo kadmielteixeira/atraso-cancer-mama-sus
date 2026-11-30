@@ -1,0 +1,4 @@
+comparacao,auc_adversarial,principais_variaveis
+2019 vs 2022,0.989167988703082,volume_ano_anterior (0.79); naturezaPública (0.04); regiao_resCentro-Oeste (0.02); uf_resCE (0.02); raca_corNão informado (0.01)
+2022 vs 2023-2025,0.974292150478463,volume_ano_anterior (0.76); raca_corNão informado (0.10); habilitacaoCACON (0.02); uf_resBA (0.02); naturezaPública (0.01)
+2019 vs 2023-2025,0.977834141430649,volume_ano_anterior (0.62); raca_corNão informado (0.15); habilitacaoCACON (0.03); uf_resRJ (0.02); regiao_resNordeste (0.01)

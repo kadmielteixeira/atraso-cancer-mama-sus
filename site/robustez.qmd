@@ -1,0 +1,65 @@
+---
+pagetitle: "Robustez"
+---
+
+::: kicker
+Modelos
+:::
+
+# Dados faltantes e escolhas de definição não mudam os resultados {.titulo}
+
+```{=html}
+<div class="filtros"><div id="c-teste"></div></div>
+<div id="g-mice" class="grafico"></div>
+<p class="fonte">AUC com raça/cor ausente tratada como categoria "não informado" (principal) e com imputação múltipla por MICE (5 imputações, ajustadas só no treino).</p>
+<div id="g-rank" class="grafico"></div>
+<p class="fonte">Posição de cada variável no ranking de importância SHAP do XGBoost, sem e com MICE (1 = mais importante). Pontos sobre a diagonal: mesma posição.</p>
+<h2>Análises de sensibilidade</h2>
+<div id="g-sens" class="grafico"></div>
+```
+
+Raça/cor estava em branco em 13% das pacientes. Na análise principal, essas mulheres ficaram na categoria **"não informado"**, sem excluir ninguém. Para conferir, os valores faltantes foram preenchidos por **imputação múltipla (MICE)**: o computador estima o valor provável a partir das outras informações, 5 vezes, e combina os resultados; o modelo de imputação aprendeu só com os anos de treino. A AUC praticamente não mudou (0,606 contra 0,605 na logística; 0,624 contra 0,625 no XGBoost, no teste principal), e o ranking SHAP teve correlação de **0,978**, com as 8 primeiras variáveis idênticas. Mudando as definições da coorte (todas as paliativas, só quimio, washout de 6 ou 24 meses, sem o limite de 730 dias), a proporção de atraso ficou entre **42,8% e 46,1%**: no máximo 2 pontos de diferença.
+
+::: perguntas
+[Perguntas para explorar]{.ct}
+
+1. Em qual teste e algoritmo a diferença entre "não informado" e MICE é maior? Ela é relevante?
+2. Alguma variável muda muito de posição no ranking SHAP com MICE?
+3. Qual definição alternativa produz a maior proporção de atraso? Por que ela aumenta?
+:::
+
+```{=html}
+<script>
+(async function () {
+  const S = window.S60;
+  const [res, sm, se] = await Promise.all([S.carregar("desempenho_resumo", ["auc"]), S.carregar("shap_principal_vs_mice", ["media_abs_shap", "media_abs_shap_mice", "rank_principal", "rank_mice"]),
+    S.carregar("sensibilidades", ["n", "pct_mais_60d", "ic95_inf", "ic95_sup", "mediana_dias"])]);
+  const TESTES = [{ v: "t2022_25", t: "2022–2025 (principal)" }, { v: "t2020_21", t: "2020–2021" }, { v: "t2019", t: "2019" }];
+  let teste = "t2022_25";
+  S.select("c-teste", "Teste", TESTES, teste, v => { teste = v; mice(); });
+  function mice() {
+    const d = res.filter(r => r.grupo === teste && (r.conjunto === "A" || r.conjunto === "A_mice") && (r.modelo === "Logística" || r.modelo === "XGBoost"))
+      .map(r => ({ m: r.modelo, k: r.conjunto === "A" ? "Principal (não informado)" : "MICE", auc: r.auc }));
+    const w = S.largura("g-mice");
+    S.desenhar("g-mice", Plot.plot({ width: w, height: 170, marginLeft: 90, x: { domain: [0.58, 0.66], label: "AUC", grid: true }, y: { domain: ["Logística", "XGBoost"], label: null },
+      color: { domain: ["Principal (não informado)", "MICE"], range: [S.AZ, S.LA], legend: true },
+      marks: [Plot.dot(d, { y: "m", x: "auc", fill: "k", r: 8, tip: true, title: r => `${r.m} · ${r.k}\nAUC ${S.f3(r.auc)}` })] }));
+    const NOMEV = { uf_res: "UF", idade: "Idade", tipo: "Tipo", volume: "Volume", regiao_res: "Região", finalidade: "Finalidade", raca_cor: "Raça/cor", fora_municipio: "Fora do município",
+      natureza: "Natureza", estadio: "Estádio", ano: "Ano", habilitacao: "Habilitação", mes: "Mês", distancia_km: "Distância" };
+    S.desenhar("g-rank", Plot.plot({ width: Math.min(w, 520), height: Math.min(w, 520), x: { label: "Posição sem MICE", domain: [0.5, 14.5], reverse: true }, y: { label: "Posição com MICE", domain: [0.5, 14.5], reverse: true },
+      marks: [Plot.line([[0.5, 0.5], [14.5, 14.5]], { stroke: "#ccc" }), Plot.dot(sm, { x: "rank_principal", y: "rank_mice", fill: S.AZ, r: 6, tip: true,
+        title: r => `${NOMEV[r.variavel] || r.variavel}\nposição ${r.rank_principal} → ${r.rank_mice}` }), Plot.text(sm, { x: "rank_principal", y: "rank_mice", text: r => NOMEV[r.variavel] || r.variavel, dx: 8, textAnchor: "start", fontSize: 11 })] }));
+  }
+  function sens() {
+    const d = se.map(r => ({ ...r, def: r.definicao.replace(/^\(\w+\)\s*/, "") }));
+    const w = S.largura("g-sens");
+    S.desenhar("g-sens", Plot.plot({ width: w, height: 60 + d.length * 36, marginLeft: Math.min(300, w * 0.5), x: { domain: [40, 48], label: "% depois de 60 dias", grid: true },
+      y: { domain: d.map(r => r.def), label: null },
+      marks: [Plot.ruleY(d, { y: "def", x1: "ic95_inf", x2: "ic95_sup", stroke: "#111" }), Plot.dot(d, { y: "def", x: "pct_mais_60d", fill: r => r.def === "Principal" ? S.LA : S.AZ, r: 7, tip: true,
+        title: r => `${r.def}\n${S.f1(r.pct_mais_60d)}% (IC 95%: ${S.f1(r.ic95_inf)}–${S.f1(r.ic95_sup)})\n${S.f0(r.n)} mulheres · mediana ${S.f0(r.mediana_dias)} dias` }),
+        Plot.text(d, { y: "def", x: "ic95_sup", text: r => S.f1(r.pct_mais_60d) + "%", dx: 24 })] }));
+  }
+  mice(); sens(); window.addEventListener("resize", () => { mice(); sens(); });
+})();
+</script>
+```

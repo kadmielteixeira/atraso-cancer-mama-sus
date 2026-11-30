@@ -1,0 +1,42 @@
+---
+pagetitle: "Reproduzir"
+---
+
+::: kicker
+Reprodutibilidade
+:::
+
+# Refaça tudo do zero, a partir do DATASUS {.titulo}
+
+```{=html}
+<div id="passos"></div>
+```
+
+Todo o processamento foi feito em **R**, com controle de versão (git), seeds fixas e pacotes registrados no `renv.lock`. Os dados brutos não estão no repositório (são grandes e já são públicos no DATASUS); o código baixa tudo do FTP oficial. A pasta local dos dados é indicada pela variável de ambiente `DATASUS_MAMA_DADOS`. Cada decisão metodológica, com data, motivo e impacto, está em `DECISOES.md`.
+
+::: perguntas
+[Perguntas para explorar]{.ct}
+
+1. Abra o `DECISOES.md` no repositório e encontre a decisão que define o 1º tratamento pela finalidade SIGTAP. Qual foi o motivo?
+2. Por que fixar a seed é importante para refazer o bootstrap e a validação cruzada?
+3. Quais arquivos do repositório geram as tabelas deste site?
+:::
+
+```{=html}
+<script>
+(function () {
+  const passos = [
+    ["Preparar o ambiente", "Instale o R 4.3 e, na pasta do repositório, rode <code>renv::restore()</code> para instalar as mesmas versões dos pacotes. Defina a pasta dos dados: <code>Sys.setenv(DATASUS_MAMA_DADOS = \"caminho/para/dados\")</code>."],
+    ["Baixar os dados públicos", "<code>Rscript R/01_download.R</code> baixa as APACs de quimioterapia (SIA/SUS), o SIM e as tabelas auxiliares do FTP do DATASUS (cerca de 6.870 arquivos)."],
+    ["Montar a coorte", "<code>Rscript R/run.R</code> lê os arquivos, filtra C50 em mulheres, liga os registros pelo CNS criptografado e cria uma linha por paciente, com o desfecho e as populações."],
+    ["Análises descritivas e séries", "<code>R/03_analises.R</code> e <code>R/04_sarima_corrigido.R</code>: proporções, Kaplan-Meier, série temporal e contrafactual da pandemia."],
+    ["Mortalidade", "<code>R/05_mortalidade.R</code>: taxas padronizadas por idade, joinpoint e análise ecológica."],
+    ["Aprendizado de máquina", "Scripts <code>ml/01</code> a <code>ml/17</code>: CNES, distâncias, base de modelagem, modelos, avaliação, interpretação, agrupamento e pós-hoc."],
+    ["Tabelas do site", "<code>Rscript site/R/gerar_dados.R</code> (agregados com supressão) e <code>Rscript site/R/gerar_mapas.R</code> (malhas); depois, <code>quarto render site</code>."],
+    ["Conferir a proteção", "<code>Rscript site/R/auditoria.R</code> varre o repositório e confirma que não há n &lt; 10, identificadores individuais nem caminhos locais."]];
+  document.getElementById("passos").innerHTML = '<div class="grid2">' + passos.map((p, i) =>
+    `<div class="card"><span class="ct">${i + 1}. ${p[0]}</span><p>${p[1]}</p></div>`).join("") + "</div>" +
+    '<p><a class="btn btn-primary" href="https://github.com/kadmielteixeira/atraso-cancer-mama-sus" target="_blank" rel="noopener">Abrir o código no GitHub</a></p>';
+})();
+</script>
+```

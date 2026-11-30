@@ -1,0 +1,106 @@
+---
+pagetitle: "Métodos e limitações"
+---
+
+::: kicker
+Métodos
+:::
+
+# Como o estudo foi feito, em resumo {.titulo}
+
+```{=html}
+<div id="g-fluxo" class="grafico"></div>
+<p class="fonte">Da extração dos registros de câncer de mama (CID C50) no SIA/SUS até a população do desfecho principal. Passe o mouse para ver os números.</p>
+```
+
+Coorte retrospectiva nacional, só com **dados públicos** do DATASUS, processados em R. A base principal são as **APACs** de quimioterapia e hormonioterapia (SIA/SUS), que registram cada mês de tratamento; o **CNES** descreve os hospitais e o **IBGE** permite calcular distâncias. O mesmo paciente foi ligado entre os meses pelo número criptografado do Cartão Nacional de Saúde. O primeiro tratamento foi identificado pela **finalidade** do procedimento (tabela SIGTAP) da primeira APAC, porque a cirurgia não pode ser ligada à paciente nos dados públicos. Os resultados são **associações**, nunca causalidade.
+
+::: grid2
+::: card
+[Fontes]{.ct}
+
+- **SIA/SUS (APAC de quimioterapia):** 31.035.881 registros com CID C50, 27 UFs, 01/2008 a 09/2026.
+- **CNES:** habilitação oncológica, natureza jurídica, profissionais (dezembro do ano anterior ao diagnóstico).
+- **IBGE:** malha municipal (distâncias entre centros dos municípios), população e IDHM.
+- **SIM:** óbitos por câncer de mama (mortalidade, análise ecológica).
+:::
+::: card
+[Coorte e desfecho]{.ct}
+
+- **Casos novos:** washout de 12 meses sem APAC anterior.
+- **Janela:** diagnósticos de 01/2009 a 09/2025; intervalo de 0 a 730 dias.
+- **1º tratamento (decisão M1):** finalidade **prévia**, ou **paliativa no estádio IV**; a **adjuvante** (cirurgia antes) fica fora do principal.
+- **Hormonioterapia incluída (decisão M2)**, com sensibilidade só com quimio.
+- **Desfecho:** início mais de 60 dias depois do diagnóstico.
+:::
+::: card
+[Modelos e validação]{.ct}
+
+- Regressão logística, **multinível** (intercepto por hospital), Random Forest, XGBoost, SVM e rede neural.
+- **Treino 2009–2018**; testes em 2019, 2020–2021 e **2022–2025** (principal); validação geográfica (uma região de fora de cada vez).
+- Hiperparâmetros por validação cruzada de 5 partes **agrupada por hospital**, só no treino.
+- AUC, AUC-PR, Brier e calibração, com IC 95% por bootstrap; justiça por raça/cor, idade e região.
+:::
+::: card
+[Decisões que mudaram resultados]{.ct}
+
+- Finalidade SIGTAP para o 1º tratamento: separou a adjuvância (59% → **44%**).
+- Paliativas só no estádio IV: 48% das hormonioterapias paliativas pareciam recidivas.
+- "Fora do município" sem a distância contínua (correlação de 0,94).
+- Correção do SARIMA: excesso pós-2022 de 6,5 para **3–5 pp**.
+- Pré-registro da análise pós-hoc, rodada uma única vez.
+:::
+:::
+
+## Limitações
+
+::: grid2
+::: card
+[Dados]{.ct}
+
+- A cirurgia não é observável: o 1º tratamento é **inferido** por um código de faturamento.
+- Só entra quem **iniciou** o tratamento no SUS.
+- Distância entre centros dos municípios; raça/cor com sub-registro e mudança de codificação depois de 2022.
+- A mortalidade é **ecológica** (sem ligação individual SIM–APAC) e usa uma projeção populacional de 2018.
+:::
+::: {.card .lar}
+[Análise]{.ct}
+
+- Associações, **não causalidade**.
+- Discriminação modesta: os modelos **não servem** para decisão individual; para hospitais novos, nenhum funciona.
+- A calibração depende do período e da região.
+- A análise pós-hoc é exploratória; o contrafactual da pandemia depende da especificação do modelo.
+:::
+:::
+
+**Diretrizes de relato:** RECORD/STROBE (estudos com dados rotineiros) e TRIPOD+AI (modelos de predição). O estudo usa só dados públicos, anonimizados na origem (Resolução CNS 510/2016).
+
+::: perguntas
+[Perguntas para explorar]{.ct}
+
+1. No fluxograma, qual etapa exclui mais mulheres? Por que ela é necessária?
+2. Por que treinar com 2009–2018 e testar em 2022–2025 é mais exigente do que sortear treino e teste?
+3. Qual limitação você acha que mais pode afetar os resultados? Por quê?
+:::
+
+```{=html}
+<script>
+(async function () {
+  const S = window.S60;
+  const fl = await S.carregar("fluxograma");
+  const v = k => { const r = fl.find(x => x.item === k); return r ? +r.valor : null; };
+  const etapas = [
+    { e: "Registros C50 no SIA (APAC)", n: 31035881 }, { e: "Casos novos (incidentes)", n: 662830 },
+    { e: "Desfecho principal (prévia + paliativa IV)", n: 259421 }];
+  const w = S.largura("g-fluxo");
+  S.desenhar("g-fluxo", Plot.plot({ width: w, height: 200, marginLeft: Math.min(270, w * 0.5), x: { type: "log", label: "Número (escala log)", grid: true, tickFormat: d => S.f0(d) },
+    y: { domain: etapas.map(d => d.e), label: null },
+    marks: [Plot.barX(etapas, { y: "e", x: "n", fill: (d, i) => i === 2 ? S.LA : S.AZ, tip: true, title: d => `${d.e}: ${S.f0(d.n)}` }),
+      Plot.text(etapas, { y: "e", x: "n", text: d => S.f0(d.n), fill: "white", dx: -6, textAnchor: "end", fontWeight: "bold" })] }));
+})();
+</script>
+```
+
+::: fonte
+Excluídas no caminho: 112.596 prevalentes (já em tratamento), 58.304 com datas inválidas ou fora da janela, 6.679 intervalos negativos e 35.160 acima de 730 dias; as adjuvantes formam o desfecho secundário.
+:::

@@ -1,0 +1,95 @@
+---
+pagetitle: "O que os modelos aprenderam"
+---
+
+::: kicker
+Modelos
+:::
+
+# Os modelos acertam pouco mais que uma moeda {.titulo}
+
+```{=html}
+<div class="filtros"><div id="c-teste"></div><div id="c-met"></div></div>
+<div id="g-auc" class="grafico"></div>
+<p class="fonte">Modelos treinados em 2009–2018 e testados em anos futuros. AUC: 0,5 = moeda; 1 = perfeito. Barras: IC 95% por bootstrap (200 reamostragens). Brier: erro médio das probabilidades (menor é melhor; 0,25 = dizer "50%" para todas).</p>
+<h2>Investigação de 2022: o desempenho ano a ano</h2>
+<div id="g-ano" class="grafico"></div>
+<div id="t-adv"></div>
+<h2>O que mais pesa nas previsões (SHAP)</h2>
+<div class="filtros"><div id="c-dep"></div></div>
+<div class="grid2"><div id="g-imp" class="grafico"></div><div id="g-dep" class="grafico"></div></div>
+<p class="fonte">SHAP do XGBoost (modelo A) numa amostra de 20 mil pacientes do treino. Importância: média do |SHAP|. Dependência: SHAP médio por faixa da variável (> 0 empurra a previsão para mais atraso); só faixas com 10 ou mais pacientes.</p>
+```
+
+Foram testados seis algoritmos: regressão logística, **multinível** (logística que sabe em qual hospital está cada paciente), Random Forest, XGBoost, SVM e rede neural (MLP). No teste principal (2022–2025) a AUC ficou entre **0,60 e 0,64**; o melhor foi o multinível (0,635), porque é o único que conhece o hospital. XGBoost e Random Forest ganham só +0,01 a +0,02 sobre a logística, e SVM e MLP, nada. Para **hospitais novos** (ausentes do treino, 4,3% do teste principal), nenhum modelo ordena o risco melhor que o acaso (AUC de 0,46 a 0,47). O ano de 2022 se comportou como os vizinhos: a maior queda de desempenho foi em 2024, e a validação adversarial (sem o volume do hospital, que funciona como um "relógio" de hospital e ano) mostrou que o perfil das pacientes mudou pouco.
+
+::: perguntas
+[Perguntas para explorar]{.ct}
+
+1. Em qual período de teste os modelos acertam mais? O ranking dos algoritmos muda entre os testes?
+2. No gráfico por ano, em qual ano a AUC do XGBoost é mais baixa? E a de 2022?
+3. Qual variável tem o maior SHAP médio? Escolha "Distância" na dependência: o efeito cresce com a distância?
+4. Se um algoritmo complexo não supera a regressão, o que isso diz sobre a informação disponível nos dados?
+:::
+
+```{=html}
+<script>
+(async function () {
+  const S = window.S60;
+  const [boot, ano, adv, advsv, imp, dep] = await Promise.all([
+    S.carregar("desempenho_bootstrap", ["n", "prev", "valor", "ic_inf", "ic_sup"]), S.carregar("desempenho_por_ano", ["n", "prev", "valor", "ic_inf", "ic_sup"]),
+    S.carregar("validacao_adversarial", ["auc_adversarial"]), S.carregar("validacao_adversarial_sem_volume", ["auc_adversarial"]),
+    S.carregar("shap_importancia", ["media_abs_shap"]), S.carregar("shap_dependencia", ["shap_medio", "n"])]);
+  const TESTES = [{ v: "t2022_25", t: "2022–2025 (principal)" }, { v: "t2020_21", t: "2020–2021 (pandemia)" }, { v: "t2019", t: "2019 (pré-pandemia)" }];
+  const MET = [{ v: "auc", t: "AUC" }, { v: "auc_pr", t: "AUC-PR" }, { v: "brier", t: "Brier" }];
+  const est = { teste: "t2022_25", met: "auc", dep: "distancia_km" };
+  S.select("c-teste", "Teste", TESTES, est.teste, v => { est.teste = v; auc(); });
+  S.select("c-met", "Métrica", MET, est.met, v => { est.met = v; auc(); });
+  function auc() {
+    const d = boot.filter(r => r.conjunto === "A" && r.grupo === est.teste && r.metrica === est.met).sort((a, b) => est.met === "brier" ? a.valor - b.valor : b.valor - a.valor);
+    const w = S.largura("g-auc");
+    const dom = est.met === "brier" ? [0.2, 0.27] : est.met === "auc" ? [0.5, 0.7] : [0.5, 0.72];
+    S.desenhar("g-auc", Plot.plot({ width: w, height: 60 + d.length * 40, marginLeft: 120, x: { domain: dom, label: MET.find(m => m.v === est.met).t, grid: true },
+      y: { domain: d.map(r => r.modelo), label: null },
+      marks: [est.met === "auc" ? Plot.ruleX([0.5], { stroke: "#999", strokeDasharray: "4,3" }) : null,
+        Plot.ruleY(d, { y: "modelo", x1: "ic_inf", x2: "ic_sup", stroke: r => r.modelo === "Multinível" ? S.LA : S.AZ, strokeWidth: 4 }),
+        Plot.dot(d, { y: "modelo", x: "valor", fill: r => r.modelo === "Multinível" ? S.LA : S.AZ, r: 7, tip: true,
+          title: r => `${r.modelo}\n${MET.find(m => m.v === est.met).t} ${S.f3(r.valor)} (IC 95%: ${S.f3(r.ic_inf)}–${S.f3(r.ic_sup)})\n${S.f0(r.n)} pacientes no teste` }),
+        Plot.text(d, { y: "modelo", x: "ic_sup", text: r => S.f3(r.valor), dx: 26 })] }));
+  }
+  function porAno() {
+    const d = ano.filter(r => r.metrica === "auc" && /^\d+$/.test(r.grupo)).map(r => ({ ...r, ano: +r.grupo }));
+    const mods = [...new Set(d.map(r => r.modelo))];
+    const w = S.largura("g-ano");
+    S.desenhar("g-ano", Plot.plot({ width: w, height: 300, x: { label: "Ano do diagnóstico (teste)", tickFormat: d => String(d) }, y: { label: "AUC", grid: true, domain: [0.55, 0.7] },
+      color: { domain: mods, range: mods.map(m => m === "XGBoost" ? S.LA : m === "Multinível" ? S.AZ : "#bbb"), legend: true },
+      marks: [Plot.line(d, { x: "ano", y: "valor", z: "modelo", stroke: "modelo", strokeWidth: r => r.modelo === "XGBoost" || r.modelo === "Multinível" ? 3 : 1.5 }),
+        Plot.dot(d, { x: "ano", y: "valor", fill: "modelo", r: 3 }),
+        Plot.tip(d, Plot.pointer({ x: "ano", y: "valor", title: r => `${r.modelo} · ${r.ano}\nAUC ${S.f3(r.valor)} (IC 95%: ${S.f3(r.ic_inf)}–${S.f3(r.ic_sup)})` }))] }));
+    const ls = advsv.map(r => ({ c: r.comparacao.replace("vs", "×"), cj: r.conjunto, a: r.auc_adversarial })).concat(adv.map(r => ({ c: r.comparacao.replace("vs", "×"), cj: "com o volume (relógio de hospital e ano)", a: r.auc_adversarial })));
+    S.tabela("t-adv", ls, [{ k: "c", t: "Validação adversarial: períodos" }, { k: "cj", t: "Variáveis" }, { k: "a", t: "AUC para distinguir os períodos", num: true, f: S.f3 }], { busca: false, max: 12 });
+  }
+  const NOMEV = { uf_res: "UF de residência", idade: "Idade", tipo: "Tipo de terapia", volume: "Volume do hospital", regiao_res: "Região", finalidade: "Finalidade",
+    raca_cor: "Raça/cor", fora_municipio: "Fora do município", natureza: "Natureza jurídica", estadio: "Estádio", ano: "Ano", habilitacao: "Habilitação", mes: "Mês", distancia_km: "Distância" };
+  function shap() {
+    const d = imp.slice().sort((a, b) => b.media_abs_shap - a.media_abs_shap).map(r => ({ v: NOMEV[r.variavel] || r.variavel, s: r.media_abs_shap }));
+    const w = Math.max(300, S.largura("g-imp"));
+    S.desenhar("g-imp", Plot.plot({ width: w, height: 60 + d.length * 24, marginLeft: 130, x: { label: "Média |SHAP| (log-odds)", grid: true }, y: { domain: d.map(r => r.v), label: null },
+      marks: [Plot.barX(d, { y: "v", x: "s", fill: S.AZ, tip: true, title: r => `${r.v}: ${S.f3(r.s)}` })] }));
+    const vs = [...new Set(dep.map(r => r.variavel))];
+    S.select("c-dep", "Dependência SHAP", vs.map(v => ({ v, t: NOMEV[v] || v })), est.dep, v => { est.dep = v; depend(); });
+    depend();
+  }
+  function depend() {
+    let d = dep.filter(r => r.variavel === est.dep);
+    if (est.dep === "idade") d = d.sort((a, b) => parseFloat(a.faixa.slice(1)) - parseFloat(b.faixa.slice(1)));
+    if (est.dep === "ano") d = d.sort((a, b) => +a.faixa - +b.faixa);
+    if (est.dep === "distancia_km") { const o = ["0 (mesmo município)", "1–50", "50–150", "150–300", "> 300"]; d = d.sort((a, b) => o.indexOf(a.faixa) - o.indexOf(b.faixa)); }
+    const w = Math.max(300, S.largura("g-dep"));
+    S.desenhar("g-dep", Plot.plot({ width: w, height: 60 + d.length * 26, marginLeft: 150, x: { label: "SHAP médio (> 0: mais atraso)", grid: true }, y: { domain: d.map(r => r.faixa), label: null },
+      marks: [Plot.ruleX([0], { stroke: "#111" }), Plot.barX(d, { y: "faixa", x: "shap_medio", fill: r => r.shap_medio > 0 ? S.LA : S.AZ, tip: true, title: r => `${r.faixa}: ${S.f3(r.shap_medio)} · ${S.f0(r.n)} pacientes` })] }));
+  }
+  auc(); porAno(); shap(); window.addEventListener("resize", () => { auc(); porAno(); shap(); });
+})();
+</script>
+```
