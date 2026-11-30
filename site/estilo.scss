@@ -176,3 +176,6 @@ a.cartao-a .card { height: 100%; transition: box-shadow .15s; }
 a.cartao-a:hover .card, a.cartao-a:focus .card { box-shadow: 0 3px 12px rgba(31,78,154,.25); }
 a.cartao-a .num { display: block; font-size: 1.9rem; font-weight: 900; color: $navy; line-height: 1.1; }
 a.cartao-a .card.lar .num { color: $orange; }
+/* o Quarto aplica grade de colunas (page-columns) aos blocos em página "full": o mapa ocupa a largura toda */
+.mapa-wrap.page-columns, .mapa-wrap { display: block !important; }
+.mapa-wrap > svg#mapa { position: absolute; inset: 0; width: 100% !important; height: 100% !important; grid-column: auto !important; }
