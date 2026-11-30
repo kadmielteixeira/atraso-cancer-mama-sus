@@ -78,11 +78,12 @@ Os fatores do **serviço** têm as maiores associações: hospital sem habilita�
     const w = S.largura("g-forest");
     const ordem = d.map(x => x.rot);
     S.desenhar("g-forest", Plot.plot({ width: w, height: 70 + d.length * 30, marginLeft: Math.min(300, w * 0.5), marginRight: 50,
-      x: { type: "log", domain: [0.6, 4], label: "OR de começar depois de 60 dias (escala log) → mais atraso", grid: true, ticks: [0.75, 1, 1.5, 2, 3] },
+      x: { type: "log", domain: [0.6, 4], label: "OR de começar depois de 60 dias (escala log) → mais atraso", grid: true, ticks: [0.75, 1, 1.5, 2, 3], tickFormat: v => S.f2(v).replace(",00", "") },
       y: { domain: ordem, label: null }, color: { domain: ["Paciente", "Serviço", "Território"], range: [S.AZ, S.LA, "#555"], legend: true },
       marks: [Plot.ruleX([1], { stroke: "#111", strokeWidth: 1.5 }),
         Plot.ruleY(d.filter(x => x.lo != null), { y: "rot", x1: "lo", x2: "hi", stroke: "bloco", strokeWidth: 3 }),
-        Plot.dot(d, { y: "rot", x: "or", fill: d => d.lo == null ? "white" : d.bloco, stroke: "bloco", strokeWidth: 2, r: 6 }),
+        Plot.dot(d.filter(x => x.lo != null), { y: "rot", x: "or", fill: "bloco", r: 6 }),
+        Plot.dot(d.filter(x => x.lo == null), { y: "rot", x: "or", fill: "white", stroke: "bloco", strokeWidth: 2, r: 6 }),
         Plot.text(d, { y: "rot", x: 4, text: d => S.f2(d.or), textAnchor: "end", dx: 44, fontWeight: "bold" }),
         Plot.tip(d, Plot.pointer({ y: "rot", x: "or", title: r => `${r.rot}\nOR ${S.f2(r.or)}${r.lo != null ? " (IC 95%: " + S.f2(r.lo) + "–" + S.f2(r.hi) + ")" : ""}\n${r.expl}` }))] }));
   }
@@ -92,7 +93,7 @@ Os fatores do **serviço** têm as maiores associações: hospital sem habilita�
     const long = d.flatMap(r => [{ rot: r.rot, p: "Treino 2009–2018", or: r.a }, { rot: r.rot, p: "2022–2025", or: r.b }]);
     const w = S.largura("g-tempo");
     S.desenhar("g-tempo", Plot.plot({ width: w, height: 70 + d.length * 32, marginLeft: Math.min(300, w * 0.5),
-      x: { type: "log", label: "OR (escala log)", grid: true, ticks: [0.5, 0.75, 1, 1.5, 2, 3, 5] }, y: { domain: d.map(r => r.rot), label: null },
+      x: { type: "log", label: "OR (escala log)", grid: true, ticks: [0.5, 0.75, 1, 1.5, 2, 3, 5], tickFormat: v => S.f2(v).replace(",00", "") }, y: { domain: d.map(r => r.rot), label: null },
       color: { domain: ["Treino 2009–2018", "2022–2025"], range: [S.AZ, S.LA], legend: true },
       marks: [Plot.ruleX([1], { stroke: "#111" }), Plot.link(d, { y1: "rot", y2: "rot", x1: "a", x2: "b", stroke: "#aaa", strokeWidth: 2, markerEnd: "arrow" }),
         Plot.dot(long, { y: "rot", x: "or", fill: "p", r: 6, tip: true, title: r => `${r.rot}\n${r.p}: OR ${S.f2(r.or)}` })] }));

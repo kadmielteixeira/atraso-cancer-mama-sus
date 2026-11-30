@@ -77,7 +77,7 @@ O **MOR** (razão de chances mediana) compara a chance de atraso da mesma pacien
     const d = rk.filter(filtro).sort((a, b) => a.or - b.or); d.forEach((h, i) => h.pos = i + 1);
     const w = S.largura("g-rank");
     const fig = Plot.plot({ width: w, height: Math.min(520, Math.max(260, w * 0.6)), x: { label: `Hospitais (${d.length}), do menor ao maior efeito`, ticks: [] },
-      y: { type: "log", label: "Chance de atraso vs hospital médio (OR)", grid: true, ticks: [0.25, 0.5, 1, 2, 4] },
+      y: { type: "log", label: "Chance de atraso vs hospital médio (OR)", grid: true, ticks: [0.25, 0.5, 1, 2, 4], tickFormat: v => S.f2(v).replace(",00", "") },
       marks: [Plot.ruleY([1], { stroke: "#111", strokeWidth: 1.5 }),
         Plot.ruleX(d, { x: "pos", y1: "or_inf", y2: "or_sup", stroke: h => h.or_inf > 1 ? S.LA : h.or_sup < 1 ? S.AZ : "#bbb", strokeWidth: d.length > 120 ? 1 : 2 }),
         Plot.dot(d, { x: "pos", y: "or", fill: h => h.or_inf > 1 ? S.LA : h.or_sup < 1 ? S.AZ : "#888", r: d.length > 120 ? 2.2 : 3.5 }),
