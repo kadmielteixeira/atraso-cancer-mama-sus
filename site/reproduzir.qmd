@@ -14,14 +14,6 @@ Reprodutibilidade
 
 Todo o processamento foi feito em **R**, com controle de versão (git), seeds fixas e pacotes registrados no `renv.lock`. Os dados brutos não estão no repositório (são grandes e já são públicos no DATASUS); o código baixa tudo do FTP oficial. A pasta local dos dados é indicada pela variável de ambiente `DATASUS_MAMA_DADOS`. Cada decisão metodológica, com data, motivo e impacto, está em `DECISOES.md`.
 
-::: perguntas
-[Perguntas para explorar]{.ct}
-
-1. Abra o `DECISOES.md` no repositório e encontre a decisão que define o 1º tratamento pela finalidade SIGTAP. Qual foi o motivo?
-2. Por que fixar a seed é importante para refazer o bootstrap e a validação cruzada?
-3. Quais arquivos do repositório geram as tabelas deste site?
-:::
-
 ```{=html}
 <script>
 (function () {
@@ -32,7 +24,7 @@ Todo o processamento foi feito em **R**, com controle de versão (git), seeds fi
     ["Análises descritivas e séries", "<code>R/03_analises.R</code> e <code>R/04_sarima_corrigido.R</code>: proporções, Kaplan-Meier, série temporal e contrafactual da pandemia."],
     ["Mortalidade", "<code>R/05_mortalidade.R</code>: taxas padronizadas por idade, joinpoint e análise ecológica."],
     ["Aprendizado de máquina", "Scripts <code>ml/01</code> a <code>ml/17</code>: CNES, distâncias, base de modelagem, modelos, avaliação, interpretação, agrupamento e pós-hoc."],
-    ["Tabelas do site", "<code>Rscript site/R/gerar_dados.R</code> (agregados com supressão) e <code>Rscript site/R/gerar_mapas.R</code> (malhas); depois, <code>quarto render site</code>."],
+    ["Tabelas do site", "<code>Rscript site/R/gerar_dados.R</code> (agregados com supressão), <code>Rscript site/R/gerar_mapas.R</code> (malhas) e <code>Rscript site/R/gerar_painel.R</code> (dados do painel); depois, <code>quarto render site</code>."],
     ["Conferir a proteção", "<code>Rscript site/R/auditoria.R</code> varre o repositório e confirma que não há n &lt; 10, identificadores individuais nem caminhos locais."]];
   document.getElementById("passos").innerHTML = '<div class="grid2">' + passos.map((p, i) =>
     `<div class="card"><span class="ct">${i + 1}. ${p[0]}</span><p>${p[1]}</p></div>`).join("") + "</div>" +

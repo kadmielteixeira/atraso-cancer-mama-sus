@@ -1,0 +1,30 @@
+---
+pagetitle: "Análises"
+---
+
+::: kicker
+Análises
+:::
+
+# O que os dados mostram {.titulo}
+
+```{=html}
+<div class="grid3">
+  <a class="cartao-a" href="fatores.html"><div class="card lar"><span class="ct">Fatores associados</span><span class="num">2,57</span>OR de atraso em hospital sem habilitação oncológica</div></a>
+  <a class="cartao-a" href="hospitais.html"><div class="card"><span class="ct">Hospitais</span><span class="num">1,96</span>a mesma paciente, em outro hospital, quase dobra a chance</div></a>
+  <a class="cartao-a" href="distancia.html"><div class="card lar"><span class="ct">Longe de casa</span><span class="num">+4 pp</span>de atraso para quem trata fora do município</div></a>
+  <a class="cartao-a" href="equidade.html"><div class="card"><span class="ct">Equidade</span><span class="num">1,20</span>OR para mulheres pretas, mesmo no mesmo hospital</div></a>
+  <a class="cartao-a" href="tendencia.html"><div class="card lar"><span class="ct">Tendência e pandemia</span><span class="num">41% → 50%</span>de atraso, de 2009 a 2022</div></a>
+  <a class="cartao-a" href="tempo.html"><div class="card"><span class="ct">Tempo até o tratamento</span><span class="num">54 dias</span>mediana; 75 na hormonioterapia</div></a>
+  <a class="cartao-a" href="mortalidade.html"><div class="card lar"><span class="ct">Mortalidade</span><span class="num">13,9</span>óbitos por 100 mil mulheres em 2024 (+0,8%/ano)</div></a>
+  <a class="cartao-a" href="modelos.html"><div class="card"><span class="ct">Modelos</span><span class="num">0,62</span>AUC: pouco mais que uma moeda</div></a>
+  <a class="cartao-a" href="predicao.html"><div class="card lar"><span class="ct">Predição</span><span class="num">0,66</span>AUC no diagnóstico, com a região de saúde</div></a>
+  <a class="cartao-a" href="robustez.html"><div class="card"><span class="ct">Robustez</span><span class="num">≤ 2 pp</span>de variação entre as definições testadas</div></a>
+  <a class="cartao-a" href="poshoc.html"><div class="card lar"><span class="ct">Pós-hoc</span><span class="num">0,61 → 0,70</span>AUC com o passado do próprio hospital</div></a>
+  <a class="cartao-a" href="metodos.html"><div class="card"><span class="ct">Métodos</span><span class="num">259.421</span>mulheres, só com dados públicos do DATASUS</div></a>
+</div>
+```
+
+::: frase
+As causas mais importantes do atraso, como a fila da regulação estadual, o tempo para conseguir a consulta e a situação social da paciente, **não são registradas em nenhuma base pública**. Isso não é defeito da tese. Mostrar até onde os dados públicos conseguem explicar, e o que fica sem explicação, **também é um achado**.
+:::

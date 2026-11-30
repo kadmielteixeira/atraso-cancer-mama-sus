@@ -3,46 +3,42 @@ pagetitle: "Fatores associados"
 ---
 
 ::: kicker
-Resultados · resposta à pergunta
+Análises · resposta à pergunta
 :::
 
-# Fatores associados ao descumprimento da Lei dos 60 Dias {.titulo}
+# Fatores associados ao atraso {.titulo}
 
 ```{=html}
-<div class="filtros"><div id="c-mod"></div><div id="c-grupo"></div></div>
-<div id="g-forest" class="grafico"></div>
-<p class="fonte">Odds ratios (OR) ajustadas com IC 95%, treino 2009–2018 (ajustadas também por UF, mês e ano do diagnóstico, não mostrados). "Fora do município": modelo sem a distância contínua (as duas variáveis andam juntas). Passe o mouse ou toque em um ponto para ler a explicação.</p>
+<div id="vistas"></div>
 ```
-
-::: grid2
-::: card
-[Como ler uma OR]{.ct}
-A **chance** (odds) é p ÷ (1 − p). Na hormonioterapia, 58,2% atrasam: chance = 0,582 ÷ 0,418 = **1,39**. Na quimio, 42,8%: chance = 0,428 ÷ 0,572 = **0,75**. A **OR** divide uma chance pela outra: 1,39 ÷ 0,75 = **1,86**. OR = 1: sem associação; > 1: mais chance de atraso; < 1: menos chance. Se o IC 95% cruza o 1, a associação é incerta.
-:::
-::: {.card .lar}
-[Cuidado: OR não é "risco X vezes maior"]{.ct}
-Quando o desfecho é frequente (aqui, 44%), a OR exagera o risco relativo. Na hormonioterapia, a OR bruta é 1,86, mas o risco é **1,36 vez** maior (0,582 ÷ 0,428). A OR **ajustada** (no gráfico, 1,94 no multinível) compara mulheres parecidas nos outros fatores.
-:::
-:::
-
-Os fatores do **serviço** têm as maiores associações: hospital sem habilitação oncológica (OR 2,57) e UNACON em comparação com CACON (OR 1,98). Na **paciente**, pesam a hormonioterapia (1,94), a doença metastática (paliativa no estádio IV, 1,30), a idade mais avançada e a raça/cor preta (1,20). No **território**, tratar fora do município de residência (1,22). O modelo **multinível** compara pacientes dentro do mesmo hospital; a **logística** compara na população toda. Tudo é associação: nenhuma OR prova que o fator causa o atraso.
-
-## Associações que mudaram no tempo
 
 ```{=html}
-<div id="g-tempo" class="grafico"></div>
-<p class="fonte">Regressão logística (sem o ano), ajustada no treino (2009–2018) e reestimada no teste principal (2022–2025).</p>
+<div id="v1"><div class="filtros"><div id="c-mod"></div><div id="c-grupo"></div></div><div id="g-forest" class="grafico"></div></div>
+<div id="v2"><div id="g-tempo" class="grafico"></div></div>
 ```
 
-::: perguntas
-[Perguntas para explorar]{.ct}
-
-1. Qual fator tem a maior OR? Ele é da paciente, do serviço ou do território?
-2. Troque de "Multinível" para "Logística". Qual OR muda mais? Por que comparar dentro do mesmo hospital pode mudar a associação?
-3. No gráfico do tempo, qual associação ficou mais forte em 2022–2025 e qual se inverteu?
-4. Por que a OR da hormonioterapia no gráfico (1,94) é diferente da OR do exemplo (1,86)?
+::: lead2
+Os fatores do serviço têm as maiores associações: hospital sem habilitação oncológica (OR 2,57) e UNACON em vez de CACON (1,98). Na paciente pesam a hormonioterapia (1,94), a doença metastática (1,30) e a raça/cor preta (1,20); no território, tratar fora do município (1,22).
 :::
 
+```{=html}
+<details class="como-ler"><summary>Como ler este gráfico</summary><div>
+```
+
+- **OR (odds ratio):** compara a chance de atraso entre dois grupos. Chance = p ÷ (1 − p). Ex.: hormonioterapia, 58,2% atrasam → chance 1,39; quimio, 42,8% → 0,75; OR = 1,39 ÷ 0,75 = 1,86.
+- **OR = 1:** sem associação; **> 1:** mais chance de atraso; **< 1:** menos. Se a barra (IC 95%) cruza o 1, a associação é incerta.
+- **Cuidado:** com desfecho frequente (44%), a OR exagera o risco relativo. Na hormonioterapia, OR bruta 1,86, mas o risco é 1,36 vez maior.
+- **Ajustada:** compara mulheres parecidas nos outros fatores (também UF, mês e ano). O **multinível** compara dentro do mesmo hospital; a **logística**, na população toda. Círculo vazado: contraste de idade ou volume, sem IC.
+- **Fora do município:** vem de um modelo sem a distância contínua (as duas variáveis andam juntas).
+- **Aba "Mudança no tempo":** a mesma regressão (sem o ano) no treino 2009–2018 e reestimada em 2022–2025.
+
+```{=html}
+</div></details>
+```
+
+```{=html}
+<script>S60.vistas("vistas", [{t: "Odds ratios", ids: ["v1"]},{t: "Mudança no tempo", ids: ["v2"]}]);</script>
+```
 ```{=html}
 <script>
 (async function () {

@@ -3,40 +3,40 @@ pagetitle: "Mortalidade"
 ---
 
 ::: kicker
-Resultados
+Análises
 :::
 
 # Mortalidade por câncer de mama: tendência e relação com o atraso {.titulo}
 
 ```{=html}
-<div class="filtros"><div id="c-nivel"></div><div id="c-uf"></div></div>
-<div id="g-taxa" class="grafico"></div>
-<p class="fonte">Taxa de mortalidade por câncer de mama em mulheres, padronizada por idade (população mundial da OMS), por 100 mil. Óbitos: SIM/DATASUS; população: projeção do IBGE por sexo e idade. 2025 é preliminar (círculo vazado). Valores com menos de 10 óbitos ficam ocultos.</p>
-<div id="t-apc"></div>
+<div id="vistas"></div>
 ```
 
-::: aviso
-**Análise ecológica.** Não é possível acompanhar a sobrevida de cada paciente com dados públicos: o SIM (óbitos) não traz o cartão do SUS e não pode ser ligado às APACs (tratamento). Por isso, a relação entre atraso e mortalidade foi analisada no nível de **estado e ano**. Ela mostra padrões entre estados e **não permite conclusões sobre cada mulher**.
+```{=html}
+<div id="v1"><div class="filtros"><div id="c-nivel"></div><div id="c-uf"></div></div><div id="g-taxa" class="grafico"></div><div id="t-apc"></div></div>
+<div id="v2"><div class="filtros"><div id="c-mod"></div></div><div id="g-eco" class="grafico"></div></div>
+```
+
+::: lead2
+A mortalidade padronizada subiu de 12,4 para 13,9 por 100 mil mulheres entre 2009 e 2024 (+0,8% ao ano), com a taxa mais alta no Sul e a maior alta no Norte e no Nordeste. Na análise ecológica por estado e ano, o atraso não se associou à mortalidade dos 5 anos seguintes, o que não permite conclusões sobre cada mulher.
 :::
 
 ```{=html}
-<h2>Os estados que atrasam mais têm mais mortes nos anos seguintes?</h2>
-<div class="filtros"><div id="c-mod"></div></div>
-<div id="g-eco" class="grafico"></div>
-<p class="fonte">Painel de 27 UFs × ano (exposição: 2009–2023). Regressão com efeitos fixos de UF e de ano e erro-padrão robusto agrupado por UF; um modelo para cada defasagem. Ponto: variação da taxa (por 100 mil) para cada 10 pontos percentuais a mais de atraso; barra: IC 95%.</p>
+<details class="como-ler"><summary>Como ler este gráfico</summary><div>
 ```
 
-No Brasil, a taxa padronizada subiu de **12,4** (2009) para **13,9** mortes por 100 mil mulheres (2024), em média **+0,8% ao ano**. A regressão joinpoint encontrou três fases: alta de 1,1% ao ano até 2018, queda de 1,5% ao ano entre 2018 e 2021 e nova alta de 2,1% ao ano até 2024. O **Sul tem a taxa mais alta** em todos os anos (15,2 em 2024), seguido pelo Sudeste (14,4); o **Norte** (+2,9% ao ano) e o **Nordeste** (+1,9%) crescem mais, partindo de taxas mais baixas. Na análise ecológica, **nenhuma defasagem** (1 a 5 anos) mostrou associação entre a proporção de atraso e a mortalidade: todos os IC 95% incluem o zero. Isso **não contradiz** a evidência individual de que o atraso aumenta a mortalidade: o painel tem só 27 estados, a exposição varia pouco dentro de cada estado e a mortalidade de um ano reflete diagnósticos de muitos anos.
+- **Taxa padronizada por idade** (população mundial da OMS), por 100 mil mulheres. Óbitos: SIM; população: projeção do IBGE por sexo e idade. 2025 é preliminar (círculo vazado); valores com menos de 10 óbitos ficam ocultos.
+- **Tabela:** tendência por joinpoint (variação percentual anual por segmento, APC, e média do período, AAPC), com IC 95%.
+- **Aba "Relação com o atraso":** painel de 27 UFs × ano, com efeitos fixos de UF e de ano e erro-padrão agrupado por UF. Ponto = variação da taxa para +10 pp de atraso, 1 a 5 anos depois; todas as barras cruzam o zero.
+- **Por que ecológica:** o SIM não traz o cartão do SUS e não pode ser ligado às APACs. O resultado nulo não contradiz a evidência individual de que o atraso aumenta a mortalidade: o desenho tem pouco poder e a mortalidade de um ano reflete diagnósticos de muitos anos.
 
-::: perguntas
-[Perguntas para explorar]{.ct}
+```{=html}
+</div></details>
+```
 
-1. Em "Brasil e regiões", qual região tem a maior taxa em 2024? E a maior alta (APC/AAPC) no período?
-2. Escolha um estado do Norte e um do Sul. As tendências são parecidas?
-3. No gráfico ecológico, alguma barra fica inteira acima do zero? O que isso quer dizer?
-4. Por que uma análise por estado não serve para dizer quanto o atraso aumenta o risco de morte de uma mulher?
-:::
-
+```{=html}
+<script>S60.vistas("vistas", [{t: "Tendência", ids: ["v1"]},{t: "Relação com o atraso", ids: ["v2"]}]);</script>
+```
 ```{=html}
 <script>
 (async function () {

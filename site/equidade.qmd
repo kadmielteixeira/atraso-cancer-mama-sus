@@ -3,35 +3,41 @@ pagetitle: "Equidade"
 ---
 
 ::: kicker
-Resultados
+Análises
 :::
 
 # A desigualdade racial tem dois mecanismos {.titulo}
 
 ```{=html}
-<div class="filtros"><div id="c-var"></div><div id="c-local"></div><div id="c-per"></div></div>
-<div id="g-grupos" class="grafico"></div>
-<p class="fonte">% de início depois de 60 dias por grupo, com IC 95%. Grupos pequenos ficam ocultos (dados protegidos). Raça/cor como registrada na APAC.</p>
-<h2>Dentro ou entre os hospitais?</h2>
-<div id="g-mec" class="grafico"></div>
-<p class="fonte">OR em relação a mulheres brancas, treino 2009–2018. Logística: compara na população toda. Multinível: compara mulheres atendidas no mesmo hospital.</p>
-<h2>Os modelos erram mais para quem?</h2>
-<div class="filtros"><div id="c-mod"></div></div>
-<div id="g-just" class="grafico"></div>
-<p class="fonte">Intercepto de calibração no teste 2022–2025: quanto mais positivo, mais o modelo <b>subestima</b> o risco de atraso daquele grupo. Indígenas: poucas pacientes no teste para concluir.</p>
+<div id="vistas"></div>
 ```
 
-Para as **mulheres pardas**, a OR cai de 1,18 para **1,04** quando se compara dentro do mesmo hospital: a desvantagem vem sobretudo de **onde** elas são atendidas (mais frequentemente em hospitais que atrasam mais), um mecanismo de **composição**. Para as **mulheres pretas**, a OR passa de 1,26 para **1,20**: a diferença **persiste dentro do serviço**, por processos que os dados públicos não mostram. Os modelos também erram de forma desigual: o XGBoost subestima mais o risco de pardas (+0,37) e pretas (+0,33) do que o de brancas (+0,23). Cada mecanismo pede uma ação diferente: entre os serviços (parda) e dentro deles (preta).
+```{=html}
+<div id="v1"><div class="filtros"><div id="c-var"></div><div id="c-local"></div><div id="c-per"></div></div><div id="g-grupos" class="grafico"></div></div>
+<div id="v2"><div id="g-mec" class="grafico"></div></div>
+<div id="v3"><div class="filtros"><div id="c-mod"></div></div><div id="g-just" class="grafico"></div></div>
+```
 
-::: perguntas
-[Perguntas para explorar]{.ct}
-
-1. Escolha a sua região. Em qual grupo de raça/cor a proporção de atraso é maior? A diferença existe em todos os períodos?
-2. Troque para "Faixa etária". O atraso aumenta com a idade em todas as regiões?
-3. No gráfico dos mecanismos, por que a OR das mulheres pardas quase chega a 1 no multinível e a das pretas não?
-4. No gráfico de justiça, qual modelo subestima menos o risco de mulheres pretas?
+::: lead2
+Para as mulheres pardas, a desvantagem quase some no mesmo hospital (OR 1,18 → 1,04): ela vem de onde são atendidas. Para as mulheres pretas, persiste dentro do serviço (1,26 → 1,20).
 :::
 
+```{=html}
+<details class="como-ler"><summary>Como ler este gráfico</summary><div>
+```
+
+- **Aba "Por grupo":** % de início depois de 60 dias por raça/cor ou faixa etária, com IC 95%; tracejado = total do local. Grupos pequenos ficam ocultos.
+- **Aba "Dois mecanismos":** OR em relação às brancas. Logística = população toda; multinível = mesmo hospital. Se a OR cai muito no multinível, a diferença está **entre** os hospitais (composição); se fica, está **dentro** deles.
+- **Aba "Justiça dos modelos":** intercepto de calibração no teste 2022–2025; > 0 = o modelo subestima o risco daquele grupo. O XGBoost subestima mais pardas (+0,37) e pretas (+0,33) do que brancas (+0,23).
+- **Raça/cor** como registrada na APAC; há sub-registro, e indígenas são poucos para conclusões.
+
+```{=html}
+</div></details>
+```
+
+```{=html}
+<script>S60.vistas("vistas", [{t: "Por grupo", ids: ["v1"]},{t: "Dois mecanismos", ids: ["v2"]},{t: "Justiça dos modelos", ids: ["v3"]}]);</script>
+```
 ```{=html}
 <script>
 (async function () {

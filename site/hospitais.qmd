@@ -3,68 +3,53 @@ pagetitle: "Hospitais"
 ---
 
 ::: kicker
-Resultados
+Análises
 :::
 
 # O hospital pesa mais do que a paciente {.titulo}
 
 ```{=html}
-<div class="filtros"><div id="c-uf"></div><div id="c-reg"></div><div id="c-hab"></div><div id="c-nat"></div></div>
-<div id="g-rank" class="grafico"></div>
-<p class="fonte">Cada ponto é um hospital com pelo menos 30 pacientes no treino (2009–2018); a barra é o IC 95%. Eixo: chance de atraso em relação a um hospital médio, depois de considerar o perfil das pacientes e as variáveis do modelo (habilitação, natureza, volume, UF, distância). Toque em um ponto para ver o hospital.</p>
-<div id="cartao-h"></div>
-<div id="g-hano" class="grafico"></div>
-<h2>Tabela dos hospitais</h2>
-<div id="t-hosp"></div>
+<div id="vistas"></div>
 ```
-
-::: aviso
-**Não é um ranking de qualidade.** A posição de cada hospital é uma **associação ajustada**: mostra quanto o atraso das suas pacientes difere do esperado para pacientes e hospitais parecidos. Ela não mede a qualidade do cuidado e pode refletir coisas fora do controle do hospital, como a fila da regulação, o encaminhamento tardio ou o perfil social das pacientes, que não estão nos dados.
-:::
-
-::: grid3
-::: {.statbox .lar}
-[1,96]{.stat}
-[**MOR:** trocando a mesma paciente para outro hospital sorteado ao acaso, a chance de atraso dela, em mediana, quase dobra]{.stat-label}
-:::
-::: statbox
-[13%]{.stat}
-[**ICC:** parte de toda a variação do atraso que fica entre hospitais]{.stat-label}
-:::
-::: statbox
-[20%]{.stat}
-[da variação entre hospitais é explicada pelos fatores medidos; o resto não está nos dados públicos]{.stat-label}
-:::
-:::
-
-## Tipos de hospital (agrupamento, k = 6)
 
 ```{=html}
-<div id="g-clusters" class="grafico"></div>
-<p class="fonte">312 hospitais com 30 pacientes ou mais, agrupados por PAM (k-medoides) com distância de Gower a partir de porte, habilitação, natureza jurídica, % de estádio IV e % de hormonioterapia, sem usar o atraso nem a região. O atraso de cada grupo foi calculado depois.</p>
+<div id="v1"><div class="filtros"><div id="c-uf"></div><div id="c-reg"></div><div id="c-hab"></div><div id="c-nat"></div></div>
+<div id="g-rank" class="grafico"></div><div id="cartao-h"></div><div id="g-hano" class="grafico"></div><div id="t-hosp"></div></div>
+<div id="v2"><div id="g-clusters" class="grafico"></div></div>
 ```
 
-O **MOR** (razão de chances mediana) compara a chance de atraso da mesma paciente em dois hospitais sorteados ao acaso; 1,96 é maior que quase todas as ORs das características da paciente. O **ICC** de 13% diz que uma parte importante da variação está entre hospitais, e os fatores medidos explicam só 20% dela. No agrupamento, o atraso vai de **31,9%** nos UNACON privados empresariais a **49,2%** nos UNACON públicos; o grupo sem habilitação tem 74,9%, mas são só 11 hospitais, e o grupo "CACON público" é instável (8 hospitais).
-
-::: perguntas
-[Perguntas para explorar]{.ct}
-
-1. Filtre pelo seu estado. Quantos hospitais ficam acima de 1 (mais atraso que o esperado) com o IC inteiro acima de 1?
-2. Compare UNACON e CACON no filtro de habilitação. A dispersão dos hospitais é parecida?
-3. Escolha um hospital: a taxa bruta dele mudou ao longo dos anos?
-4. Por que um hospital pode ter taxa bruta alta e, mesmo assim, ficar perto de 1 no ranking ajustado?
+::: lead2
+A mesma paciente, em outro hospital sorteado ao acaso, teria em mediana quase o dobro de chance de atraso (MOR 1,96). A posição no ranking é uma associação ajustada pelo perfil das pacientes, não um julgamento de qualidade.
 :::
 
+```{=html}
+<details class="como-ler"><summary>Como ler este gráfico</summary><div>
+```
+
+- **Cada ponto** é um hospital com 30 ou mais pacientes no treino (2009–2018); a barra é o IC 95%. Eixo: chance de atraso em relação a um hospital médio, depois de considerar o perfil das pacientes e as variáveis do modelo (habilitação, natureza, volume, UF, distância). Laranja: IC inteiro acima de 1; azul: inteiro abaixo.
+- **Toque num ponto ou na tabela** para ver o hospital, a taxa por ano e o link para a ficha oficial do CNES.
+- **MOR 1,96:** razão de chances mediana entre dois hospitais sorteados. **ICC 13%:** parte de toda a variação do atraso que fica entre hospitais. Os fatores medidos explicam só **20%** dessa variação.
+- **Não é ranking de qualidade:** pode refletir fila da regulação, encaminhamento tardio ou perfil social das pacientes, que não estão nos dados.
+- **Aba "Tipos de hospital":** 312 hospitais agrupados por PAM (k-medoides) com distância de Gower (porte, habilitação, natureza, % estádio IV, % hormonioterapia), sem usar o atraso. Vai de 31,9% (UNACON privado) a 49,2% (UNACON público); "sem habilitação" tem poucos hospitais e "CACON público" é instável (*).
+
+```{=html}
+</div></details>
+```
+
+```{=html}
+<script>S60.vistas("vistas", [{t: "Ranking ajustado", ids: ["v1"]},{t: "Tipos de hospital", ids: ["v2"]}]);</script>
+```
 ```{=html}
 <script>
 (async function () {
   const S = window.S60;
-  const [hosp, hano, cl, nomesL] = await Promise.all([
+  const [hosp, hano, cl, nomesL, cnesL] = await Promise.all([
     S.carregar("hospitais", ["n_total", "pct_bruta", "n_treino", "or", "or_inf", "or_sup", "taxa_aj", "taxa_aj_inf", "taxa_aj_sup"]),
     S.carregar("hospitais_ano", ["ano", "n", "pct", "ic_inf", "ic_sup"]), S.carregar("clusters_grupos", ["n_estab", "pacientes", "atraso_ponderado", "jaccard_bootstrap"]),
-    S.carregar("municipios_nomes")]);
+    S.carregar("municipios_nomes"), S.carregar("cnes_nomes")]);
   const nomes = new Map(nomesL.map(d => [d.cod_mun, d.name_muni]));
-  hosp.forEach(h => { h.mun = nomes.get(h.mun_est) || h.mun_est; h.ficha = `https://cnes.datasus.gov.br/pages/estabelecimentos/ficha/identificacao/${h.mun_est}${h.cnes}`; });
+  const cn = new Map(cnesL.map(d => [d.cnes, d.nome_estab]));
+  hosp.forEach(h => { h.mun = nomes.get(h.mun_est) || h.mun_est; h.nome = cn.get(h.cnes) || ("CNES " + h.cnes); h.ficha = `https://cnes.datasus.gov.br/pages/estabelecimentos/ficha/identificacao/${h.mun_est}${h.cnes}`; });
   const rk = hosp.filter(h => h.or != null);
   const uniq = k => [...new Set(rk.map(h => h[k]).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
   const est = { uf: "Todos", reg: "Todos", hab: "Todos", nat: "Todos", sel: null };
@@ -81,14 +66,14 @@ O **MOR** (razão de chances mediana) compara a chance de atraso da mesma pacien
       marks: [Plot.ruleY([1], { stroke: "#111", strokeWidth: 1.5 }),
         Plot.ruleX(d, { x: "pos", y1: "or_inf", y2: "or_sup", stroke: h => h.or_inf > 1 ? S.LA : h.or_sup < 1 ? S.AZ : "#bbb", strokeWidth: d.length > 120 ? 1 : 2 }),
         Plot.dot(d, { x: "pos", y: "or", fill: h => h.or_inf > 1 ? S.LA : h.or_sup < 1 ? S.AZ : "#888", r: d.length > 120 ? 2.2 : 3.5 }),
-        Plot.tip(d, Plot.pointer({ x: "pos", y: "or", title: h => `CNES ${h.cnes} · ${h.mun} (${h.uf})\n${h.habilitacao} · ${h.natureza}\nOR ${S.f2(h.or)} (IC 95%: ${S.f2(h.or_inf)}–${S.f2(h.or_sup)})\nTaxa bruta: ${S.pct(h.pct_bruta)} · ${S.f0(h.n_total)} pacientes` }))] });
+        Plot.tip(d, Plot.pointer({ x: "pos", y: "or", title: h => `${h.nome}\n${h.mun} (${h.uf}) · CNES ${h.cnes}\n${h.habilitacao} · ${h.natureza}\nOR ${S.f2(h.or)} (IC 95%: ${S.f2(h.or_inf)}–${S.f2(h.or_sup)})\nTaxa bruta: ${S.pct(h.pct_bruta)} · ${S.f0(h.n_total)} pacientes` }))] });
     fig.addEventListener("input", () => { if (fig.value) { est.sel = fig.value.cnes; cartao(); } });
     S.desenhar("g-rank", fig);
   }
   function cartao() {
     const h = hosp.find(x => x.cnes === est.sel);
     if (!h) { S.html("cartao-h", `<div class="selcard"><span class="muted">Toque em um hospital no gráfico ou na tabela.</span></div>`); S.html("g-hano", ""); return; }
-    S.html("cartao-h", `<div class="selcard"><div class="nome">CNES ${h.cnes} · ${h.mun} (${h.uf})</div>
+    S.html("cartao-h", `<div class="selcard"><div class="nome">${h.nome}</div><div class="muted">${h.mun} (${h.uf}) · CNES ${h.cnes}</div>
       <div class="muted">${h.habilitacao || "—"} · ${h.natureza || "—"}${h.grupo ? " · grupo: " + h.grupo : ""}</div>
       <div>Taxa bruta (2009–2025): <b>${S.pct(h.pct_bruta)}</b> de ${S.f0(h.n_total)} pacientes · efeito ajustado: <b>OR ${S.f2(h.or)}</b>${h.or != null ? ` (IC 95%: ${S.f2(h.or_inf)}–${S.f2(h.or_sup)})` : " (fora do ranking: menos de 30 pacientes no treino)"}
       ${h.taxa_aj != null ? `· taxa estimada para uma paciente de perfil médio: <b>${S.pct(h.taxa_aj)}</b>` : ""}</div>
@@ -102,7 +87,7 @@ O **MOR** (razão de chances mediana) compara a chance de atraso da mesma pacien
   }
   function tab() {
     const ls = hosp.filter(filtro);
-    S.tabela("t-hosp", ls, [{ k: "cnes", t: "CNES", html: h => `<a href="#" data-c="${h.cnes}">${h.cnes}</a>` }, { k: "mun", t: "Município" }, { k: "uf", t: "UF" },
+    S.tabela("t-hosp", ls, [{ k: "nome", t: "Hospital", html: h => `<a href="#" data-c="${h.cnes}">${h.nome}</a>` }, { k: "mun", t: "Município" }, { k: "uf", t: "UF" },
       { k: "habilitacao", t: "Habilitação" }, { k: "natureza", t: "Natureza" }, { k: "n_total", t: "Pacientes", num: true, f: S.f0 },
       { k: "pct_bruta", t: "% > 60 d (bruta)", num: true, f: S.f1 }, { k: "or", t: "OR ajustada", num: true, f: S.f2 },
       { k: "taxa_aj", t: "Taxa p/ perfil médio (%)", num: true, f: S.f1 }], { ordem: "or", max: 15 });

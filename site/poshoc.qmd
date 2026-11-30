@@ -3,36 +3,41 @@ pagetitle: "Pós-hoc (Andersen)"
 ---
 
 ::: kicker
-Modelos · análise exploratória
+Análises · exploratória
 :::
 
 # O que mais prevê o atraso é o passado do próprio hospital {.titulo}
 
 ```{=html}
-<div class="filtros"><div id="c-teste"></div><div id="c-alg"></div></div>
-<div id="g-etapas" class="grafico"></div>
-<p class="fonte">AUC a cada bloco de variáveis acrescentado, em sequência fixa (pré-registrada): A original → + paciente (HER2) → + serviço (carga, oncologistas) → + território → + taxa de atraso do hospital no ano anterior. Barras: IC 95% por bootstrap.</p>
-<div id="g-var" class="grafico"></div>
-<h2>As associações das novas variáveis</h2>
-<div class="filtros"><div id="c-mod"></div></div>
-<div id="g-or" class="grafico"></div>
+<div id="vistas"></div>
 ```
 
-::: aviso
-**Análise exploratória pós-hoc, pré-registrada e rodada uma única vez.** As novas variáveis foram escolhidas depois de ver os resultados dos testes, guiadas pelo **modelo de Andersen** (fatores predisponentes, capacitantes e de necessidade). Para não "ajustar o resultado", elas foram escritas num documento antes de qualquer cálculo, e a análise rodou uma vez. Ela gera hipóteses; não confirma.
+```{=html}
+<div id="v1"><div class="filtros"><div id="c-teste"></div><div id="c-alg"></div></div><div id="g-etapas" class="grafico"></div></div>
+<div id="v2"><div id="g-var" class="grafico"></div></div>
+<div id="v3"><div class="filtros"><div id="c-mod"></div></div><div id="g-or" class="grafico"></div></div>
+```
+
+::: lead2
+Das variáveis novas, só a taxa de atraso do próprio hospital no ano anterior mudou o desempenho: a AUC sobe de cerca de 0,61 para 0,70, e ela explica 77% da variação entre hospitais. Análise exploratória, pré-registrada e rodada uma única vez: gera hipóteses, não confirma.
 :::
 
-Das variáveis novas, só uma mudou o desempenho: a **taxa de atraso que o próprio hospital teve no ano anterior** (com encolhimento empirical Bayes para hospitais pequenos). Com ela, a AUC sobe de cerca de **0,61 para 0,70** no teste principal, e a parte explicada da variação entre hospitais vai de 20% para **77%**: o atraso é uma característica **persistente** da instituição. Ela não diz *por que* o hospital atrasa, porque é a memória do próprio desfecho. As outras variáveis mostram associações coerentes, com ganho de previsão quase nulo: **HER2 positivo** (inferido pelo código do tratamento anti-HER2) OR 2,11; mais **oncologistas** no hospital, menos atraso (OR 0,90 por unidade de log); mais **serviços habilitados na região**, menos atraso (0,97); **municípios maiores**, mais atraso (1,04), talvez pelas filas nos polos; maior **IDHM**, menos atraso, com IC que cruza 1 no multinível.
+```{=html}
+<details class="como-ler"><summary>Como ler este gráfico</summary><div>
+```
 
-::: perguntas
-[Perguntas para explorar]{.ct}
+- **Blocos (modelo de Andersen):** A original → + paciente (HER2) → + serviço (carga, oncologistas) → + território → + taxa do hospital no ano anterior (com encolhimento empirical Bayes para hospitais pequenos). Barras: IC 95% por bootstrap.
+- **Aba "Variação entre hospitais":** % da variância entre hospitais explicada a cada bloco (de 20% para 77%).
+- **Aba "Associações":** ORs das novas variáveis. HER2 positivo (inferido pelo código do tratamento anti-HER2) OR 2,11; mais oncologistas, menos atraso (0,90 por unidade de log); mais serviços habilitados na região, menos atraso (0,97); municípios maiores, mais atraso (1,04); IDHM (por 0,1) com IC que cruza 1 no multinível.
+- **Por que prever não é explicar:** a taxa do ano anterior é a memória do próprio desfecho; mostra que o atraso persiste no hospital, não por quê.
 
-1. Em qual etapa a AUC dá o maior salto? Isso acontece nos três algoritmos?
-2. Por que HER2 pode ter OR 2,11 e, mesmo assim, quase não melhorar a AUC?
-3. No modelo "A+", a OR dos oncologistas muda em relação ao "A+novas"? O que isso sugere?
-4. Por que a taxa do ano anterior serve para prever, mas não para explicar?
-:::
+```{=html}
+</div></details>
+```
 
+```{=html}
+<script>S60.vistas("vistas", [{t: "Desempenho por bloco", ids: ["v1"]},{t: "Variação entre hospitais", ids: ["v2"]},{t: "Associações", ids: ["v3"]}]);</script>
+```
 ```{=html}
 <script>
 (async function () {

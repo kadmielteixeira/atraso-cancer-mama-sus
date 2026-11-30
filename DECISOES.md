@@ -407,3 +407,33 @@ Formato: data · decisão · motivo · impacto · status (tomada / **aguardando 
 - **Malhas:** geobr/IPEA (UFs 2020; municípios 2022), simplificadas e gravadas como GeoJSON pelo jsonlite (o gravador do GDAL alterava as geometrias).
 - **Repositório público:** montado por `site/R/montar_repositorio.R` (código R, relatórios, DECISOES.md, renv.lock e site; sem slides, tese, `ml/saidas/` e dados individuais; caminhos locais trocados por marcadores). `R/05_mortalidade.R` passou a ler a pasta de dados da variável `DATASUS_MAMA_DADOS`.
 - **Auditoria (`site/R/auditoria.R`):** 121 arquivos, 39 CSVs; aprovada (sem n < 10, sem identificação individual, sem microdados, sem caminhos locais/tokens/e-mails, sem slides/tese, nenhum arquivo > 50 MB).
+
+## 2026-11-29 · D49 · Publicação do site e do repositório; QR code nos slides
+
+- **Repositório público:** https://github.com/kadmielteixeira/atraso-cancer-mama-sus (branch `main`), montado por `site/R/montar_repositorio.R` e liberado pela auditoria (`site/R/auditoria.R`) antes de cada envio. Os commits usam o e-mail "noreply" do GitHub, para não expor o e-mail pessoal.
+- **Site:** https://kadmielteixeira.github.io/atraso-cancer-mama-sus/ (GitHub Pages, branch `gh-pages`, com o HTML estático gerado pelo Quarto).
+- **Correções visuais depois da publicação:** pontos vazados (ORs sem IC) no gráfico de fatores e rótulos dos eixos em escala log ("750m" virou "0,75").
+- **QR code:** `apresentacao/nova/fig_qr.R` (pacote qrcode 0.3.0, correção de erro M), chamado pelo `gerar.R`. Substitui os quadros tracejados dos slides 1 e 45, em fundo branco e com a URL escrita. Na capa, o quadro subiu 34 px para a legenda caber. A leitura foi conferida por decodificação automática (OpenCV) da imagem; falta testar com a câmera de um celular.
+- **Teste em celular:** Playwright com o Chrome instalado (390 × 844, tela de toque); as quatro páginas têm 390 px de largura de layout, sem rolagem lateral. As capturas estão em `capturas_celular/`.
+- **Para tirar do ar:** desativar o Pages (Settings → Pages → Unpublish, ou `gh api -X DELETE repos/kadmielteixeira/atraso-cancer-mama-sus/pages`); arquivar (`gh repo archive`) ou apagar o repositório (`gh repo delete kadmielteixeira/atraso-cancer-mama-sus`).
+
+## 2026-11-29 · D50 · Painel com o mapa no centro: pré-especificação dos dados novos (escrita antes de calcular)
+
+- **Pedido do autor:** a página inicial passa a ser um painel com o mapa de pontos como protagonista, e os textos vão para janelas. As regras de proteção de D47 continuam valendo.
+- **Tecnologia:** D3 (v7) com SVG e d3-zoom, embutido no Quarto. Pontos nos centroides oficiais dos municípios (geobr 2022) e contorno das UFs em GeoJSON simplificado (cerca de 0,2 MB; o pacote de TopoJSON não está instalado e a malha já é pequena).
+  - MapLibre GL foi descartado: exige mapa-base de blocos (tiles) de terceiros e WebGL, e é mais pesado no 4G.
+- **Base:** as tabelas já publicadas (municípios, UFs e Brasil, por período; tipo e finalidade = todos).
+  - Os municípios **sem valor publicado** (n < 10, protegidos, ou sem pacientes) aparecem todos do mesmo jeito (ponto cinza vazado). Assim não se revela se o município tem de 1 a 9 pacientes ou nenhum.
+- **Indicador novo 1, "tratadas fora do município" (%):** Brasil, regiões, UFs, regiões de saúde e municípios de residência × período. Regras:
+  - a célula só é publicada se a célula de atraso correspondente estiver publicada;
+  - as contagens de fora e de dentro do município precisam ser ≥ 10 (R3);
+  - supressão complementar (R4) na hierarquia geográfica e nos períodos.
+- **Indicador novo 2, distância mediana (km):** entre centroides, só das tratadas fora do município. Publicada só onde o "fora" estiver publicado.
+- **Indicador novo 3, principais hospitais de destino por município de residência** (período total):
+  - cada fluxo município → hospital só é publicado com n ≥ 10 e com as contagens de > 60 dias e ≤ 60 dias ≥ 10;
+  - o "restante" (total do município menos os fluxos publicados, e total do hospital menos os seus fluxos publicados) tem de ser 0 ou também ter as três contagens ≥ 10. Se não tiver, retira-se o menor fluxo publicado e repete-se até estabilizar;
+  - no máximo 3 por município.
+  - Nomes dos estabelecimentos: API pública de dados abertos do CNES (`apidadosabertos.saude.gov.br/cnes/estabelecimentos/{cnes}`, campo `nome_fantasia`), só para hospitais já publicados.
+- **"Mudança no tempo":** % de 2022–25 menos % de 2014–18, em pontos percentuais, só onde os dois valores estão publicados. É derivada, sem informação nova.
+- **"Mortalidade" no mapa:** só por UF (preenchimento do estado), com a média das taxas padronizadas anuais finais do período; total = 2009–2024; 2022–25 = 2022–2024 (2025 é preliminar).
+- **Escala de cor:** divergente, centrada no valor do Brasil no mesmo filtro (azul = abaixo, cinza-claro = perto, laranja = acima). Na mudança no tempo, o centro é 0.

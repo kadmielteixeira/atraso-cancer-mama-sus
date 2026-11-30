@@ -1,37 +1,43 @@
 ---
-pagetitle: "O que os modelos aprenderam"
+pagetitle: "Modelos"
 ---
 
 ::: kicker
-Modelos
+Análises · modelos
 :::
 
 # Os modelos acertam pouco mais que uma moeda {.titulo}
 
 ```{=html}
-<div class="filtros"><div id="c-teste"></div><div id="c-met"></div></div>
-<div id="g-auc" class="grafico"></div>
-<p class="fonte">Modelos treinados em 2009–2018 e testados em anos futuros. AUC: 0,5 = moeda; 1 = perfeito. Barras: IC 95% por bootstrap (200 reamostragens). Brier: erro médio das probabilidades (menor é melhor; 0,25 = dizer "50%" para todas).</p>
-<h2>Investigação de 2022: o desempenho ano a ano</h2>
-<div id="g-ano" class="grafico"></div>
-<div id="t-adv"></div>
-<h2>O que mais pesa nas previsões (SHAP)</h2>
-<div class="filtros"><div id="c-dep"></div></div>
-<div class="grid2"><div id="g-imp" class="grafico"></div><div id="g-dep" class="grafico"></div></div>
-<p class="fonte">SHAP do XGBoost (modelo A) numa amostra de 20 mil pacientes do treino. Importância: média do |SHAP|. Dependência: SHAP médio por faixa da variável (> 0 empurra a previsão para mais atraso); só faixas com 10 ou mais pacientes.</p>
+<div id="vistas"></div>
 ```
 
-Foram testados seis algoritmos: regressão logística, **multinível** (logística que sabe em qual hospital está cada paciente), Random Forest, XGBoost, SVM e rede neural (MLP). No teste principal (2022–2025) a AUC ficou entre **0,60 e 0,64**; o melhor foi o multinível (0,635), porque é o único que conhece o hospital. XGBoost e Random Forest ganham só +0,01 a +0,02 sobre a logística, e SVM e MLP, nada. Para **hospitais novos** (ausentes do treino, 4,3% do teste principal), nenhum modelo ordena o risco melhor que o acaso (AUC de 0,46 a 0,47). O ano de 2022 se comportou como os vizinhos: a maior queda de desempenho foi em 2024, e a validação adversarial (sem o volume do hospital, que funciona como um "relógio" de hospital e ano) mostrou que o perfil das pacientes mudou pouco.
+```{=html}
+<div id="v1"><div class="filtros"><div id="c-teste"></div><div id="c-met"></div></div><div id="g-auc" class="grafico"></div></div>
+<div id="v2"><div id="g-ano" class="grafico"></div><div id="t-adv"></div></div>
+<div id="v3"><div class="filtros"><div id="c-dep"></div></div><div class="grid2"><div id="g-imp" class="grafico"></div><div id="g-dep" class="grafico"></div></div></div>
+```
 
-::: perguntas
-[Perguntas para explorar]{.ct}
-
-1. Em qual período de teste os modelos acertam mais? O ranking dos algoritmos muda entre os testes?
-2. No gráfico por ano, em qual ano a AUC do XGBoost é mais baixa? E a de 2022?
-3. Qual variável tem o maior SHAP médio? Escolha "Distância" na dependência: o efeito cresce com a distância?
-4. Se um algoritmo complexo não supera a regressão, o que isso diz sobre a informação disponível nos dados?
+::: lead2
+Seis algoritmos ficaram entre 0,60 e 0,64 de AUC no teste 2022–2025; o melhor foi o multinível (0,635), que conhece o hospital. Para hospitais novos, nenhum modelo ordena o risco melhor que o acaso.
 :::
 
+```{=html}
+<details class="como-ler"><summary>Como ler este gráfico</summary><div>
+```
+
+- **AUC:** 0,5 = moeda; 1 = perfeito. **Brier:** erro médio das probabilidades (0,25 = dizer "50%" para todas). Barras: IC 95% por bootstrap (200 reamostragens). Treino 2009–2018; testes em anos futuros.
+- **Aba "Ano a ano":** investigação de 2022: o desempenho de 2022 é igual ao dos vizinhos; a maior queda foi em 2024. Na validação adversarial, sem o volume do hospital (que funciona como "relógio" de hospital e ano), o perfil das pacientes mudou pouco (AUC 0,59–0,64).
+- **Aba "SHAP":** quanto cada variável empurra a previsão do XGBoost (amostra de 20 mil do treino); dependência = SHAP médio por faixa, só faixas com 10 ou mais pacientes.
+- **Hospitais novos** (4,3% do teste principal): AUC de 0,46 a 0,47.
+
+```{=html}
+</div></details>
+```
+
+```{=html}
+<script>S60.vistas("vistas", [{t: "Desempenho", ids: ["v1"]},{t: "Ano a ano (2022)", ids: ["v2"]},{t: "SHAP", ids: ["v3"]}]);</script>
+```
 ```{=html}
 <script>
 (async function () {

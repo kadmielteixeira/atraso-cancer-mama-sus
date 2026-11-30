@@ -3,31 +3,40 @@ pagetitle: "Longe de casa"
 ---
 
 ::: kicker
-Resultados
+Análises
 :::
 
 # Quanto mais longe de casa, maior o atraso {.titulo}
 
 ```{=html}
-<div class="filtros"><div id="c-mod"></div></div>
-<div id="g-faixas" class="grafico"></div>
-<p class="fonte">OR de começar depois de 60 dias para quem trata fora do município, por faixa de distância (centro do município de residência até o do hospital), comparado a quem trata no próprio município. Treino 2009–2018, com IC 95%.</p>
-<h2>Por período</h2>
-<div id="g-periodo" class="grafico"></div>
-<p class="fonte">Regressão logística no treino (2009–2018) e no teste principal (2022–2025); sem IC por faixa nesta comparação.</p>
+<div id="vistas"></div>
 ```
 
-Tratar fora do município de residência associa-se a uma OR de **1,22** no multinível (cerca de **4 pontos percentuais** a mais de atraso). A associação cresce com a distância: de 1,16 até 50 km para **1,35** acima de 300 km na logística. Ela **persiste dentro do mesmo hospital** (o multinível compara pacientes do mesmo hospital), então não é explicada pelo tipo de hospital de destino. Em 2022–2025 ficou mais forte: acima de 300 km, OR de **1,64**. A distância é aproximada (entre os centros dos municípios), e tratar fora e a distância andam juntas; por isso os dois efeitos não entram juntos no mesmo modelo.
+```{=html}
+<div id="v1"><div class="filtros"><div id="c-mod"></div></div><div id="g-faixas" class="grafico"></div></div>
+<div id="v2"><div id="g-periodo" class="grafico"></div></div>
+```
 
-::: perguntas
-[Perguntas para explorar]{.ct}
-
-1. A partir de qual faixa de distância a OR fica claramente maior que a de quem viaja até 50 km?
-2. Troque de modelo. O gradiente aparece nos dois?
-3. Em qual faixa a diferença entre 2009–2018 e 2022–2025 é maior?
-4. Por que comparar pacientes do mesmo hospital ajuda a descartar a explicação "quem viaja vai para hospitais piores"?
+::: lead2
+Tratar fora do município de residência associa-se a cerca de 4 pontos percentuais a mais de atraso (OR 1,22), e a associação cresce com a distância. Ela persiste dentro do mesmo hospital e ficou mais forte em 2022–2025 (OR 1,64 acima de 300 km).
 :::
 
+```{=html}
+<details class="como-ler"><summary>Como ler este gráfico</summary><div>
+```
+
+- **Cada ponto** é a OR de quem trata fora do município, por faixa de distância, contra quem trata no próprio município (treino 2009–2018), com IC 95%.
+- **Distância:** entre os centros do município de residência e do município do hospital (aproximada).
+- **Multinível:** compara pacientes do mesmo hospital; por isso o tipo de hospital de destino não explica o gradiente.
+- **Aba "Por período":** logística no treino e no teste 2022–2025 (sem IC por faixa).
+
+```{=html}
+</div></details>
+```
+
+```{=html}
+<script>S60.vistas("vistas", [{t: "Por distância", ids: ["v1"]},{t: "Por período", ids: ["v2"]}]);</script>
+```
 ```{=html}
 <script>
 (async function () {

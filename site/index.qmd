@@ -1,119 +1,85 @@
 ---
-pagetitle: "Início"
+pagetitle: "Painel · Lei dos 60 Dias"
+page-layout: full
+body-classes: painel
 ---
 
-::: kicker
-Lei dos 60 Dias · câncer de mama · SUS, 2009–2025
-:::
-
-# Quase metade das mulheres começa o tratamento depois do prazo da lei {.titulo}
-
 ```{=html}
-<div class="filtros"><div id="c-uf"></div></div>
-<div id="cartao-uf"></div>
-```
+<div class="p-topo">
+  <div>
+    <h1>Quem começa o tratamento depois de 60 dias?</h1>
+    <p class="sub">Câncer de mama · SUS · 2009–2025</p>
+  </div>
+  <div style="flex:1 1 520px">
+    <div class="onde" id="pl-onde">Brasil</div>
+    <div class="placar" id="placar" aria-live="polite"></div>
+  </div>
+</div>
 
-::: grid4
-::: statbox
-[259.421]{.stat}
-[mulheres em que a terapia sistêmica (quimio, terapia-alvo ou hormonioterapia) foi o 1º tratamento no SUS]{.stat-label}
-:::
-::: {.statbox .lar}
-[44,2%]{.stat}
-[começaram depois de 60 dias do diagnóstico (IC 95%: 44,0–44,4)]{.stat-label}
-:::
-::: statbox
-[54 dias]{.stat}
-[mediana até o início (metade começou antes, metade depois)]{.stat-label}
-:::
-::: {.statbox .lar}
-[25–73%]{.stat}
-[variação entre os estados: Paraná 25,2% · Amazonas 72,8%]{.stat-label}
-:::
-:::
+<div class="p-controles">
+  <div class="chips" id="visoes" role="tablist" aria-label="Visões do mapa"></div>
+  <select id="sel-periodo" class="form-select" aria-label="Período do diagnóstico" style="width:auto"></select>
+  <input id="busca" class="form-control busca" type="search" list="busca-lista" placeholder="Buscar cidade, estado ou região" aria-label="Buscar cidade, estado ou região" autocomplete="off">
+  <datalist id="busca-lista"></datalist>
+</div>
 
-Desde 2012, a Lei 12.732 garante que a pessoa com câncer comece o primeiro tratamento no SUS em até **60 dias** depois do diagnóstico. Este site usa só **dados públicos** do DATASUS para mostrar quantas mulheres com câncer de mama começam depois desse prazo e quais características da paciente, do hospital e do lugar onde ela mora estão **associadas** ao atraso. Tudo aqui é associação, não causa. Use os filtros de cada página para tirar as suas próprias conclusões.
+<div class="mapa-wrap" id="mapa-wrap">
+  <div class="mapa-ctrl">
+    <button class="mapa-btn" id="z-mais" aria-label="Aproximar" title="Aproximar">+</button>
+    <button class="mapa-btn" id="z-menos" aria-label="Afastar" title="Afastar">−</button>
+    <button class="mapa-btn" id="z-reset" aria-label="Voltar ao Brasil" title="Voltar ao Brasil">↺</button>
+  </div>
+  <div class="mapa-uf"><select id="sel-uf" aria-label="Escolha um estado"></select></div>
+  <svg id="mapa" role="img" aria-label="Mapa de pontos dos municípios"></svg>
+  <div class="dica" id="dica"></div>
+  <aside class="ficha" id="ficha" aria-label="Ficha do município"><button class="fechar" id="ficha-fechar" aria-label="Fechar">×</button><div id="ficha-corpo"></div></aside>
+</div>
+<div class="legenda" id="legenda"></div>
 
-## O que os dados mostram
+<div class="p-tabela"><div id="tabela"></div></div>
 
-::: grid2
-::: card
-[O hospital pesa mais do que a paciente]{.ct}
-A mesma paciente, em outro hospital sorteado ao acaso, teria em mediana quase o dobro de chance de atraso (MOR 1,96). O que explica essa diferença quase não aparece nas bases públicas.
-:::
-::: {.card .lar}
-[Quanto mais longe de casa, mais atraso]{.ct}
-Tratar fora do município de residência associa-se a cerca de 4 pontos percentuais a mais de atraso, e a associação cresce com a distância.
-:::
-::: card
-[A desigualdade racial tem dois mecanismos]{.ct}
-Mulheres pardas são atendidas com mais frequência em hospitais que atrasam mais; para mulheres pretas, a diferença persiste dentro do mesmo hospital.
-:::
-::: {.card .lar}
-[Os modelos acertam pouco]{.ct}
-Seis algoritmos, da regressão às redes neurais, ficam perto de 0,62 de AUC. O atraso não se prevê bem pela paciente: ele nasce no sistema.
-:::
-:::
+<div class="s60-modal" id="como-ler" aria-hidden="true" role="dialog" aria-labelledby="t-como-ler">
+  <div class="caixa-m">
+    <button class="fechar" aria-label="Fechar">×</button>
+    <h2 id="t-como-ler">Como ler o painel</h2>
+    <ul>
+      <li><b>O que é medido:</b> a % de mulheres que começaram o 1º tratamento do câncer de mama no SUS mais de 60 dias depois do diagnóstico (Lei 12.732/2012).</li>
+      <li><b>1º tratamento:</b> só entra quem teve o remédio (quimio, terapia-alvo ou hormonioterapia) como 1º tratamento: antes da cirurgia ("prévia") ou com câncer já espalhado no diagnóstico (paliativa no estádio IV).</li>
+      <li><b>Adjuvância fica de fora:</b> quando a cirurgia vem antes, a quimio é "adjuvante" e não mede a lei. Por isso este painel mostra 44%, e o indicador oficial (PAINEL-Oncologia), que mistura os dois casos, mostra 60%.</li>
+      <li><b>Pontos:</b> 1 ponto = 1 município (onde a mulher mora); o tamanho é o número de mulheres.</li>
+      <li><b>Cores:</b> azul = abaixo do Brasil; cinza-claro = perto do Brasil; laranja = acima. Na "Mudança no tempo", o centro é zero.</li>
+      <li><b>Ponto cinza vazado:</b> sem valor publicado (menos de 10 pacientes, ou valor protegido para não revelar grupos pequenos).</li>
+      <li><b>Períodos:</b> ano do diagnóstico. "Mudança no tempo" compara 2014–18 com 2022–25. "Mortalidade" é por estado (taxa por 100 mil mulheres, padronizada por idade).</li>
+      <li><b>Associação, não causa:</b> as diferenças mostram onde o atraso é maior, não por quê.</li>
+    </ul>
+    <h3 style="font-size:1rem;color:#1F4E9A">Para explorar</h3>
+    <ol>
+      <li>Escolha o seu estado. Ele está acima ou abaixo do Brasil? E em 2022–25?</li>
+      <li>Na visão "Tratadas fora do município", onde as mulheres mais viajam para tratar?</li>
+      <li>Abra a ficha da sua cidade: para quais hospitais as mulheres vão, e quanto esperam?</li>
+    </ol>
+  </div>
+</div>
 
-::: frase
-As causas mais importantes do atraso, como a fila da regulação estadual, o tempo para conseguir a consulta e a situação social da paciente, **não são registradas em nenhuma base pública**. Isso não é defeito da tese. Mostrar até onde os dados públicos conseguem explicar, e o que fica sem explicação, **também é um achado**.
-:::
+<div class="s60-modal" id="fontes" aria-hidden="true" role="dialog" aria-labelledby="t-fontes">
+  <div class="caixa-m">
+    <button class="fechar" aria-label="Fechar">×</button>
+    <h2 id="t-fontes">Fontes e método</h2>
+    <ul>
+      <li><b>Dados:</b> APACs de quimioterapia e hormonioterapia do SIA/SUS (31 milhões de registros, 2008–2026), CNES, SIM e IBGE, todos públicos (DATASUS).</li>
+      <li><b>Coorte:</b> 259.421 mulheres com câncer de mama (CID C50), casos novos (12 meses sem APAC antes), diagnóstico de 01/2009 a 09/2025.</li>
+      <li><b>Ligação:</b> registros da mesma mulher unidos pelo número criptografado do Cartão do SUS.</li>
+      <li><b>1º tratamento:</b> finalidade do procedimento (tabela SIGTAP) da 1ª APAC: prévia ou paliativa no estádio IV.</li>
+      <li><b>Desfecho:</b> início mais de 60 dias depois do diagnóstico; IC 95% de Wilson.</li>
+      <li><b>Lugar:</b> município de residência; distância entre os centros dos municípios.</li>
+      <li><b>Modelos:</b> regressão logística, multinível (por hospital) e aprendizado de máquina, treinados em 2009–2018 e testados em anos futuros.</li>
+      <li><b>Mortalidade:</b> taxa padronizada por idade (população mundial da OMS), por estado; análise ecológica, sem inferência individual.</li>
+      <li><b>Proteção:</b> só agregados; menos de 10 pacientes = suprimido, com supressão complementar; nenhum dado individual.</li>
+      <li><b>Limites:</b> a cirurgia não é vista; só entra quem iniciou o tratamento no SUS; associação, não causalidade.</li>
+    </ul>
+    <p><a href="metodos.html">Métodos completos</a> · <a href="reproduzir.html">Como reproduzir</a> · <a href="dados.html">Baixar os dados</a></p>
+  </div>
+</div>
 
-## Por onde começar
-
-::: grid3
-::: card
-[1. Entenda a pergunta]{.ct}
-[A pergunta e o contexto](pergunta.qmd): a lei, o problema da adjuvância e por que o indicador oficial mostra 60%.
-:::
-::: card
-[2. Explore o mapa]{.ct}
-[Explorar o Brasil](explorar.qmd): procure o seu estado ou município e compare com a média.
-:::
-::: card
-[3. Veja o que está associado]{.ct}
-[Fatores associados](fatores.qmd), [Longe de casa](distancia.qmd), [Hospitais](hospitais.qmd) e [Equidade](equidade.qmd).
-:::
-::: card
-[4. O tempo e a pandemia]{.ct}
-[Tendência e pandemia](tendencia.qmd), [Tempo até o tratamento](tempo.qmd) e [Mortalidade](mortalidade.qmd).
-:::
-::: card
-[5. E os modelos?]{.ct}
-[O que os modelos aprenderam](modelos.qmd), [Predição](predicao.qmd), [Robustez](robustez.qmd) e [Pós-hoc](poshoc.qmd).
-:::
-::: card
-[6. Para ir além]{.ct}
-[Métodos e limitações](metodos.qmd), [Baixar os dados](dados.qmd) e [Reproduzir](reproduzir.qmd).
-:::
-:::
-
-::: perguntas
-[Perguntas para explorar]{.ct}
-
-1. No seletor acima, escolha o seu estado. Ele está acima ou abaixo dos 44,2% do Brasil?
-2. Qual é a diferença, em pontos percentuais, entre o estado com mais e o com menos atraso?
-3. Se a mediana é de 54 dias, por que ainda assim 44% passam de 60 dias?
-:::
-
-```{=html}
-<script>
-(async function () {
-  const S = window.S60;
-  const geo = await S.carregar("geo_resumo", ["n", "pct", "ic_inf", "ic_sup", "mediana"]);
-  const ufs = geo.filter(d => d.nivel === "UF" && d.periodo === "Total" && d.tipo === "Todos" && d.fin === "Todos" && d.var === "Todos");
-  const por = new Map(ufs.map(d => [d.geo, d]));
-  const ops = [{ v: "", t: "Escolha um estado" }].concat(Object.keys(S.UF_NOME).sort((a, b) => S.UF_NOME[a].localeCompare(S.UF_NOME[b], "pt-BR")).map(k => ({ v: k, t: S.UF_NOME[k] })));
-  function mostrar(uf) {
-    const r = por.get(uf);
-    if (!uf) { S.html("cartao-uf", ""); return; }
-    if (!r || r.pct == null) { S.html("cartao-uf", `<div class="selcard"><div class="nome">${S.UF_NOME[uf]}</div><div class="muted">Valor protegido (grupo pequeno).</div></div>`); return; }
-    const dif = r.pct - 44.2;
-    S.html("cartao-uf", `<div class="selcard"><div class="nome">${S.UF_NOME[uf]}</div><div class="big">${S.pct(r.pct)}</div>
-      <div>das mulheres começaram depois de 60 dias (IC 95%: ${S.f1(r.ic_inf)}–${S.f1(r.ic_sup)}), ${S.f1(Math.abs(dif))} pontos ${dif >= 0 ? "acima" : "abaixo"} do Brasil.</div>
-      <div class="muted">${S.f0(r.n)} mulheres · mediana de ${S.f0(r.mediana)} dias · <a href="explorar.html">ver no mapa</a></div></div>`);
-  }
-  S.select("c-uf", "Veja o seu estado", ops, "", mostrar);
-})();
-</script>
+<script src="js/painel.js"></script>
 ```

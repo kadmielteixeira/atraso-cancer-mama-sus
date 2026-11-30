@@ -74,7 +74,7 @@
 
   // ---------- gráficos ----------
   function desenhar(id, fig) { const box = el(id); box.innerHTML = ""; box.appendChild(fig); return fig; }
-  const largura = id => Math.max(300, Math.min(el(id).clientWidth || 700, 1000));
+  const largura = id => { const e = el(id); const w = e.clientWidth || (e.parentElement && e.parentElement.clientWidth) || 700; return Math.max(280, Math.min(w, 1000)); };
 
   // ---------- tabela ordenável com busca ----------
   function tabela(id, linhas, colunas, opts) {
@@ -133,6 +133,37 @@
   };
   const rot = t => ROTULO[t] || t;
 
+  // janelas (modais) simples: abrem por botão, fecham com ×, Esc ou clique fora
+  function abrirModal(id) { const m = el(id); if (!m) return; m.classList.add("aberto"); m.setAttribute("aria-hidden", "false");
+    const b = m.querySelector(".fechar"); if (b) b.focus(); }
+  function fecharModal(m) { m.classList.remove("aberto"); m.setAttribute("aria-hidden", "true"); }
+  document.addEventListener("click", e => {
+    const t = e.target.closest ? e.target.closest("[data-abrir]") : null; if (t) { e.preventDefault(); abrirModal(t.getAttribute("data-abrir")); }
+    if (e.target.classList && e.target.classList.contains("s60-modal")) fecharModal(e.target);
+    const f = e.target.closest ? e.target.closest(".s60-modal .fechar") : null; if (f) fecharModal(f.closest(".s60-modal"));
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".s60-modal.aberto").forEach(fecharModal); });
+
+  // "Copiar link" (barra superior): copia o endereço atual, com o estado do painel
+  function avisar(msg) { let a = el("s60-aviso"); if (!a) { a = document.createElement("div"); a.id = "s60-aviso"; a.setAttribute("role", "status"); document.body.appendChild(a); }
+    a.textContent = msg; a.classList.add("visivel"); clearTimeout(a._t); a._t = setTimeout(() => a.classList.remove("visivel"), 2200); }
+  document.addEventListener("click", e => {
+    const a = e.target.closest ? e.target.closest('a[href$="#copiar-link"]') : null; if (!a) return;
+    e.preventDefault(); const url = location.href.split("#copiar-link")[0];
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => avisar("Link copiado"), () => { prompt("Copie o link:", url); });
+  });
+
+  // várias vistas num mesmo espaço de gráfico (chips): mostra uma e redesenha
+  function vistas(id, opcoes) {
+    const box = el(id); box.innerHTML = ""; box.className = "chips"; box.setAttribute("role", "tablist");
+    opcoes.forEach((o, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "chip" + (i === 0 ? " ativo" : ""); b.textContent = o.t;
+      b.setAttribute("role", "tab"); b.addEventListener("click", () => { box.querySelectorAll(".chip").forEach(c => c.classList.remove("ativo")); b.classList.add("ativo"); mostrar(i); });
+      box.appendChild(b); });
+    function mostrar(i) { opcoes.forEach((o, j) => o.ids.forEach(x => { const e = el(x); if (e) e.style.display = j === i ? "" : "none"; }));
+      window.dispatchEvent(new Event("resize")); }
+    mostrar(0);
+  }
+
   window.S60 = { AZ, LA, CZ, CINZA, f0, f1, f2, f3, pct, PERIODOS, TIPOS, FINS, REGIOES, UF_NOME, UF_REGIAO,
-    carregar, json, el, select, radio, texto, caixaSel, desenhar, largura, tabela, html, ROTULO, rot };
+    carregar, json, el, select, radio, texto, caixaSel, desenhar, largura, tabela, html, ROTULO, rot, abrirModal, vistas, avisar };
 })();

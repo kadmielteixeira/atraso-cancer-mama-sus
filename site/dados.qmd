@@ -34,14 +34,6 @@ Todas as tabelas são **agregadas**: nenhuma linha corresponde a uma pessoa, e n
 | `or`, `or_inf`, `or_sup` | odds ratio e IC 95% (ranking: intercepto aleatório do multinível) |
 | `taxa_aj` | taxa estimada para uma paciente de perfil médio no hospital |
 
-::: perguntas
-[Perguntas para explorar]{.ct}
-
-1. Baixe `geo_resumo.csv` e calcule, numa planilha, a diferença entre 2009–2013 e 2022–2025 no seu estado.
-2. Em `municipios.csv`, quantos municípios do seu estado têm valor publicado? Por que os outros não aparecem?
-3. Em `hospitais.csv`, compare `pct_bruta` e `taxa_aj` de dois hospitais. Por que elas podem ordenar os hospitais de formas diferentes?
-:::
-
 ```{=html}
 <script>
 (function () {

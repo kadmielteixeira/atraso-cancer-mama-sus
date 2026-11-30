@@ -12,57 +12,27 @@ project:
 lang: pt-BR
 
 website:
-  title: "Lei dos 60 Dias no câncer de mama"
+  title: "Lei dos 60 Dias · câncer de mama"
   description: "Explore, com dados públicos do DATASUS, o início do tratamento do câncer de mama no SUS (2009–2025)."
   site-url: "https://kadmielteixeira.github.io/atraso-cancer-mama-sus/"
   repo-url: "https://github.com/kadmielteixeira/atraso-cancer-mama-sus"
   navbar:
+    title: "Lei dos 60 Dias · câncer de mama"
     background: "#FFFFFF"
     foreground: "#111111"
-    left:
-      - href: index.qmd
-        text: Início
-      - href: pergunta.qmd
-        text: A pergunta
-      - href: explorar.qmd
-        text: Explorar o Brasil
-      - text: Resultados
-        menu:
-          - href: tendencia.qmd
-            text: Tendência e pandemia
-          - href: tempo.qmd
-            text: Tempo até o tratamento
-          - href: mortalidade.qmd
-            text: Mortalidade
-          - href: fatores.qmd
-            text: Fatores associados
-          - href: distancia.qmd
-            text: Longe de casa
-          - href: hospitais.qmd
-            text: Hospitais
-          - href: equidade.qmd
-            text: Equidade
-      - text: Modelos
-        menu:
-          - href: modelos.qmd
-            text: O que os modelos aprenderam
-          - href: predicao.qmd
-            text: Predição
-          - href: robustez.qmd
-            text: Robustez
-          - href: poshoc.qmd
-            text: Pós-hoc (Andersen)
-      - text: Sobre
-        menu:
-          - href: metodos.qmd
-            text: Métodos e limitações
-          - href: dados.qmd
-            text: Baixar os dados
-          - href: reproduzir.qmd
-            text: Reproduzir
+    collapse: false
+    right:
+      - href: "index.html#como-ler"
+        text: Como ler
+      - href: analises.qmd
+        text: Análises
+      - href: dados.qmd
+        text: Baixar dados
+      - href: "#copiar-link"
+        text: Copiar link
   page-footer:
-    left: "Fonte: DATASUS (SIA/SUS, CNES, SIM) e IBGE · elaboração própria. Associação, não causalidade."
-    right: "Código MIT · dados agregados CC BY 4.0"
+    left: "Fonte: DATASUS (SIA/SUS, CNES, SIM) e IBGE · Associações, não causalidade · [Fontes e método](index.html#fontes)"
+    right: "Código MIT · dados agregados CC BY 4.0 · [GitHub](https://github.com/kadmielteixeira/atraso-cancer-mama-sus)"
 
 format:
   html:

@@ -3,27 +3,31 @@ pagetitle: "Tempo até o tratamento"
 ---
 
 ::: kicker
-Resultados
+Análises
 :::
 
-# Kaplan-Meier: hormonioterapia e doença metastática esperam mais {.titulo}
+# Hormonioterapia e doença metastática esperam mais {.titulo}
 
 ```{=html}
 <div class="filtros"><div id="c-local"></div><div id="c-var"></div></div>
-<div id="g-km" class="grafico"></div>
-<div id="medianas"></div>
-<p class="fonte">Curvas de Kaplan-Meier com tempo em meses completos desde o diagnóstico. Evento: início do tratamento (todas as mulheres da coorte iniciaram, sem censura). Tracejado: 60 dias. Cada mês só aparece se tiver pelo menos 10 mulheres em risco e 10 eventos.</p>
+<div id="g-km" class="grafico"></div><div id="medianas"></div>
 ```
 
-A **curva de Kaplan-Meier** mostra, ao longo do tempo, a porcentagem de mulheres que **ainda não começaram** o tratamento. Todas começam em 100% no dia do diagnóstico, e cada degrau para baixo é um grupo de mulheres que iniciou naquele mês. Quanto mais rápido a curva cai, mais cedo as mulheres daquele grupo começam. A altura da curva logo depois da linha dos 60 dias é, aproximadamente, a porcentagem que atrasou. No Brasil, a hormonioterapia (mediana de 75 dias) e a paliativa no estádio IV (61 dias) esperam mais do que a quimio/terapia-alvo e a prévia (53 dias); o teste de log-rank dá p < 0,001.
-
-::: perguntas
-[Perguntas para explorar]{.ct}
-
-1. Em qual região a curva da hormonioterapia demora mais para cair abaixo de 50%?
-2. Quantos por cento das mulheres com quimio ainda não tinham começado aos 3 meses no Brasil? E no Norte?
-3. A diferença entre prévia e paliativa no estádio IV é parecida em todas as regiões?
+::: lead2
+No Brasil, a mediana até o início é de 75 dias na hormonioterapia e de 61 na paliativa no estádio IV, contra 53 na quimio/terapia-alvo e na prévia (log-rank p < 0,001).
 :::
+
+```{=html}
+<details class="como-ler"><summary>Como ler este gráfico</summary><div>
+```
+
+- **Curva de Kaplan-Meier:** % de mulheres que **ainda não começaram** o tratamento ao longo do tempo. Começa em 100% no diagnóstico; cada degrau é um grupo que iniciou naquele mês.
+- **Quanto mais rápido a curva cai, mais cedo o grupo começa.** A altura logo depois do tracejado (60 dias) é, aproximadamente, a % que atrasou.
+- **Sem censura:** todas as mulheres da coorte iniciaram. Cada mês só aparece com pelo menos 10 mulheres em risco e 10 eventos.
+
+```{=html}
+</div></details>
+```
 
 ```{=html}
 <script>

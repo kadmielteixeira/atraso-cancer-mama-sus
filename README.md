@@ -25,7 +25,7 @@ Os dados brutos **não** estão no repositório: são públicos, volumosos e bai
 2. Defina a pasta local dos dados (fora do git): `Sys.setenv(DATASUS_MAMA_DADOS = "caminho/para/dados")`.
 3. `Rscript R/01_download.R` e `Rscript R/run.R` (coorte e análises); `Rscript R/05_mortalidade.R`.
 4. Scripts `ml/01` a `ml/17`, em ordem (detalhes em `ml/RELATORIO_FINAL_ML.md`).
-5. Site: `Rscript site/R/gerar_dados.R`, `Rscript site/R/gerar_mapas.R` e `quarto render site`.
+5. Site: `Rscript site/R/gerar_dados.R`, `Rscript site/R/gerar_mapas.R`, `Rscript site/R/gerar_painel.R` e `quarto render site`.
 6. Auditoria de proteção de dados: `Rscript site/R/auditoria.R .`
 
 ## Proteção de dados

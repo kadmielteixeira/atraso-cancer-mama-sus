@@ -3,31 +3,40 @@ pagetitle: "Predição"
 ---
 
 ::: kicker
-Modelos
+Análises · modelos
 :::
 
 # Dá para prever o atraso no dia do diagnóstico? {.titulo}
 
 ```{=html}
-<div class="filtros"><div id="c-teste"></div></div>
-<div id="g-ab" class="grafico"></div>
-<p class="fonte">Modelo B: só o que se sabe da paciente no diagnóstico (antes de escolher o hospital). Modelo A: + hospital e território. B+ (pós-hoc, pré-registrado): B + taxa histórica de atraso da região de saúde. AUC no teste escolhido.</p>
-<h2>Calibração: o modelo erra o nível do risco?</h2>
-<div id="g-cal" class="grafico"></div>
-<p class="fonte">Brier antes e depois de recalibrar só o intercepto (mover todas as previsões para cima ou para baixo, sem mudar a ordem). 0,25 = dizer "50%" para todas as mulheres.</p>
+<div id="vistas"></div>
 ```
 
-O **modelo B** usa só o que se sabe no dia do diagnóstico (idade, raça/cor, estádio, tipo de tratamento e onde a mulher mora) e chega a uma AUC de **0,58–0,60** no teste 2022–2025; o **modelo A**, que conhece o hospital e o território, chega a **0,60–0,64**. Acrescentar o histórico de atraso da **região de saúde** (B+) eleva o B para **0,66**. Nos anos futuros, os modelos erram o **nível** do risco: a logística previa, em média, 62% de atraso para 2022–2025, quando o real foi 49%, e o Brier (0,259) ficou pior que o de um "chute de 50%". Recalibrar só o intercepto corrige quase todo esse erro (Brier **0,243**). A mensagem é a mesma das outras páginas: o atraso nasce no sistema, e sem saber o hospital prever é ainda mais difícil.
+```{=html}
+<div class="filtros"><div id="c-teste"></div></div>
+<div id="v1"><div id="g-ab" class="grafico"></div></div>
+<div id="v2"><div id="g-cal" class="grafico"></div></div>
+```
 
-::: perguntas
-[Perguntas para explorar]{.ct}
-
-1. Em qual teste a diferença entre A e B é maior? Em qual algoritmo?
-2. Quanto a região de saúde (B+) acrescenta ao modelo B no teste principal?
-3. No gráfico de calibração, qual modelo ganha mais com a recalibração? Por que ele errava tanto antes?
-4. Um modelo com AUC 0,66 serviria para decidir o atendimento de uma paciente? Por quê?
+::: lead2
+Só com o que se sabe no diagnóstico, a AUC é de 0,58–0,60; com o histórico de atraso da região de saúde, chega a 0,66. Os modelos erram o nível do risco nos anos futuros, e recalibrar o intercepto corrige quase todo o erro.
 :::
 
+```{=html}
+<details class="como-ler"><summary>Como ler este gráfico</summary><div>
+```
+
+- **B:** só a paciente, no diagnóstico (antes do hospital). **A:** + hospital e território. **B+** (pós-hoc pré-registrado): B + taxa histórica de atraso da região de saúde.
+- **Aba "Calibração":** Brier antes e depois de recalibrar só o intercepto (mover todas as previsões, sem mudar a ordem). Em 2022–2025 a logística previa 62% de atraso para um real de 49%; o Brier caiu de 0,259 (pior que "50% para todas", 0,25) para 0,243.
+- **Uso:** modelos com essa discriminação não servem para decidir o atendimento de uma paciente.
+
+```{=html}
+</div></details>
+```
+
+```{=html}
+<script>S60.vistas("vistas", [{t: "A × B × B+", ids: ["v1"]},{t: "Calibração", ids: ["v2"]}]);</script>
+```
 ```{=html}
 <script>
 (async function () {
