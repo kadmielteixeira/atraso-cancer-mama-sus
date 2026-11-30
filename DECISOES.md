@@ -437,3 +437,25 @@ Formato: data · decisão · motivo · impacto · status (tomada / **aguardando 
 - **"Mudança no tempo":** % de 2022–25 menos % de 2014–18, em pontos percentuais, só onde os dois valores estão publicados. É derivada, sem informação nova.
 - **"Mortalidade" no mapa:** só por UF (preenchimento do estado), com a média das taxas padronizadas anuais finais do período; total = 2009–2024; 2022–25 = 2022–2024 (2025 é preliminar).
 - **Escala de cor:** divergente, centrada no valor do Brasil no mesmo filtro (azul = abaixo, cinza-claro = perto, laranja = acima). Na mudança no tempo, o centro é 0.
+
+## 2026-11-29 · D51 · Painel com o mapa no centro: execução e textos movidos
+
+- **Dados (D50, rodado uma vez):**
+  - "fora do município": 26.174 células, 880 publicadas (R4 em 3 iterações). No total do período, só 100 dos 1.344 municípios com atraso publicado têm o "fora" publicado: nos municípios pequenos, a contagem de mulheres tratadas no próprio município fica abaixo de 10 (R3).
+  - Hospitais de destino: 637 fluxos em 444 municípios.
+  - Nomes de 307 estabelecimentos obtidos da API pública do CNES.
+- **Auditoria:** bloqueou colunas chamadas `nome` (municípios e hospitais, não pessoas). Para manter a regra estrita, as colunas foram renomeadas para `nome_mun` e `nome_estab`. Depois, auditoria aprovada (126 arquivos, 44 CSVs).
+- **Página inicial = painel:**
+  - título, placar (muda com a seleção), 5 visões, período e busca;
+  - mapa de pontos (D3/SVG, d3-zoom), com zoom para a UF e o estado guardado na URL (`#uf=SP`, `#mun=350950`, `#v=`, `#p=`);
+  - ficha do município (painel lateral no computador, janela que sobe de baixo no celular) e tabela que acompanha a visão e a seleção;
+  - medido em teste local: a página carrega em cerca de 1,2–1,9 s e o mapa ocupa 66% da altura no computador (594 de 900 px).
+- **Textos movidos:**
+  - parágrafos da página inicial, PICOT e adjuvância (antiga página "A pergunta") → janela "Como ler o painel" (8 tópicos + 3 perguntas);
+  - resumo de métodos → janela "Fontes e método" (10 tópicos), com link para "Métodos";
+  - frase-síntese → só na página "Análises";
+  - página "Explorar o Brasil" → absorvida pelo painel;
+  - caixas "Perguntas para explorar" → retiradas de todas as páginas (3 perguntas ficaram em "Como ler o painel");
+  - parágrafos, cartões de OR/MOR/ICC e avisos das páginas de análise → "Como ler este gráfico" (texto escondido), com no máximo 2 frases visíveis;
+  - gráficos secundários de cada página → abas no mesmo espaço do gráfico.
+- **Menu:** barra superior com "Como ler", "Análises", "Baixar dados" e "Copiar link". As análises têm um índice com 12 cartões, na ordem pedida.

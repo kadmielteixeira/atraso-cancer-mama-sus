@@ -17,10 +17,10 @@ website:
   site-url: "https://kadmielteixeira.github.io/atraso-cancer-mama-sus/"
   repo-url: "https://github.com/kadmielteixeira/atraso-cancer-mama-sus"
   navbar:
-    title: "Lei dos 60 Dias · câncer de mama"
+    title: "Lei dos 60 Dias"
     background: "#FFFFFF"
     foreground: "#111111"
-    collapse: false
+    collapse-below: lg
     right:
       - href: "index.html#como-ler"
         text: Como ler
