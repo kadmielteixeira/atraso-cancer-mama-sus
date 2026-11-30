@@ -483,3 +483,22 @@ Formato: data · decisão · motivo · impacto · status (tomada / **aguardando 
   - no celular, o mapa aparece inteiro na primeira tela (base em 773 de 844 px e em 738 de 780 px);
   - os pontos coloridos são desenhados depois de todos os pontos sem dado.
 - **Auditoria:** aprovada antes de publicar (126 arquivos, 44 CSVs).
+
+## 2026-11-30 · D53 · Seleção de municípios no mapa (pedido do autor)
+
+- **Destaque no próprio ponto:** o anel separado (camada `gSel`) foi removido. O ponto selecionado ganha contorno #111 de 2 px, mesmo raio, e vem para a frente; os demais pontos ficam com opacidade 0,35 até fechar a ficha ou clicar no vazio.
+- **Raios no zoom:** raio na tela = raio-base × k^0,35. Aproximar desfaz o amontoado.
+- **Escolha entre pontos sobrepostos:**
+  - no toque, contam todos os municípios cujo círculo (na tela) contém o ponto tocado;
+  - 1 município: seleciona direto; 2 ou mais: abre uma mini-lista com até 8 itens, por nº de mulheres (no celular, uma janela que sobe de baixo);
+  - no computador, a dica ao passar o mouse mostra "+ N municípios aqui".
+- **Ajuste além do pedido (regra do miolo):** com a fórmula k^0,35, no zoom 4× o círculo da capital paulista tem 32 px de raio na tela e cobre os vizinhos, que ficam a cerca de 20 px. Só com a regra de "conter", nenhum vizinho era selecionável com 1 toque (0 de 6 no teste). Por isso:
+  - se o toque cai na metade central (≤ 50% do raio) de um ou mais pontos, vale o ponto cujo centro está mais perto do toque, em proporção ao raio;
+  - fora dos miolos, a mini-lista continua aparecendo.
+- **Celular:** ao abrir a ficha pelo toque, o mapa se desloca para o ponto selecionado ficar visível acima da ficha.
+- **Gancho de teste:** `window.painelZoom(cod, k)` centraliza o mapa num município com zoom k. Usado só nos testes automáticos; não muda nada para quem usa o site.
+- **Teste (1440 e 390 px, site publicado):**
+  - toque na área sobreposta da Grande São Paulo abre a mini-lista (6 e 5 municípios) e permite escolher São Paulo; a ficha abre com o destaque no ponto e os outros 1.343 pontos apagados;
+  - no zoom 4×, o toque no centro da capital seleciona São Paulo direto;
+  - vizinhos mais próximos selecionados com 1 toque: São Paulo 5 de 6 (computador) e 6 de 6 (celular); Salvador 6 de 6 nos dois;
+  - auditoria aprovada.

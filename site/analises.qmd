@@ -26,5 +26,5 @@ Análises
 ```
 
 ::: frase
-As causas mais importantes do atraso, como a fila da regulação estadual, o tempo para conseguir a consulta e a situação social da paciente, **não são registradas em nenhuma base pública**. Isso não é defeito da tese. Mostrar até onde os dados públicos conseguem explicar, e o que fica sem explicação, **também é um achado**.
+As causas mais importantes do atraso, como a fila da regulação estadual, o tempo para conseguir a consulta e a situação social da paciente, **não são registradas em nenhuma base pública**. Isso não é defeito da análise. Mostrar até onde os dados públicos conseguem explicar, e o que fica sem explicação, **também é um achado**.
 :::
