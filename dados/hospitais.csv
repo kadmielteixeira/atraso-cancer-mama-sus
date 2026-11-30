@@ -1,0 +1,308 @@
+cnes,mun_est,uf,regiao,habilitacao,natureza,grupo,n_total,pct_bruta,n_treino,or,or_inf,or_sup,taxa_aj,taxa_aj_inf,taxa_aj_sup
+0000396,261160,PE,Nordeste,UNACON,Pública,3 UNACON público,347,24.5,187,0.807,0.587,1.109,31.3,24.9,38.5
+0000434,261160,PE,Nordeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",2576,29.5,1104,1.797,1.586,2.036,50.4,47.3,53.5
+0000477,261160,PE,Nordeste,UNACON,Pública,3 UNACON público,1299,40.8,501,1.087,0.905,1.306,38,33.8,42.5
+0000582,261160,PE,Nordeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,5482,47.2,2722,1.086,1.004,1.174,38,36.2,39.9
+0002283,280030,SE,Nordeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,993,37.8,196,0.973,0.734,1.29,35.5,29.3,42.2
+0002534,280030,SE,Nordeste,UNACON,Pública,3 UNACON público,313,46.6,,,,,,,
+0003778,292740,BA,Nordeste,UNACON,Pública,3 UNACON público,727,56.7,,,,,,,
+0003786,292740,BA,Nordeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",4022,54.2,1749,2.296,2.087,2.525,56.5,54.1,58.8
+0003808,292740,BA,Nordeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,331,45.3,331,1.103,0.886,1.372,38.4,33.4,43.7
+0003832,292740,BA,Nordeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,334,43.7,183,1.414,1.058,1.89,44.4,37.4,51.6
+0003921,292740,BA,Nordeste,UNACON,Pública,3 UNACON público,2134,48.7,903,1.121,0.981,1.28,38.8,35.7,42
+0009539,354990,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,180,31.7,180,0.692,0.508,0.944,28.1,22.3,34.8
+0009601,354990,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,658,36.3,112,0.899,0.621,1.302,33.7,26,42.4
+0009717,500270,MS,Centro-Oeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,299,45.8,112,0.46,0.307,0.691,20.6,14.8,28.1
+0009725,500270,MS,Centro-Oeste,UNACON,Pública,3 UNACON público,267,41.9,126,0.926,0.65,1.318,34.3,26.9,42.7
+0009776,500270,MS,Centro-Oeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,1289,44.3,586,0.734,0.618,0.871,29.3,25.9,33
+0010456,530010,DF,Centro-Oeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",2513,59.6,1250,2.261,2.02,2.531,56.1,53.3,58.9
+0010499,530010,DF,Centro-Oeste,UNACON,Pública,3 UNACON público,799,67.5,134,1.29,0.921,1.807,42.2,34.2,50.5
+0010510,530010,DF,Centro-Oeste,UNACON,Pública,3 UNACON público,974,66.3,441,1.798,1.49,2.17,50.4,45.7,55.1
+0011738,320530,ES,Sudeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",2425,27.3,1155,1.283,1.133,1.454,42,39,45.1
+0011746,320530,ES,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,548,33.8,186,0.579,0.42,0.798,24.6,19.2,31.1
+0012505,330330,RJ,Sudeste,UNACON,Pública,3 UNACON público,1049,45.4,553,0.67,0.565,0.794,27.5,24.2,31
+0013633,410400,PR,Sul,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",1034,9,450,0.638,0.484,0.84,26.5,21.5,32.2
+0013838,410420,PR,Sul,UNACON,Privada sem fins lucrativos,5 UNACON privado empresarial,97,14.4,68,0.562,0.313,1.01,24.1,15,36.3
+0013846,410420,PR,Sul,UNACON,Privada empresarial,5 UNACON privado empresarial,565,24.6,40,0.438,0.214,0.895,19.8,10.8,33.6
+0014109,410430,PR,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,242,48.3,120,1.866,1.31,2.657,51.3,42.5,60
+0015245,410690,PR,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,690,40.1,289,1.272,0.994,1.627,41.8,36,47.9
+0015334,410690,PR,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,494,32.2,220,0.656,0.477,0.902,27,21.2,33.8
+0015644,410690,PR,Sul,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",3124,19,1567,1.066,0.941,1.208,37.6,34.7,40.6
+0017868,411850,PR,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,350,16.6,146,0.562,0.375,0.841,24.1,17.5,32.2
+0019445,420540,SC,Sul,UNACON,Pública,"4 CACON público, alto volume",1596,45.9,714,1.121,0.959,1.309,38.8,35.2,42.5
+0025186,330630,RJ,Sudeste,UNACON,Privada empresarial,5 UNACON privado empresarial,1197,67.8,706,1.078,0.927,1.252,37.8,34.4,41.4
+0026840,310620,MG,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,775,49.2,412,1.106,0.908,1.348,38.5,33.9,43.2
+0026859,310620,MG,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,192,45.8,115,1.207,0.841,1.732,40.5,32.2,49.5
+0026964,310620,MG,Sudeste,UNACON,Pública,3 UNACON público,610,35.4,303,0.705,0.551,0.902,28.5,23.7,33.8
+0027014,310620,MG,Sudeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",1427,52.3,717,2.343,2.019,2.719,57,53.3,60.6
+0027049,310620,MG,Sudeste,UNACON,Pública,3 UNACON público,867,37.8,579,0.873,0.736,1.036,33,29.4,36.9
+0547484,522160,GO,Centro-Oeste,UNACON,Pública,6 Sem habilitação oncológica,119,68.9,,,,,,,
+0745804,250400,PB,Nordeste,Sem habilitação oncológica,Privada sem fins lucrativos,6 Sem habilitação oncológica,51,70.6,,,,,,,
+2001586,120040,AC,Norte,UNACON,Pública,3 UNACON público,585,41.2,256,0.592,0.46,0.761,25.1,20.6,30.1
+2004976,270030,AL,Nordeste,UNACON,Privada empresarial,5 UNACON privado empresarial,225,28.4,224,0.819,0.616,1.089,31.6,25.8,38.1
+2005417,270030,AL,Nordeste,UNACON,Privada empresarial,5 UNACON privado empresarial,917,52,192,0.422,0.295,0.604,19.2,14.3,25.4
+2006197,270430,AL,Nordeste,CACON,Pública,"4 CACON público, alto volume",1024,55.6,529,3.569,3.007,4.236,66.9,63,70.5
+2007037,270430,AL,Nordeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",2264,45,1042,1.507,1.321,1.719,46,42.7,49.3
+2012677,130260,AM,Norte,UNACON,Pública,3 UNACON público,3007,73.3,1092,0.84,0.74,0.953,32.2,29.5,35
+2020645,160030,AP,Norte,UNACON,Pública,3 UNACON público,,,38,3.43,1.711,6.873,66,49.2,79.5
+2025361,354870,SP,Sudeste,UNACON,Pública,3 UNACON público,981,47.5,464,2.447,2.021,2.963,58,53.3,62.6
+2025507,352900,SP,Sudeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",205,48.3,108,2.101,1.45,3.044,54.3,45,63.2
+2025752,354850,SP,Sudeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",181,54.7,167,2.566,1.893,3.479,59.2,51.7,66.3
+2027186,352240,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,215,70.2,,,,,,,
+2058790,350160,SP,Sudeste,UNACON,Pública,3 UNACON público,194,89.2,,,,,,,
+2066572,355030,SP,Sudeste,UNACON,Pública,3 UNACON público,145,46.9,117,1.226,0.857,1.752,40.9,32.6,49.8
+2077396,354980,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,1225,21.5,575,0.29,0.236,0.357,14.1,11.8,16.8
+2077434,353620,SP,Sudeste,UNACON,Pública,3 UNACON público,410,53.2,164,0.988,0.728,1.341,35.8,29.1,43.1
+2077477,355030,SP,Sudeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",1259,52.9,459,2.694,2.239,3.241,60.4,55.9,64.7
+2077485,355030,SP,Sudeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",719,33.7,464,1.033,0.842,1.266,36.8,32.2,41.7
+2077531,355030,SP,Sudeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",347,32.6,344,1.196,0.953,1.501,40.3,35,45.9
+2077590,355030,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,3155,54.4,1302,1.317,1.181,1.468,42.7,40,45.3
+2078287,355030,SP,Sudeste,UNACON,Pública,3 UNACON público,8345,53.8,3553,1.567,1.463,1.678,47,45.3,48.7
+2078775,350280,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,600,40.5,232,0.465,0.348,0.62,20.8,16.4,25.9
+2079720,354850,SP,Sudeste,UNACON,Pública,3 UNACON público,828,42.8,280,1.765,1.392,2.239,49.9,44,55.9
+2079798,350950,SP,Sudeste,CACON,Pública,"4 CACON público, alto volume",2849,43,1776,1.415,1.283,1.56,44.4,42,46.8
+2080125,355030,SP,Sudeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",1875,59.4,890,2.344,2.053,2.676,57,53.7,60.2
+2080273,354780,SP,Sudeste,UNACON,Pública,3 UNACON público,762,86,150,5.538,3.618,8.477,75.8,67.2,82.7
+2080338,351880,SP,Sudeste,UNACON,Pública,3 UNACON público,95,85.3,,,,,,,
+2080354,354850,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,109,79.8,82,3.083,1.936,4.91,63.5,52.2,73.5
+2080400,354340,SP,Sudeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",500,37.8,102,1.195,0.8,1.785,40.3,31.1,50.2
+2080532,354140,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,280,44.6,204,0.866,0.655,1.145,32.9,27,39.3
+2080575,355030,SP,Sudeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",123,33.3,123,1.18,0.815,1.708,40,31.5,49.1
+2080664,355500,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,79,34.2,,,,,,,
+2080672,355500,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,,,37,0.341,0.177,0.658,16.2,9.1,27.1
+2080680,353060,SP,Sudeste,UNACON,Pública,3 UNACON público,1186,64.2,479,1.986,1.652,2.388,52.9,48.3,57.4
+2080931,354890,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,435,40,230,0.597,0.451,0.791,25.2,20.3,30.9
+2081253,350330,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,343,36.2,117,0.385,0.255,0.581,17.9,12.6,24.7
+2081458,352690,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,391,41.7,121,0.975,0.684,1.389,35.5,27.9,44
+2081490,350950,SP,Sudeste,UNACON,Pública,3 UNACON público,407,34.2,105,1.015,0.692,1.488,36.4,28.1,45.7
+2081512,351840,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,181,64.1,57,2.984,1.725,5.162,62.8,49.4,74.5
+2081644,351840,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,130,33.1,130,0.621,0.435,0.888,26,19.7,33.4
+2081695,355220,SP,Sudeste,UNACON,Pública,3 UNACON público,1277,63.6,600,2.277,1.927,2.691,56.3,52.1,60.3
+2082128,350950,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,753,46.3,275,1.048,0.826,1.329,37.2,31.8,42.9
+2082187,354340,SP,Sudeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",1111,17.6,585,0.456,0.367,0.567,20.5,17.2,24.3
+2082527,350320,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,577,36.9,142,0.461,0.321,0.661,20.7,15.4,27.2
+2082594,354880,SP,Sudeste,UNACON,Pública,3 UNACON público,155,58.1,,,,,,,
+2082888,354390,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,373,30.6,152,0.573,0.406,0.809,24.5,18.6,31.4
+2083086,352530,SP,Sudeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",3336,45.6,1557,1.641,1.483,1.816,48.1,45.6,50.6
+2083094,350400,SP,Sudeste,UNACON,Pública,3 UNACON público,301,45.5,38,0.877,0.485,1.588,33.1,21.5,47.3
+2083116,352900,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,509,15.5,162,0.191,0.121,0.304,9.8,6.4,14.6
+2084228,354910,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,332,83.4,86,3.063,1.95,4.811,63.4,52.4,73.1
+2084414,354340,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,111,16.2,,,,,,,
+2085194,352440,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,456,45.6,221,0.666,0.506,0.876,27.3,22.2,33.1
+2087057,353870,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,267,45.7,143,0.921,0.661,1.283,34.2,27.2,42
+2089327,351110,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,302,52,72,1.301,0.832,2.032,42.4,32,53.5
+2090236,350550,SP,Sudeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",5024,45.8,2684,1.508,1.396,1.629,46,44.1,47.9
+2096498,353070,SP,Sudeste,UNACON,Pública,3 UNACON público,373,79.6,123,2.458,1.697,3.559,58.1,49,66.8
+2098911,311530,MG,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,76,18.4,76,0.469,0.278,0.791,21,13.6,30.9
+2098938,310560,MG,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,284,31.7,175,0.659,0.48,0.906,27.1,21.3,33.9
+2105780,313380,MG,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,146,54.8,,,,,,,
+2111640,315210,MG,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,354,53.7,154,1.018,0.739,1.401,36.5,29.5,44.2
+2118661,312770,MG,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,777,32.6,375,0.563,0.451,0.703,24.1,20.3,28.4
+2126494,310670,MG,Sudeste,UNACON,Pública,3 UNACON público,487,65.1,178,2.538,1.889,3.41,58.9,51.6,65.8
+2127989,315250,MG,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,482,63.1,108,1.269,0.875,1.841,41.8,33.1,51
+2129469,315180,MG,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,511,25.8,187,0.635,0.47,0.859,26.4,21,32.7
+2146355,317020,MG,Sudeste,UNACON,Pública,3 UNACON público,1226,51.5,575,1.302,1.104,1.537,42.4,38.4,46.5
+2148293,312090,MG,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,178,44.9,,,,,,,
+2149990,314330,MG,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,779,34.5,289,0.515,0.397,0.667,22.5,18.3,27.4
+2153025,313670,MG,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,646,24.5,452,0.476,0.385,0.589,21.2,17.9,25
+2153106,313670,MG,Sudeste,UNACON,Privada empresarial,5 UNACON privado empresarial,574,25.8,252,0.628,0.478,0.824,26.2,21.3,31.8
+2153114,313670,MG,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,178,41.6,,,,,,,
+2159252,312230,MG,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,1241,41.1,485,0.7,0.58,0.846,28.4,24.7,32.3
+2161354,316250,MG,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,233,30.9,115,0.664,0.454,0.971,27.3,20.4,35.4
+2165058,317010,MG,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,853,58.7,372,0.857,0.694,1.059,32.6,28.2,37.4
+2171945,310160,MG,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,392,16.6,126,0.467,0.317,0.686,20.9,15.2,27.9
+2184834,316860,MG,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,400,33.2,88,0.947,0.627,1.429,34.9,26.2,44.7
+2195453,314390,MG,Sudeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",1663,28.1,658,0.695,0.579,0.834,28.2,24.6,32
+2196972,314800,MG,Sudeste,UNACON,Privada empresarial,5 UNACON privado empresarial,122,37.7,76,0.917,0.587,1.431,34.1,24.9,44.7
+2200457,310620,MG,Sudeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",1764,57.4,782,2.617,2.271,3.015,59.7,56.2,63
+2205440,313130,MG,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,996,37.4,468,0.88,0.729,1.063,33.2,29.2,37.5
+2206528,316720,MG,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,524,43.3,162,1.35,0.993,1.836,43.3,35.9,50.9
+2206595,317010,MG,Sudeste,UNACON,Pública,3 UNACON público,99,15.2,49,0.542,0.3,0.978,23.4,14.5,35.6
+2209195,314810,MG,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,128,21.1,,,,,,,
+2215586,313170,MG,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,368,38.6,46,0.755,0.432,1.32,29.9,19.6,42.7
+2219646,314330,MG,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,981,50.6,362,0.873,0.706,1.079,33,28.5,37.9
+2223538,430510,RS,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,579,38.7,242,1.266,0.974,1.646,41.7,35.5,48.2
+2223546,430510,RS,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,407,23.3,192,0.814,0.595,1.113,31.5,25.2,38.6
+2227932,432120,RS,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,495,50.5,43,0.309,0.15,0.639,14.9,7.8,26.5
+2232014,430460,RS,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,245,44.1,80,4.216,2.742,6.483,70.4,60.8,78.6
+2232022,431870,RS,Sul,UNACON,Pública,3 UNACON público,745,52.1,329,2.133,1.712,2.658,54.7,49.2,60
+2232057,431340,RS,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,475,64.2,329,3.033,2.442,3.767,63.2,58,68
+2232995,431560,RS,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,640,32.3,346,0.73,0.566,0.94,29.2,24.2,34.7
+2237253,431490,RS,Sul,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",899,50.2,429,2.745,2.26,3.333,60.8,56.1,65.3
+2237571,431490,RS,Sul,UNACON,Pública,3 UNACON público,1054,10.9,454,0.068,0.041,0.113,3.7,2.3,6
+2237601,431490,RS,Sul,CACON,Pública,"4 CACON público, alto volume",874,25.7,604,1.3,1.082,1.562,42.3,37.9,46.9
+2241021,430210,RS,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,342,38.9,157,0.846,0.598,1.198,32.4,25.2,40.4
+2244306,431690,RS,Sul,UNACON,Pública,3 UNACON público,893,53.4,470,2.106,1.753,2.53,54.3,49.8,58.8
+2244357,431740,RS,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,78,38.5,,,,,,,
+2246929,431410,RS,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,727,28.9,330,0.302,0.222,0.41,14.6,11.1,18.8
+2246988,431410,RS,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,492,42.9,272,1.22,0.951,1.566,40.8,35,46.9
+2248190,432240,RS,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,336,36.9,206,1.074,0.805,1.432,37.8,31.3,44.7
+2248204,431830,RS,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,161,82,,,,,,,
+2252287,431140,RS,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,396,30.3,177,0.752,0.542,1.044,29.8,23.5,37.1
+2252694,431440,RS,Sul,UNACON,Pública,3 UNACON público,606,47.2,271,1.381,1.079,1.767,43.8,37.9,50
+2253054,431440,RS,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,500,36.4,243,0.801,0.6,1.071,31.2,25.3,37.7
+2254611,431720,RS,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,682,42.7,363,1.133,0.907,1.415,39,33.9,44.4
+2255936,431680,RS,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,875,47,470,2.011,1.674,2.416,53.2,48.6,57.7
+2259907,431750,RS,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,232,37.9,,,,,,,
+2261057,431020,RS,Sul,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",956,52.1,558,3.809,3.219,4.507,68.3,64.5,71.8
+2261987,430160,RS,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,346,22.3,163,0.79,0.561,1.113,30.9,24.1,38.6
+2262274,430470,RS,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,293,27.6,107,0.633,0.408,0.983,26.4,18.7,35.7
+2262568,431490,RS,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,915,28.6,710,0.746,0.629,0.886,29.7,26.2,33.4
+2263858,430610,RS,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,217,52.5,146,2.467,1.788,3.403,58.2,50.3,65.8
+2265052,431490,RS,Sul,UNACON,Pública,3 UNACON público,1243,12.6,652,0.377,0.302,0.47,17.6,14.6,21
+2266474,430300,RS,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,232,34.1,139,1.079,0.761,1.53,37.9,30.1,46.4
+2268779,330390,RJ,Sudeste,Serviço isolado de quimioterapia,Privada empresarial,5 UNACON privado empresarial,35,34.3,35,0.455,0.247,0.841,20.5,12.2,32.2
+2269384,330455,RJ,Sudeste,UNACON,Pública,3 UNACON público,554,80.9,178,4.673,3.129,6.978,72.5,63.9,79.8
+2269783,330455,RJ,Sudeste,UNACON,Pública,3 UNACON público,160,46.2,79,0.776,0.504,1.195,30.5,22.2,40.3
+2269821,330455,RJ,Sudeste,UNACON,Pública,3 UNACON público,80,78.8,77,3.141,1.883,5.24,64,51.6,74.8
+2269880,330455,RJ,Sudeste,UNACON,Pública,3 UNACON público,123,53.7,123,0.967,0.681,1.374,35.3,27.8,43.7
+2269899,330455,RJ,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,4696,71.1,2276,1.376,1.261,1.503,43.7,41.6,45.9
+2269988,330455,RJ,Sudeste,UNACON,Pública,3 UNACON público,187,75.4,71,0.998,0.62,1.606,36.1,25.9,47.6
+2273462,330455,RJ,Sudeste,UNACON,Pública,3 UNACON público,6861,57.8,4291,0.797,0.75,0.848,31.1,29.8,32.4
+2273659,330455,RJ,Sudeste,UNACON,Pública,3 UNACON público,462,89.4,124,3.856,2.513,5.918,68.5,58.7,77
+2273748,330620,RJ,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,538,58,224,0.9,0.693,1.17,33.7,28.1,39.8
+2275562,330390,RJ,Sudeste,UNACON,Pública,3 UNACON público,746,37.4,318,0.441,0.351,0.555,20,16.6,23.9
+2278286,330070,RJ,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,1579,56,713,1.199,1.031,1.395,40.4,36.8,44.1
+2278855,330220,RJ,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,351,56.4,174,0.632,0.47,0.851,26.3,21,32.5
+2280051,330040,RJ,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,637,53.7,135,0.852,0.61,1.189,32.5,25.6,40.2
+2280167,330455,RJ,Sudeste,CACON,Pública,"4 CACON público, alto volume",541,37.2,332,0.829,0.66,1.042,31.9,27.2,37.1
+2281821,330350,RJ,Sudeste,Serviço isolado de quimioterapia,Privada empresarial,,29,62.1,,,,,,,
+2287250,330100,RJ,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,92,54.3,72,1.032,0.658,1.617,36.8,27.1,47.7
+2287285,330100,RJ,Sudeste,UNACON,Privada empresarial,5 UNACON privado empresarial,497,57.7,169,0.951,0.701,1.29,34.9,28.4,42.2
+2287447,330100,RJ,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,717,56.1,383,0.76,0.622,0.93,30.1,26,34.5
+2292386,330580,RJ,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,902,80.6,370,2.611,2.058,3.312,59.6,53.8,65.2
+2295415,330455,RJ,Sudeste,UNACON,Pública,3 UNACON público,193,73.1,84,2.431,1.529,3.867,57.9,46.3,68.6
+2295423,330455,RJ,Sudeste,UNACON,Pública,3 UNACON público,504,78.4,366,2.702,2.121,3.441,60.4,54.5,66
+2296241,330430,RJ,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,1284,73.4,444,2.867,2.274,3.614,61.8,56.2,67.1
+2301318,293135,BA,Nordeste,UNACON,Pública,3 UNACON público,318,59.1,119,3.021,2.094,4.358,63.1,54.2,71.1
+2306336,420890,SC,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,593,40.3,318,1.02,0.813,1.28,36.6,31.5,42
+2315793,250400,PB,Nordeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,1307,51.7,644,0.968,0.826,1.135,35.4,31.8,39.1
+2319659,140010,RR,Norte,UNACON,Pública,3 UNACON público,542,54.4,145,0.765,0.553,1.057,30.2,23.8,37.4
+2332981,150140,PA,Norte,UNACON,Pública,3 UNACON público,599,45.4,93,0.716,0.479,1.071,28.8,21.3,37.7
+2334321,150140,PA,Norte,CACON,Pública,"4 CACON público, alto volume",3505,49.9,1520,3.224,2.912,3.57,64.6,62.2,66.9
+2338351,520870,GO,Centro-Oeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,233,39.9,162,0.661,0.476,0.918,27.2,21.2,34.2
+2338424,520870,GO,Centro-Oeste,UNACON,Pública,3 UNACON público,961,30.6,495,0.551,0.449,0.676,23.8,20.2,27.6
+2361787,520110,GO,Centro-Oeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,443,29.1,66,0.339,0.189,0.608,16.1,9.6,25.6
+2371375,500370,MS,Centro-Oeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,153,34,153,0.679,0.489,0.943,27.7,21.6,34.8
+2371707,240800,RN,Nordeste,UNACON,Privada empresarial,5 UNACON privado empresarial,399,17.3,130,1.122,0.756,1.667,38.8,29.9,48.5
+2376334,500320,MS,Centro-Oeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,119,42,57,0.448,0.258,0.78,20.2,12.7,30.6
+2384299,410690,PR,Sul,UNACON,Pública,3 UNACON público,636,21.1,456,0.82,0.655,1.025,31.7,27,36.7
+2396866,510760,MT,Centro-Oeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,488,40,149,0.469,0.324,0.678,20.9,15.5,27.7
+2399741,250750,PB,Nordeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",2221,56.2,1433,2.375,2.139,2.637,57.3,54.7,59.8
+2399776,250750,PB,Nordeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,880,63.2,231,0.588,0.444,0.779,24.9,20.1,30.6
+2402076,293330,BA,Nordeste,UNACON,Pública,3 UNACON público,933,43.1,430,0.991,0.815,1.205,35.9,31.5,40.5
+2407205,293330,BA,Nordeste,UNACON,Privada empresarial,5 UNACON privado empresarial,333,66.4,43,1.982,1.125,3.492,52.8,38.9,66.4
+2409194,240810,RN,Nordeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",4303,30.7,1876,1.782,1.602,1.983,50.2,47.5,52.8
+2410265,240800,RN,Nordeste,UNACON,Privada empresarial,5 UNACON privado empresarial,303,23.1,303,1.177,0.903,1.536,40,33.8,46.5
+2427419,260410,PE,Nordeste,UNACON,Pública,3 UNACON público,830,40.4,452,1.45,1.2,1.751,45,40.4,49.7
+2427427,261160,PE,Nordeste,UNACON,Pública,3 UNACON público,672,27.8,380,0.61,0.479,0.777,25.6,21.3,30.5
+2430711,261110,PE,Nordeste,UNACON,Pública,3 UNACON público,481,31,481,0.811,0.667,0.987,31.4,27.4,35.8
+2436469,420910,SC,Sul,CACON,Pública,"4 CACON público, alto volume",1207,39.2,453,2.665,2.208,3.218,60.1,55.5,64.5
+2439360,410140,PR,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,304,25.3,130,1.146,0.795,1.651,39.3,31,48.3
+2442108,520110,GO,Centro-Oeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,665,25.9,381,0.393,0.308,0.5,18.2,14.8,22
+2448521,320150,ES,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,534,36.3,106,0.84,0.571,1.234,32.2,24.4,41.1
+2465833,320320,ES,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,265,53.2,37,0.993,0.542,1.819,35.9,23.4,50.7
+2486504,293330,BA,Nordeste,Serviço isolado de quimioterapia,Privada empresarial,5 UNACON privado empresarial,66,40.9,66,0.937,0.586,1.498,34.6,24.9,45.8
+2491710,421870,SC,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,563,34.5,238,1.106,0.853,1.433,38.5,32.5,44.7
+2494442,320520,ES,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,360,48.1,117,1.376,0.958,1.978,43.7,35.1,52.8
+2497654,230440,CE,Nordeste,UNACON,Pública,3 UNACON público,676,46.3,85,0.358,0.208,0.618,16.8,10.5,25.9
+2504332,420930,SC,Sul,UNACON,Pública,3 UNACON público,515,41.9,274,1.784,1.404,2.266,50.2,44.2,56.1
+2506815,520870,GO,Centro-Oeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",4225,51.7,1898,1.632,1.488,1.791,48,45.7,50.3
+2515377,110020,RO,Norte,Oncologia clínica de complexo hospitalar,Privada empresarial,5 UNACON privado empresarial,245,32.7,187,0.632,0.465,0.859,26.3,20.8,32.7
+2521792,421580,SC,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,180,47.2,,,,,,,
+2522691,420820,SC,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,1156,51.3,446,1.317,1.091,1.591,42.7,38.1,47.3
+2531348,210530,MA,Nordeste,UNACON,Privada empresarial,5 UNACON privado empresarial,754,69.2,295,2.158,1.706,2.728,54.9,49.1,60.7
+2534444,510340,MT,Centro-Oeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,1440,49.9,479,1.36,1.136,1.629,43.5,39.1,47.9
+2537788,420420,SC,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,912,43.1,472,1.612,1.344,1.933,47.7,43.2,52.2
+2543044,421360,SC,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,346,28.9,214,0.665,0.492,0.898,27.3,21.8,33.7
+2547821,320120,ES,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,902,25.9,351,0.662,0.524,0.837,27.2,22.9,32.1
+2558246,420240,SC,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,64,67.2,,,,,,,
+2558254,420240,SC,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,1022,54.7,351,1.151,0.93,1.425,39.4,34.5,44.6
+2560771,420900,SC,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,835,40.8,305,0.868,0.687,1.097,32.9,28,38.3
+2561492,230440,CE,Nordeste,UNACON,Pública,3 UNACON público,446,26.7,253,0.508,0.372,0.694,22.3,17.4,28.2
+2564211,230190,CE,Nordeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,1507,56.3,551,1.997,1.688,2.363,53,48.8,57.2
+2568713,421480,SC,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,374,36.9,33,0.524,0.28,0.982,22.8,13.6,35.7
+2576341,410150,PR,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,259,21.2,108,0.832,0.55,1.258,32,23.7,41.5
+2577623,411370,PR,Sul,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",2118,49.7,681,3.311,2.84,3.858,65.2,61.6,68.6
+2586169,411520,PR,Sul,UNACON,Privada empresarial,5 UNACON privado empresarial,880,26.6,384,1.084,0.873,1.347,38,33,43.2
+2591049,410830,PR,Sul,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",389,32.6,159,3.37,2.464,4.609,65.6,58.2,72.3
+2600536,170210,TO,Norte,UNACON,Pública,3 UNACON público,450,48.7,163,1.192,0.875,1.625,40.3,33.1,47.9
+2601680,291080,BA,Nordeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,1483,34.1,724,0.407,0.34,0.487,18.7,16.1,21.6
+2605473,251080,PB,Nordeste,UNACON,Pública,3 UNACON público,392,44.4,,,,,,,
+2611686,230440,CE,Nordeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,1103,29.7,836,0.654,0.557,0.768,27,23.9,30.3
+2639009,260600,PE,Nordeste,UNACON,Privada empresarial,5 UNACON privado empresarial,165,41.2,71,1.827,1.164,2.868,50.8,39.7,61.8
+2646536,211130,MA,Nordeste,UNACON,Pública,3 UNACON público,572,42.1,260,1.108,0.865,1.419,38.5,32.8,44.5
+2651394,230440,CE,Nordeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,735,28,545,0.757,0.627,0.914,30,26.2,34.1
+2653982,240810,RN,Nordeste,UNACON,Pública,3 UNACON público,91,50.5,,,,,,,
+2655519,510340,MT,Centro-Oeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,376,28.2,376,0.636,0.508,0.795,26.4,22.3,31
+2656930,240810,RN,Nordeste,UNACON,Privada empresarial,5 UNACON privado empresarial,80,40,,,,,,,
+2659107,510340,MT,Centro-Oeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,719,27.1,320,0.671,0.527,0.853,27.5,23,32.5
+2676060,250400,PB,Nordeste,UNACON,Pública,3 UNACON público,380,20.3,185,0.317,0.221,0.455,15.2,11.1,20.5
+2686953,411990,PR,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,893,60.4,364,2.538,2.064,3.12,58.9,53.8,63.8
+2688689,355030,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,1437,25.9,819,0.518,0.444,0.604,22.6,20.1,25.4
+2693801,431490,RS,Sul,UNACON,Privada sem fins lucrativos,6 Sem habilitação oncológica,70,52.9,,,,,,,
+2695324,310620,MG,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,1331,51.2,639,0.973,0.83,1.14,35.5,31.9,39.2
+2697696,211130,MA,Nordeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",3502,30.2,1366,0.938,0.834,1.055,34.7,32,37.4
+2704900,350760,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,251,58.2,140,1.66,1.191,2.315,48.4,40.2,56.7
+2705982,351620,SP,Sudeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",618,32.8,177,0.875,0.632,1.21,33.1,26.3,40.6
+2707918,430700,RS,Sul,UNACON,Pública,3 UNACON público,444,39,181,1.079,0.795,1.465,37.9,31,45.3
+2708779,355220,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,767,28.9,457,0.214,0.167,0.273,10.8,8.6,13.3
+2723190,230440,CE,Nordeste,Oncologia clínica de complexo hospitalar,Privada empresarial,5 UNACON privado empresarial,3371,32.2,1541,1.418,1.272,1.581,44.5,41.8,47.2
+2723220,230440,CE,Nordeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",4421,35.2,2272,1.482,1.355,1.622,45.6,43.4,47.8
+2726998,221100,PI,Nordeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",3279,37.8,1641,1.538,1.383,1.711,46.5,43.9,49.2
+2737434,410480,PR,Sul,UNACON,Privada empresarial,5 UNACON privado empresarial,3167,4.1,1498,0.151,0.123,0.186,7.9,6.5,9.5
+2740338,410480,PR,Sul,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",637,26.1,246,0.91,0.67,1.235,34,27.5,41.1
+2741989,410940,PR,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,693,24.7,378,0.601,0.468,0.773,25.4,20.9,30.4
+2743469,411520,PR,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,1119,17.5,478,0.492,0.389,0.623,21.8,18,26
+2748029,354990,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,451,61.4,,,,,,,
+2748223,350750,SP,Sudeste,UNACON,Privada sem fins lucrativos,3 UNACON público,1152,25.6,632,0.398,0.332,0.476,18.3,15.8,21.2
+2754843,351870,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,492,60,169,0.972,0.719,1.314,35.5,28.9,42.6
+2755130,354140,SP,Sudeste,UNACON,Pública,3 UNACON público,457,45.3,130,0.634,0.444,0.903,26.4,20.1,33.8
+2756951,500830,MS,Centro-Oeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,160,45,77,0.798,0.514,1.239,31.1,22.5,41.2
+2758164,420460,SC,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,1039,36.1,517,0.667,0.552,0.808,27.4,23.8,31.3
+2761092,317070,MG,Sudeste,UNACON,Pública,3 UNACON público,930,37.6,394,1.136,0.93,1.388,39.1,34.4,44
+2772280,291480,BA,Nordeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,791,65.5,456,2.127,1.763,2.566,54.6,49.9,59.2
+2772310,353870,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,380,42.4,141,1.091,0.786,1.515,38.1,30.8,46.1
+2773171,353060,SP,Sudeste,UNACON,Privada empresarial,5 UNACON privado empresarial,73,38.4,73,0.823,0.524,1.292,31.7,22.8,42.2
+2775999,314790,MG,Sudeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",780,13.3,341,0.198,0.144,0.273,10.1,7.5,13.4
+2781859,411370,PR,Sul,UNACON,Pública,3 UNACON público,132,52.3,54,2.277,1.373,3.777,56.3,43.7,68.1
+2784602,352050,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,61,77,,,,,,,
+2786117,172100,TO,Norte,UNACON,Pública,3 UNACON público,493,64.7,193,3.141,2.343,4.211,64,57,70.4
+2786435,352590,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,1057,53.5,438,1.82,1.507,2.198,50.7,46,55.4
+2790602,350600,SP,Sudeste,UNACON,Pública,3 UNACON público,707,39,297,1.29,1.026,1.622,42.2,36.7,47.8
+2795671,510790,MT,Centro-Oeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,253,48.2,49,0.575,0.325,1.014,24.5,15.5,36.4
+2798298,354980,SP,Sudeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",578,56.7,134,3.124,2.239,4.358,63.8,55.9,71.1
+2799286,292870,BA,Nordeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,322,35.4,,,,,,,
+2802104,292740,BA,Nordeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,1577,41.7,708,1.179,1.015,1.369,40,36.5,43.6
+2802112,291360,BA,Nordeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,285,36.5,151,0.588,0.414,0.834,24.9,19,32
+2816210,280030,SE,Nordeste,UNACON,Pública,3 UNACON público,1240,44.8,637,1.575,1.347,1.843,47.1,43.2,51
+3021114,231290,CE,Nordeste,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",1052,47.3,410,3.125,2.568,3.802,63.8,59.2,68.2
+3075516,410690,PR,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,819,28.8,420,0.583,0.458,0.742,24.8,20.6,29.5
+3126838,355410,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,826,41.2,454,0.738,0.609,0.894,29.4,25.6,33.6
+3157245,420540,SC,Sul,UNACON,Pública,3 UNACON público,131,40.5,,,,,,,
+3285391,221100,PI,Nordeste,UNACON,Pública,3 UNACON público,375,42.1,92,0.897,0.587,1.37,33.6,24.9,43.6
+3369293,260120,PE,Nordeste,UNACON,Privada empresarial,5 UNACON privado empresarial,458,41.7,76,1.112,0.704,1.757,38.6,28.5,49.8
+3675580,240800,RN,Nordeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,361,22.2,56,0.751,0.41,1.376,29.8,18.8,43.7
+3972925,290320,BA,Nordeste,UNACON,Pública,6 Sem habilitação oncológica,47,76.6,,,,,,,
+4009444,220770,PI,Nordeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,278,9.7,48,0.309,0.151,0.632,14.8,7.8,26.3
+4026896,291460,BA,Nordeste,UNACON,Pública,3 UNACON público,34,64.7,,,,,,,
+4028155,291840,BA,Nordeste,UNACON,Pública,3 UNACON público,122,50.8,,,,,,,
+4034236,310620,MG,Sudeste,Sem habilitação oncológica,Privada sem fins lucrativos,6 Sem habilitação oncológica,116,73.3,,,,,,,
+4049020,353470,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,263,25.9,36,0.738,0.398,1.368,29.4,18.4,43.6
+4578732,293135,BA,Nordeste,UNACON,Pública,6 Sem habilitação oncológica,81,61.7,,,,,,,
+5373190,410840,PR,Sul,UNACON,Privada sem fins lucrativos,5 UNACON privado empresarial,582,11.7,263,0.324,0.224,0.468,15.5,11.2,20.9
+5585422,150680,PA,Norte,UNACON,Pública,3 UNACON público,195,60.5,131,1.41,1.001,1.985,44.3,36.1,52.9
+6123740,355030,SP,Sudeste,CACON,Pública,"4 CACON público, alto volume",6598,48.7,4085,1.506,1.413,1.605,46,44.4,47.6
+6201059,500370,MS,Centro-Oeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,199,56.3,,,,,,,
+6599877,110004,RO,Norte,UNACON,Pública,3 UNACON público,308,22.4,110,0.359,0.238,0.541,16.9,11.8,23.4
+6683134,421720,SC,Sul,UNACON,Pública,3 UNACON público,82,67.1,,,,,,,
+7066376,352480,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,1072,64.1,235,0.795,0.616,1.027,31,25.8,36.7
+7068336,110020,RO,Norte,CACON,Privada sem fins lucrativos,"2 CACON filantrópico, alto volume",1447,62.1,212,1.988,1.456,2.714,52.9,45.1,60.5
+7400926,354140,SP,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,145,42.8,,,,,,,
+7498810,260410,PE,Nordeste,UNACON,Pública,3 UNACON público,247,31.2,,,,,,,
+7711980,355030,SP,Sudeste,UNACON,Pública,3 UNACON público,1171,3.1,,,,,,,
+7845138,412810,PR,Sul,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,296,32.1,39,1.195,0.663,2.155,40.3,27.3,54.9
+7891067,210300,MA,Nordeste,UNACON,Pública,3 UNACON público,185,58.4,,,,,,,
+8003629,240810,RN,Nordeste,UNACON,Privada empresarial,5 UNACON privado empresarial,112,23.2,68,1.052,0.628,1.76,37.3,26.2,49.9
+9262407,261110,PE,Nordeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,700,29.9,,,,,,,
+9650105,314800,MG,Sudeste,UNACON,Privada sem fins lucrativos,1 UNACON filantrópico,172,44.8,,,,,,,

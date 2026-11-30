@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.2.335">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Baixar os dados</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1.6em;
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 20,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.16/dist/plot.umd.min.js"></script>
+<script src="comum.js"></script>
+
+
+<link rel="stylesheet" href="fontes.css">
+</head>
+
+<body class="nav-fixed fullcontent">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-dark ">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Lei dos 60 Dias no câncer de mama</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html">
+ <span class="menu-text">Início</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./pergunta.html">
+ <span class="menu-text">A pergunta</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./explorar.html">
+ <span class="menu-text">Explorar o Brasil</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-resultados" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Resultados</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-resultados">    
+        <li>
+    <a class="dropdown-item" href="./tendencia.html">
+ <span class="dropdown-text">Tendência e pandemia</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tempo.html">
+ <span class="dropdown-text">Tempo até o tratamento</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./mortalidade.html">
+ <span class="dropdown-text">Mortalidade</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./fatores.html">
+ <span class="dropdown-text">Fatores associados</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./distancia.html">
+ <span class="dropdown-text">Longe de casa</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./hospitais.html">
+ <span class="dropdown-text">Hospitais</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./equidade.html">
+ <span class="dropdown-text">Equidade</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-modelos" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Modelos</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-modelos">    
+        <li>
+    <a class="dropdown-item" href="./modelos.html">
+ <span class="dropdown-text">O que os modelos aprenderam</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./predicao.html">
+ <span class="dropdown-text">Predição</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./robustez.html">
+ <span class="dropdown-text">Robustez</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./poshoc.html">
+ <span class="dropdown-text">Pós-hoc (Andersen)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sobre" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Sobre</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sobre">    
+        <li>
+    <a class="dropdown-item" href="./metodos.html">
+ <span class="dropdown-text">Métodos e limitações</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./dados.html">
+ <span class="dropdown-text">Baixar os dados</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./reproduzir.html">
+ <span class="dropdown-text">Reproduzir</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+              <div id="quarto-search" class="" title="Search"></div>
+          </div> <!-- /navcollapse -->
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+
+<div class="kicker">
+<p>Dados abertos</p>
+</div>
+<section id="baixe-as-tabelas-agregadas" class="level1 titulo">
+<h1 class="titulo">Baixe as tabelas agregadas</h1>
+<div id="t-arquivos"></div>
+<p>Todas as tabelas são <strong>agregadas</strong>: nenhuma linha corresponde a uma pessoa, e não há CNS, datas individuais ou microdados. Células com menos de 10 pacientes foram suprimidas, assim como as células em que a contagem de mulheres com ou sem atraso seria menor que 10, e foi aplicada <strong>supressão complementar</strong> para que nenhum valor suprimido possa ser recuperado por subtração de totais. Valores suprimidos aparecem vazios. Licença dos dados: <strong>CC BY 4.0</strong> (cite a fonte: DATASUS e este projeto). Código: <strong>MIT</strong>.</p>
+<section id="dicionário-das-colunas-mais-usadas" class="level2">
+<h2 class="anchored" data-anchor-id="dicionário-das-colunas-mais-usadas">Dicionário das colunas mais usadas</h2>
+<table class="table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Coluna</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>nivel</code></td>
+<td>BR (Brasil), REG (região), UF, RS (região de saúde)</td>
+</tr>
+<tr class="even">
+<td><code>geo</code>, <code>nome</code>, <code>pai</code></td>
+<td>código, nome e nível acima (ex.: a região da UF)</td>
+</tr>
+<tr class="odd">
+<td><code>periodo</code></td>
+<td>período do diagnóstico: Total, 2009–2013, 2014–2018, 2019–2021, 2022–2025</td>
+</tr>
+<tr class="even">
+<td><code>tipo</code></td>
+<td>Todos, Quimio/terapia-alvo, Hormonioterapia</td>
+</tr>
+<tr class="odd">
+<td><code>fin</code></td>
+<td>finalidade: Todos, Prévia, Paliativa estádio IV</td>
+</tr>
+<tr class="even">
+<td><code>var</code>, <code>cat</code></td>
+<td>variável de corte (raca = raça/cor; faixa = faixa etária) e a categoria</td>
+</tr>
+<tr class="odd">
+<td><code>n</code></td>
+<td>número de mulheres (vazio = suprimido)</td>
+</tr>
+<tr class="even">
+<td><code>pct</code>, <code>ic_inf</code>, <code>ic_sup</code></td>
+<td>% que começou depois de 60 dias e IC 95% de Wilson</td>
+</tr>
+<tr class="odd">
+<td><code>mediana</code></td>
+<td>mediana de dias entre o diagnóstico e o início</td>
+</tr>
+<tr class="even">
+<td><code>pct_eb</code></td>
+<td>% suavizada por empirical Bayes (municípios)</td>
+</tr>
+<tr class="odd">
+<td><code>suprimido</code></td>
+<td>1 se a célula foi suprimida por proteção</td>
+</tr>
+<tr class="even">
+<td><code>cod_mun</code></td>
+<td>código IBGE do município de residência (6 dígitos)</td>
+</tr>
+<tr class="odd">
+<td><code>cnes</code></td>
+<td>código do estabelecimento no CNES (instituição)</td>
+</tr>
+<tr class="even">
+<td><code>or</code>, <code>or_inf</code>, <code>or_sup</code></td>
+<td>odds ratio e IC 95% (ranking: intercepto aleatório do multinível)</td>
+</tr>
+<tr class="odd">
+<td><code>taxa_aj</code></td>
+<td>taxa estimada para uma paciente de perfil médio no hospital</td>
+</tr>
+</tbody>
+</table>
+<div class="perguntas">
+<p><span class="ct">Perguntas para explorar</span></p>
+<ol type="1">
+<li>Baixe <code>geo_resumo.csv</code> e calcule, numa planilha, a diferença entre 2009–2013 e 2022–2025 no seu estado.</li>
+<li>Em <code>municipios.csv</code>, quantos municípios do seu estado têm valor publicado? Por que os outros não aparecem?</li>
+<li>Em <code>hospitais.csv</code>, compare <code>pct_bruta</code> e <code>taxa_aj</code> de dois hospitais. Por que elas podem ordenar os hospitais de formas diferentes?</li>
+</ol>
+</div>
+<script>
+(function () {
+  const S = window.S60;
+  const A = [
+    ["geo_resumo.csv", "Brasil, regiões, UFs e regiões de saúde × período × tipo × finalidade; e × raça/cor e faixa etária"],
+    ["municipios.csv", "Municípios de residência × período × tipo × finalidade (taxa bruta, IC 95% e suavizada)"],
+    ["municipios_nomes.csv", "Código e nome dos municípios (IBGE)"], ["serie_mensal.csv", "Série mensal e anual por Brasil, região e UF"],
+    ["sarima_contrafactual.csv", "Esperado sem pandemia (SARIMA corrigido), Brasil"], ["kaplan_meier.csv", "Curvas de Kaplan-Meier agregadas (meses)"],
+    ["mortalidade_taxas.csv", "Taxa de mortalidade padronizada por idade, Brasil, regiões e UFs"], ["mortalidade_apc.csv", "Joinpoint: variação anual por segmento"],
+    ["mortalidade_aapc.csv", "Joinpoint: variação anual média"], ["mortalidade_ecologico.csv", "Análise ecológica atraso × mortalidade"],
+    ["or_modelo_A.csv", "Odds ratios da logística e do multinível (modelo A)"], ["or_treino_vs_2022_25.csv", "ORs no treino e em 2022–2025"],
+    ["fora_cadeia.csv", "Fora do município: cadeia de modelos"], ["fora_faixas_distancia.csv", "Fora do município por faixa de distância"], ["fora_periodo.csv", "Fora do município por período"],
+    ["hospitais.csv", "Hospitais: taxa bruta, ranking ajustado (intercepto aleatório) e grupo"], ["hospitais_ano.csv", "Hospitais por ano (taxa bruta)"],
+    ["icc_mor.csv", "ICC e MOR do multinível"], ["clusters_grupos.csv", "Grupos de hospitais (PAM/Gower, k = 6)"], ["clusters_perfil.csv", "Perfil dos grupos de hospitais"],
+    ["or_condicional_vs_marginal.csv", "ORs condicionais (mesmo hospital) e marginais"], ["justica.csv", "Justiça dos modelos por subgrupo (teste 2022–2025)"],
+    ["desempenho_resumo.csv", "Desempenho dos modelos (todos os conjuntos)"], ["desempenho_bootstrap.csv", "Desempenho com IC 95% por bootstrap"],
+    ["desempenho_por_ano.csv", "Desempenho por ano do teste"], ["desempenho_geografico.csv", "Validação geográfica"],
+    ["validacao_adversarial.csv", "Validação adversarial (com o volume)"], ["validacao_adversarial_sem_volume.csv", "Validação adversarial (sem o volume)"],
+    ["shap_importancia.csv", "Importância SHAP (XGBoost)"], ["shap_dependencia.csv", "SHAP médio por faixa"], ["shap_principal_vs_mice.csv", "SHAP sem e com MICE"],
+    ["modelo_A_vs_B.csv", "Modelos A e B"], ["recalibracao.csv", "Recalibração do intercepto"], ["sensibilidades.csv", "Análises de sensibilidade"],
+    ["poshoc_desempenho.csv", "Pós-hoc: desempenho por bloco"], ["poshoc_variancia.csv", "Pós-hoc: variância entre hospitais explicada"], ["poshoc_or.csv", "Pós-hoc: ORs das novas variáveis"],
+    ["fluxograma.csv", "Contagens do fluxograma da coorte"]];
+  const ls = A.map(a => ({ a: a[0], d: a[1] }));
+  S.tabela("t-arquivos", ls, [{ k: "a", t: "Arquivo (CSV)", html: r => `<a href="dados/${r.a}" download>${r.a}</a>` }, { k: "d", t: "Conteúdo" }], { max: 40, ordem: null });
+})();
+</script>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    target: function(trigger) {
+      return trigger.previousElementSibling;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiada");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiada");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var filterRegex = new RegExp(/https:\/\/kadmielteixeira\.github\.io\/atraso-cancer-mama-sus\//);
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+    var links = window.document.querySelectorAll('a:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+          // target, if specified
+          link.setAttribute("target", "_blank");
+      }
+    }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">Fonte: DATASUS (SIA/SUS, CNES, SIM) e IBGE · elaboração própria. Associação, não causalidade.</div>   
+    <div class="nav-footer-right">Código MIT · dados agregados CC BY 4.0</div>
+  </div>
+</footer>
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

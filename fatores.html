@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.2.335">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Fatores associados</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1.6em;
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 20,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.16/dist/plot.umd.min.js"></script>
+<script src="comum.js"></script>
+
+
+<link rel="stylesheet" href="fontes.css">
+</head>
+
+<body class="nav-fixed fullcontent">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-dark ">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Lei dos 60 Dias no câncer de mama</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html">
+ <span class="menu-text">Início</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./pergunta.html">
+ <span class="menu-text">A pergunta</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./explorar.html">
+ <span class="menu-text">Explorar o Brasil</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-resultados" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Resultados</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-resultados">    
+        <li>
+    <a class="dropdown-item" href="./tendencia.html">
+ <span class="dropdown-text">Tendência e pandemia</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tempo.html">
+ <span class="dropdown-text">Tempo até o tratamento</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./mortalidade.html">
+ <span class="dropdown-text">Mortalidade</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./fatores.html">
+ <span class="dropdown-text">Fatores associados</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./distancia.html">
+ <span class="dropdown-text">Longe de casa</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./hospitais.html">
+ <span class="dropdown-text">Hospitais</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./equidade.html">
+ <span class="dropdown-text">Equidade</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-modelos" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Modelos</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-modelos">    
+        <li>
+    <a class="dropdown-item" href="./modelos.html">
+ <span class="dropdown-text">O que os modelos aprenderam</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./predicao.html">
+ <span class="dropdown-text">Predição</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./robustez.html">
+ <span class="dropdown-text">Robustez</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./poshoc.html">
+ <span class="dropdown-text">Pós-hoc (Andersen)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sobre" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Sobre</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sobre">    
+        <li>
+    <a class="dropdown-item" href="./metodos.html">
+ <span class="dropdown-text">Métodos e limitações</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./dados.html">
+ <span class="dropdown-text">Baixar os dados</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./reproduzir.html">
+ <span class="dropdown-text">Reproduzir</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+              <div id="quarto-search" class="" title="Search"></div>
+          </div> <!-- /navcollapse -->
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+
+<div class="kicker">
+<p>Resultados · resposta à pergunta</p>
+</div>
+<section id="fatores-associados-ao-descumprimento-da-lei-dos-60-dias" class="level1 titulo">
+<h1 class="titulo">Fatores associados ao descumprimento da Lei dos 60 Dias</h1>
+<div class="filtros"><div id="c-mod"></div><div id="c-grupo"></div></div>
+<div id="g-forest" class="grafico"></div>
+<p class="fonte">Odds ratios (OR) ajustadas com IC 95%, treino 2009–2018 (ajustadas também por UF, mês e ano do diagnóstico, não mostrados). "Fora do município": modelo sem a distância contínua (as duas variáveis andam juntas). Passe o mouse ou toque em um ponto para ler a explicação.</p>
+<div class="grid2">
+<div class="card">
+<p><span class="ct">Como ler uma OR</span> A <strong>chance</strong> (odds) é p ÷ (1 − p). Na hormonioterapia, 58,2% atrasam: chance = 0,582 ÷ 0,418 = <strong>1,39</strong>. Na quimio, 42,8%: chance = 0,428 ÷ 0,572 = <strong>0,75</strong>. A <strong>OR</strong> divide uma chance pela outra: 1,39 ÷ 0,75 = <strong>1,86</strong>. OR = 1: sem associação; &gt; 1: mais chance de atraso; &lt; 1: menos chance. Se o IC 95% cruza o 1, a associação é incerta.</p>
+</div>
+<div class="card lar">
+<p><span class="ct">Cuidado: OR não é “risco X vezes maior”</span> Quando o desfecho é frequente (aqui, 44%), a OR exagera o risco relativo. Na hormonioterapia, a OR bruta é 1,86, mas o risco é <strong>1,36 vez</strong> maior (0,582 ÷ 0,428). A OR <strong>ajustada</strong> (no gráfico, 1,94 no multinível) compara mulheres parecidas nos outros fatores.</p>
+</div>
+</div>
+<p>Os fatores do <strong>serviço</strong> têm as maiores associações: hospital sem habilitação oncológica (OR 2,57) e UNACON em comparação com CACON (OR 1,98). Na <strong>paciente</strong>, pesam a hormonioterapia (1,94), a doença metastática (paliativa no estádio IV, 1,30), a idade mais avançada e a raça/cor preta (1,20). No <strong>território</strong>, tratar fora do município de residência (1,22). O modelo <strong>multinível</strong> compara pacientes dentro do mesmo hospital; a <strong>logística</strong> compara na população toda. Tudo é associação: nenhuma OR prova que o fator causa o atraso.</p>
+<section id="associações-que-mudaram-no-tempo" class="level2">
+<h2 class="anchored" data-anchor-id="associações-que-mudaram-no-tempo">Associações que mudaram no tempo</h2>
+<div id="g-tempo" class="grafico"></div>
+<p class="fonte">Regressão logística (sem o ano), ajustada no treino (2009–2018) e reestimada no teste principal (2022–2025).</p>
+<div class="perguntas">
+<p><span class="ct">Perguntas para explorar</span></p>
+<ol type="1">
+<li>Qual fator tem a maior OR? Ele é da paciente, do serviço ou do território?</li>
+<li>Troque de “Multinível” para “Logística”. Qual OR muda mais? Por que comparar dentro do mesmo hospital pode mudar a associação?</li>
+<li>No gráfico do tempo, qual associação ficou mais forte em 2022–2025 e qual se inverteu?</li>
+<li>Por que a OR da hormonioterapia no gráfico (1,94) é diferente da OR do exemplo (1,86)?</li>
+</ol>
+</div>
+<script>
+(async function () {
+  const S = window.S60;
+  const [or, fc, ot] = await Promise.all([S.carregar("or_modelo_A", ["or", "ic_inf", "ic_sup"]), S.carregar("fora_cadeia", ["or", "ic_inf", "ic_sup"]),
+    S.carregar("or_treino_vs_2022_25", ["or_treino", "or_2022_25", "razao"])]);
+  const LINHAS = [
+    ["Paciente", "tipoHormonioterapia", "Mulheres com hormonioterapia como 1º tratamento, comparadas às com quimio/terapia-alvo."],
+    ["Paciente", "finalidadePaliativa IV", "Doença já metastática no diagnóstico, comparada ao tratamento prévio à cirurgia."],
+    ["Paciente", "idade 70 vs 50", "Uma mulher de 70 anos comparada a uma de 50 (idade modelada como curva; sem IC)."],
+    ["Paciente", "idade 35 vs 50", "Uma mulher de 35 anos comparada a uma de 50 (sem IC)."],
+    ["Paciente", "estadio0-I", "Estádio inicial (0–I) comparado ao estádio III."],
+    ["Paciente", "estadioII", "Estádio II comparado ao estádio III."],
+    ["Paciente", "raca_corPreta", "Mulheres pretas comparadas às brancas."],
+    ["Paciente", "raca_corParda", "Mulheres pardas comparadas às brancas."],
+    ["Paciente", "raca_corNão informado", "Raça/cor em branco no registro, comparada à branca."],
+    ["Serviço", "habilitacaoOutros/sem habilitação", "Hospital sem habilitação de CACON/UNACON comparado a um CACON (centro completo de câncer)."],
+    ["Serviço", "habilitacaoUNACON", "UNACON (unidade para os cânceres mais comuns) comparada a CACON."],
+    ["Serviço", "habilitacaoComplexo hospitalar", "Complexo hospitalar comparado a CACON."],
+    ["Serviço", "naturezaPrivada sem fins lucrativos", "Hospital filantrópico (ex.: Santas Casas) comparado ao público."],
+    ["Serviço", "naturezaPrivada empresarial", "Hospital privado com fins lucrativos (atende pelo SUS) comparado ao público."],
+    ["Serviço", "volume p75 vs p50", "Hospital de volume alto (percentil 75) comparado ao volume mediano."],
+    ["Serviço", "volume p25 vs p50", "Hospital de volume baixo (percentil 25) comparado ao volume mediano."],
+    ["Território", "FORA", "Tratar fora do município onde mora, comparado a tratar no próprio município."]];
+  const est = { mod: "Multinível", grupo: "Todos" };
+  S.radio("c-mod", "Modelo", ["Multinível", "Logística"], est.mod, v => { est.mod = v; forest(); });
+  S.select("c-grupo", "Bloco", ["Todos", "Paciente", "Serviço", "Território"], est.grupo, v => { est.grupo = v; forest(); });
+  function forest() {
+    const fcM = est.mod === "Multinível" ? "multinivel_sem_distancia_nagq0" : "hospital_sem_distancia";
+    const d = LINHAS.filter(l => est.grupo === "Todos" || l[0] === est.grupo).map((l, i) => {
+      const r = l[1] === "FORA" ? fc.find(x => x.modelo === fcM) : or.find(x => x.modelo === est.mod && x.termo === l[1]);
+      return r ? { bloco: l[0], rot: l[1] === "FORA" ? "Fora do município de residência" : S.rot(l[1]), or: r.or, lo: r.ic_inf, hi: r.ic_sup, expl: l[2], i } : null; }).filter(Boolean);
+    const w = S.largura("g-forest");
+    const ordem = d.map(x => x.rot);
+    S.desenhar("g-forest", Plot.plot({ width: w, height: 70 + d.length * 30, marginLeft: Math.min(300, w * 0.5), marginRight: 50,
+      x: { type: "log", domain: [0.6, 4], label: "OR de começar depois de 60 dias (escala log) → mais atraso", grid: true, ticks: [0.75, 1, 1.5, 2, 3] },
+      y: { domain: ordem, label: null }, color: { domain: ["Paciente", "Serviço", "Território"], range: [S.AZ, S.LA, "#555"], legend: true },
+      marks: [Plot.ruleX([1], { stroke: "#111", strokeWidth: 1.5 }),
+        Plot.ruleY(d.filter(x => x.lo != null), { y: "rot", x1: "lo", x2: "hi", stroke: "bloco", strokeWidth: 3 }),
+        Plot.dot(d, { y: "rot", x: "or", fill: d => d.lo == null ? "white" : d.bloco, stroke: "bloco", strokeWidth: 2, r: 6 }),
+        Plot.text(d, { y: "rot", x: 4, text: d => S.f2(d.or), textAnchor: "end", dx: 44, fontWeight: "bold" }),
+        Plot.tip(d, Plot.pointer({ y: "rot", x: "or", title: r => `${r.rot}\nOR ${S.f2(r.or)}${r.lo != null ? " (IC 95%: " + S.f2(r.lo) + "–" + S.f2(r.hi) + ")" : ""}\n${r.expl}` }))] }));
+  }
+  function tempo() {
+    const ord = ["habilitacaoOutros/sem habilitação", "fora_municipio", "tipoHormonioterapia", "finalidadePaliativa IV", "raca_corPreta", "raca_corParda", "habilitacaoUNACON", "estadioIV"];
+    const d = ord.map(t => ot.find(x => x.termo === t)).filter(Boolean).map(r => ({ rot: S.rot(r.termo), a: r.or_treino, b: r.or_2022_25 }));
+    const long = d.flatMap(r => [{ rot: r.rot, p: "Treino 2009–2018", or: r.a }, { rot: r.rot, p: "2022–2025", or: r.b }]);
+    const w = S.largura("g-tempo");
+    S.desenhar("g-tempo", Plot.plot({ width: w, height: 70 + d.length * 32, marginLeft: Math.min(300, w * 0.5),
+      x: { type: "log", label: "OR (escala log)", grid: true, ticks: [0.5, 0.75, 1, 1.5, 2, 3, 5] }, y: { domain: d.map(r => r.rot), label: null },
+      color: { domain: ["Treino 2009–2018", "2022–2025"], range: [S.AZ, S.LA], legend: true },
+      marks: [Plot.ruleX([1], { stroke: "#111" }), Plot.link(d, { y1: "rot", y2: "rot", x1: "a", x2: "b", stroke: "#aaa", strokeWidth: 2, markerEnd: "arrow" }),
+        Plot.dot(long, { y: "rot", x: "or", fill: "p", r: 6, tip: true, title: r => `${r.rot}\n${r.p}: OR ${S.f2(r.or)}` })] }));
+  }
+  forest(); tempo(); window.addEventListener("resize", () => { forest(); tempo(); });
+})();
+</script>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    target: function(trigger) {
+      return trigger.previousElementSibling;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiada");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiada");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var filterRegex = new RegExp(/https:\/\/kadmielteixeira\.github\.io\/atraso-cancer-mama-sus\//);
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+    var links = window.document.querySelectorAll('a:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+          // target, if specified
+          link.setAttribute("target", "_blank");
+      }
+    }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">Fonte: DATASUS (SIA/SUS, CNES, SIM) e IBGE · elaboração própria. Associação, não causalidade.</div>   
+    <div class="nav-footer-right">Código MIT · dados agregados CC BY 4.0</div>
+  </div>
+</footer>
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

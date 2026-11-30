@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.2.335">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>A pergunta e o contexto</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1.6em;
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 20,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.16/dist/plot.umd.min.js"></script>
+<script src="comum.js"></script>
+
+
+<link rel="stylesheet" href="fontes.css">
+</head>
+
+<body class="nav-fixed fullcontent">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-dark ">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Lei dos 60 Dias no câncer de mama</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html">
+ <span class="menu-text">Início</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./pergunta.html" aria-current="page">
+ <span class="menu-text">A pergunta</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./explorar.html">
+ <span class="menu-text">Explorar o Brasil</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-resultados" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Resultados</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-resultados">    
+        <li>
+    <a class="dropdown-item" href="./tendencia.html">
+ <span class="dropdown-text">Tendência e pandemia</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tempo.html">
+ <span class="dropdown-text">Tempo até o tratamento</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./mortalidade.html">
+ <span class="dropdown-text">Mortalidade</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./fatores.html">
+ <span class="dropdown-text">Fatores associados</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./distancia.html">
+ <span class="dropdown-text">Longe de casa</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./hospitais.html">
+ <span class="dropdown-text">Hospitais</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./equidade.html">
+ <span class="dropdown-text">Equidade</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-modelos" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Modelos</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-modelos">    
+        <li>
+    <a class="dropdown-item" href="./modelos.html">
+ <span class="dropdown-text">O que os modelos aprenderam</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./predicao.html">
+ <span class="dropdown-text">Predição</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./robustez.html">
+ <span class="dropdown-text">Robustez</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./poshoc.html">
+ <span class="dropdown-text">Pós-hoc (Andersen)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sobre" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Sobre</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sobre">    
+        <li>
+    <a class="dropdown-item" href="./metodos.html">
+ <span class="dropdown-text">Métodos e limitações</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./dados.html">
+ <span class="dropdown-text">Baixar os dados</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./reproduzir.html">
+ <span class="dropdown-text">Reproduzir</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+              <div id="quarto-search" class="" title="Search"></div>
+          </div> <!-- /navcollapse -->
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+
+<div class="kicker">
+<p>Introdução</p>
+</div>
+<section id="o-indicador-oficial-mistura-quem-ainda-vai-operar-com-quem-já-operou" class="level1 titulo">
+<h1 class="titulo">O indicador oficial mistura quem ainda vai operar com quem já operou</h1>
+<div class="filtros"><div id="c-comp"></div></div>
+<div id="g-comp" class="grafico"></div>
+<p class="fonte">Diagnósticos de 2013 a 2025. Coorte: terapia sistêmica como 1º tratamento (prévia ou paliativa no estádio IV). PAINEL-Oncologia: indicador oficial do Ministério da Saúde (DATASUS).</p>
+<p>A Lei 12.732/2012 conta o tempo até o <strong>primeiro tratamento de qualquer tipo</strong>. Na <strong>adjuvância</strong>, a cirurgia vem antes e a quimioterapia depois; o tempo até essa quimio inclui a cirurgia e a recuperação e não mede o cumprimento da lei. Quando a cirurgia não aparece nos sistemas (por exemplo, feita fora do SUS ou registrada sem o cartão do SUS), a quimio adjuvante passa a contar como “1º tratamento”. Por isso, a coorte deste estudo (44,6% em 2013–2025) fica abaixo do PAINEL-Oncologia (59,9%); somando todas as adjuvantes, ela chega a <strong>59,3%</strong>, com estádios quase iguais aos do painel. A diferença é de <strong>composição</strong>, não de erro: o indicador oficial provavelmente superestima o descumprimento.</p>
+<div class="pergunta">
+<p>Quais fatores da paciente, do serviço e do território estão associados ao início do 1º tratamento do câncer de mama mais de 60 dias após o diagnóstico no SUS?</p>
+</div>
+<div class="picot">
+<div class="picot-row"><div class="picot-l">P</div><div>Mulheres com câncer de mama (CID C50) cuja <strong>terapia sistêmica foi o 1º tratamento</strong> no SUS<span class="sub">quimio ou hormonioterapia prévia (antes da cirurgia), ou tratamento paliativo no estádio IV (metástase ao diagnóstico)</span></div></div>
+<div class="picot-row"><div class="picot-l">I</div><div><strong>Fatores investigados (exposições)</strong><span class="sub">Paciente: idade, raça/cor, estádio, tipo de terapia · Serviço: hospital, habilitação, natureza jurídica, volume · Território: UF/região, tratar fora do município, distância</span></div></div>
+<div class="picot-row"><div class="picot-l">C</div><div>Categoria de referência de cada fator<span class="sub">ex.: raça/cor branca, CACON, serviço público, tratamento no próprio município</span></div></div>
+<div class="picot-row o"><div class="picot-l">O</div><div><strong class="lar">Início do tratamento &gt; 60 dias</strong> após o diagnóstico (descumprimento da Lei 12.732/2012)</div></div>
+<div class="picot-row"><div class="picot-l">T</div><div>Diagnósticos de jan/2009 a set/2025; seguimento de até 730 dias</div></div>
+</div>
+<div class="grid3">
+<div class="card">
+<p><span class="ct">Prévia (neoadjuvante)</span> Remédio <strong>antes</strong> da cirurgia, para encolher o tumor. É o 1º tratamento: entra no estudo.</p>
+</div>
+<div class="card">
+<p><span class="ct">Paliativa no estádio IV</span> A doença já chegou espalhada ao diagnóstico; o remédio é o 1º tratamento: entra no estudo.</p>
+</div>
+<div class="card lar">
+<p><span class="ct">Adjuvante</span> Remédio <strong>depois</strong> da cirurgia. A cirurgia foi o 1º tratamento: fica fora do desfecho principal.</p>
+</div>
+</div>
+<div class="perguntas">
+<p><span class="ct">Perguntas para explorar</span></p>
+<ol type="1">
+<li>No gráfico, quantos pontos separam a coorte do PAINEL-Oncologia? E quantos separam o painel da coorte somada às adjuvantes?</li>
+<li>Por que uma mulher operada no dia 30, que começa a quimio no dia 90, poderia ser contada como “atrasada” pelo indicador oficial?</li>
+<li>Que tipo de dado seria preciso para saber, com certeza, se a cirurgia aconteceu antes da quimio?</li>
+</ol>
+</div>
+<script>
+(function () {
+  const S = window.S60;
+  const dados = [
+    { g: "Coorte (este estudo)", v: 44.6, d: "Só quem teve a terapia sistêmica como 1º tratamento" },
+    { g: "Coorte + todas as adjuvantes", v: 59.3, d: "Somando as quimios feitas depois da cirurgia" },
+    { g: "PAINEL-Oncologia (oficial)", v: 59.9, d: "1º tratamento encontrado nos sistemas" }];
+  let mostrar = "Todos";
+  function grafico() {
+    const ds = mostrar === "Todos" ? dados : dados.filter(d => d.g !== "Coorte + todas as adjuvantes");
+    const w = S.largura("g-comp");
+    S.desenhar("g-comp", Plot.plot({
+      width: w, height: 60 + ds.length * 56, marginLeft: Math.min(210, w * 0.42), x: { domain: [0, 70], label: "% que começou depois de 60 dias", grid: true },
+      y: { label: null }, style: { fontSize: "14px" },
+      marks: [
+        Plot.barX(ds, { y: "g", x: "v", fill: d => d.g.startsWith("PAINEL") ? S.LA : S.AZ, tip: true, title: d => `${d.g}: ${S.f1(d.v)}%\n${d.d}` }),
+        Plot.text(ds, { y: "g", x: "v", text: d => S.f1(d.v) + "%", dx: 22, fontWeight: "bold" }),
+        Plot.ruleX([0])]
+    }));
+  }
+  S.radio("c-comp", "Mostrar", ["Todos", "Só coorte e painel"], mostrar, v => { mostrar = v; grafico(); });
+  grafico(); window.addEventListener("resize", grafico);
+})();
+</script>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    target: function(trigger) {
+      return trigger.previousElementSibling;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiada");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiada");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var filterRegex = new RegExp(/https:\/\/kadmielteixeira\.github\.io\/atraso-cancer-mama-sus\//);
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+    var links = window.document.querySelectorAll('a:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+          // target, if specified
+          link.setAttribute("target", "_blank");
+      }
+    }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">Fonte: DATASUS (SIA/SUS, CNES, SIM) e IBGE · elaboração própria. Associação, não causalidade.</div>   
+    <div class="nav-footer-right">Código MIT · dados agregados CC BY 4.0</div>
+  </div>
+</footer>
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

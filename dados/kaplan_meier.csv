@@ -1,0 +1,313 @@
+local,variavel,grupo,mes,sobrevida,mediana_dias
+Brasil,Tipo de terapia,Hormonioterapia,0,93.45,75
+Brasil,Tipo de terapia,Hormonioterapia,1,79.5,75
+Brasil,Tipo de terapia,Hormonioterapia,2,58.18,75
+Brasil,Tipo de terapia,Hormonioterapia,3,41.89,75
+Brasil,Tipo de terapia,Hormonioterapia,4,31.99,75
+Brasil,Tipo de terapia,Hormonioterapia,5,25.4,75
+Brasil,Tipo de terapia,Hormonioterapia,6,20.93,75
+Brasil,Tipo de terapia,Hormonioterapia,7,17.1,75
+Brasil,Tipo de terapia,Hormonioterapia,8,14.44,75
+Brasil,Tipo de terapia,Hormonioterapia,9,12.05,75
+Brasil,Tipo de terapia,Hormonioterapia,10,10.32,75
+Brasil,Tipo de terapia,Hormonioterapia,11,8.83,75
+Brasil,Tipo de terapia,Hormonioterapia,12,7.49,75
+Brasil,Tipo de terapia,Quimio/terapia-alvo,0,97.06,53
+Brasil,Tipo de terapia,Quimio/terapia-alvo,1,74.24,53
+Brasil,Tipo de terapia,Quimio/terapia-alvo,2,42.82,53
+Brasil,Tipo de terapia,Quimio/terapia-alvo,3,23.2,53
+Brasil,Tipo de terapia,Quimio/terapia-alvo,4,13.83,53
+Brasil,Tipo de terapia,Quimio/terapia-alvo,5,8.92,53
+Brasil,Tipo de terapia,Quimio/terapia-alvo,6,6.37,53
+Brasil,Tipo de terapia,Quimio/terapia-alvo,7,4.83,53
+Brasil,Tipo de terapia,Quimio/terapia-alvo,8,3.89,53
+Brasil,Tipo de terapia,Quimio/terapia-alvo,9,3.21,53
+Brasil,Tipo de terapia,Quimio/terapia-alvo,10,2.71,53
+Brasil,Tipo de terapia,Quimio/terapia-alvo,11,2.33,53
+Brasil,Tipo de terapia,Quimio/terapia-alvo,12,1.94,53
+Brasil,Finalidade,Paliativa estádio IV,0,94.8,61
+Brasil,Finalidade,Paliativa estádio IV,1,73.85,61
+Brasil,Finalidade,Paliativa estádio IV,2,50.08,61
+Brasil,Finalidade,Paliativa estádio IV,3,34.22,61
+Brasil,Finalidade,Paliativa estádio IV,4,25.42,61
+Brasil,Finalidade,Paliativa estádio IV,5,20.08,61
+Brasil,Finalidade,Paliativa estádio IV,6,16.75,61
+Brasil,Finalidade,Paliativa estádio IV,7,14.03,61
+Brasil,Finalidade,Paliativa estádio IV,8,12.06,61
+Brasil,Finalidade,Paliativa estádio IV,9,10.41,61
+Brasil,Finalidade,Paliativa estádio IV,10,9.13,61
+Brasil,Finalidade,Paliativa estádio IV,11,8.01,61
+Brasil,Finalidade,Paliativa estádio IV,12,7,61
+Brasil,Finalidade,Prévia,0,97.26,53
+Brasil,Finalidade,Prévia,1,74.94,53
+Brasil,Finalidade,Prévia,2,42.61,53
+Brasil,Finalidade,Prévia,3,22.36,53
+Brasil,Finalidade,Prévia,4,12.77,53
+Brasil,Finalidade,Prévia,5,7.79,53
+Brasil,Finalidade,Prévia,6,5.24,53
+Brasil,Finalidade,Prévia,7,3.75,53
+Brasil,Finalidade,Prévia,8,2.89,53
+Brasil,Finalidade,Prévia,9,2.28,53
+Brasil,Finalidade,Prévia,10,1.84,53
+Brasil,Finalidade,Prévia,11,1.54,53
+Brasil,Finalidade,Prévia,12,1.21,53
+Norte,Tipo de terapia,Hormonioterapia,0,98.27,114
+Norte,Tipo de terapia,Hormonioterapia,1,89.15,114
+Norte,Tipo de terapia,Hormonioterapia,2,73,114
+Norte,Tipo de terapia,Hormonioterapia,3,58.45,114
+Norte,Tipo de terapia,Hormonioterapia,4,47.35,114
+Norte,Tipo de terapia,Hormonioterapia,5,38.47,114
+Norte,Tipo de terapia,Hormonioterapia,6,32.06,114
+Norte,Tipo de terapia,Hormonioterapia,7,26.63,114
+Norte,Tipo de terapia,Hormonioterapia,8,23.3,114
+Norte,Tipo de terapia,Hormonioterapia,9,20.22,114
+Norte,Tipo de terapia,Hormonioterapia,10,17.63,114
+Norte,Tipo de terapia,Hormonioterapia,11,14.92,114
+Norte,Tipo de terapia,Hormonioterapia,12,12.45,114
+Norte,Tipo de terapia,Quimio/terapia-alvo,0,97.99,67
+Norte,Tipo de terapia,Quimio/terapia-alvo,1,83.44,67
+Norte,Tipo de terapia,Quimio/terapia-alvo,2,55.41,67
+Norte,Tipo de terapia,Quimio/terapia-alvo,3,34.41,67
+Norte,Tipo de terapia,Quimio/terapia-alvo,4,22,67
+Norte,Tipo de terapia,Quimio/terapia-alvo,5,14.81,67
+Norte,Tipo de terapia,Quimio/terapia-alvo,6,10.48,67
+Norte,Tipo de terapia,Quimio/terapia-alvo,7,7.78,67
+Norte,Tipo de terapia,Quimio/terapia-alvo,8,6.15,67
+Norte,Tipo de terapia,Quimio/terapia-alvo,9,5.04,67
+Norte,Tipo de terapia,Quimio/terapia-alvo,10,4.14,67
+Norte,Tipo de terapia,Quimio/terapia-alvo,11,3.39,67
+Norte,Tipo de terapia,Quimio/terapia-alvo,12,2.83,67
+Norte,Finalidade,Paliativa estádio IV,0,97.42,80
+Norte,Finalidade,Paliativa estádio IV,1,81.41,80
+Norte,Finalidade,Paliativa estádio IV,2,60.63,80
+Norte,Finalidade,Paliativa estádio IV,3,44.09,80
+Norte,Finalidade,Paliativa estádio IV,4,33.17,80
+Norte,Finalidade,Paliativa estádio IV,5,25.75,80
+Norte,Finalidade,Paliativa estádio IV,6,21.26,80
+Norte,Finalidade,Paliativa estádio IV,7,17.81,80
+Norte,Finalidade,Paliativa estádio IV,8,15.15,80
+Norte,Finalidade,Paliativa estádio IV,9,13.4,80
+Norte,Finalidade,Paliativa estádio IV,10,11.57,80
+Norte,Finalidade,Paliativa estádio IV,11,9.47,80
+Norte,Finalidade,Paliativa estádio IV,12,8.08,80
+Norte,Finalidade,Prévia,0,98.15,68
+Norte,Finalidade,Prévia,1,84.41,68
+Norte,Finalidade,Prévia,2,55.65,68
+Norte,Finalidade,Prévia,3,34.13,68
+Norte,Finalidade,Prévia,4,21.48,68
+Norte,Finalidade,Prévia,5,14.19,68
+Norte,Finalidade,Prévia,6,9.73,68
+Norte,Finalidade,Prévia,7,6.98,68
+Norte,Finalidade,Prévia,8,5.44,68
+Norte,Finalidade,Prévia,9,4.33,68
+Norte,Finalidade,Prévia,10,3.5,68
+Norte,Finalidade,Prévia,11,2.92,68
+Norte,Finalidade,Prévia,12,2.39,68
+Nordeste,Tipo de terapia,Quimio/terapia-alvo,0,97.86,50
+Nordeste,Tipo de terapia,Quimio/terapia-alvo,1,73.07,50
+Nordeste,Tipo de terapia,Quimio/terapia-alvo,2,40.28,50
+Nordeste,Tipo de terapia,Quimio/terapia-alvo,3,21.5,50
+Nordeste,Tipo de terapia,Quimio/terapia-alvo,4,12.88,50
+Nordeste,Tipo de terapia,Quimio/terapia-alvo,5,8.38,50
+Nordeste,Tipo de terapia,Quimio/terapia-alvo,6,6.09,50
+Nordeste,Tipo de terapia,Quimio/terapia-alvo,7,4.65,50
+Nordeste,Tipo de terapia,Quimio/terapia-alvo,8,3.81,50
+Nordeste,Tipo de terapia,Quimio/terapia-alvo,9,3.14,50
+Nordeste,Tipo de terapia,Quimio/terapia-alvo,10,2.69,50
+Nordeste,Tipo de terapia,Quimio/terapia-alvo,11,2.35,50
+Nordeste,Tipo de terapia,Quimio/terapia-alvo,12,1.94,50
+Nordeste,Tipo de terapia,Hormonioterapia,0,97.76,80
+Nordeste,Tipo de terapia,Hormonioterapia,1,84.19,80
+Nordeste,Tipo de terapia,Hormonioterapia,2,60.79,80
+Nordeste,Tipo de terapia,Hormonioterapia,3,44.41,80
+Nordeste,Tipo de terapia,Hormonioterapia,4,34.53,80
+Nordeste,Tipo de terapia,Hormonioterapia,5,27.84,80
+Nordeste,Tipo de terapia,Hormonioterapia,6,22.78,80
+Nordeste,Tipo de terapia,Hormonioterapia,7,18.67,80
+Nordeste,Tipo de terapia,Hormonioterapia,8,15.62,80
+Nordeste,Tipo de terapia,Hormonioterapia,9,12.82,80
+Nordeste,Tipo de terapia,Hormonioterapia,10,11.37,80
+Nordeste,Tipo de terapia,Hormonioterapia,11,9.86,80
+Nordeste,Tipo de terapia,Hormonioterapia,12,8.29,80
+Nordeste,Finalidade,Prévia,0,97.96,50
+Nordeste,Finalidade,Prévia,1,73.44,50
+Nordeste,Finalidade,Prévia,2,39.85,50
+Nordeste,Finalidade,Prévia,3,20.58,50
+Nordeste,Finalidade,Prévia,4,11.88,50
+Nordeste,Finalidade,Prévia,5,7.4,50
+Nordeste,Finalidade,Prévia,6,5.11,50
+Nordeste,Finalidade,Prévia,7,3.72,50
+Nordeste,Finalidade,Prévia,8,2.95,50
+Nordeste,Finalidade,Prévia,9,2.35,50
+Nordeste,Finalidade,Prévia,10,1.96,50
+Nordeste,Finalidade,Prévia,11,1.66,50
+Nordeste,Finalidade,Prévia,12,1.3,50
+Nordeste,Finalidade,Paliativa estádio IV,0,97.39,59
+Nordeste,Finalidade,Paliativa estádio IV,1,75.21,59
+Nordeste,Finalidade,Paliativa estádio IV,2,49.32,59
+Nordeste,Finalidade,Paliativa estádio IV,3,33.61,59
+Nordeste,Finalidade,Paliativa estádio IV,4,24.88,59
+Nordeste,Finalidade,Paliativa estádio IV,5,19.55,59
+Nordeste,Finalidade,Paliativa estádio IV,6,16.32,59
+Nordeste,Finalidade,Paliativa estádio IV,7,13.72,59
+Nordeste,Finalidade,Paliativa estádio IV,8,11.76,59
+Nordeste,Finalidade,Paliativa estádio IV,9,10.12,59
+Nordeste,Finalidade,Paliativa estádio IV,10,9.02,59
+Nordeste,Finalidade,Paliativa estádio IV,11,8.1,59
+Nordeste,Finalidade,Paliativa estádio IV,12,7.02,59
+Sudeste,Tipo de terapia,Quimio/terapia-alvo,0,97.02,57
+Sudeste,Tipo de terapia,Quimio/terapia-alvo,1,78.63,57
+Sudeste,Tipo de terapia,Quimio/terapia-alvo,2,47.16,57
+Sudeste,Tipo de terapia,Quimio/terapia-alvo,3,25.7,57
+Sudeste,Tipo de terapia,Quimio/terapia-alvo,4,15.31,57
+Sudeste,Tipo de terapia,Quimio/terapia-alvo,5,9.71,57
+Sudeste,Tipo de terapia,Quimio/terapia-alvo,6,6.82,57
+Sudeste,Tipo de terapia,Quimio/terapia-alvo,7,5.06,57
+Sudeste,Tipo de terapia,Quimio/terapia-alvo,8,4.01,57
+Sudeste,Tipo de terapia,Quimio/terapia-alvo,9,3.27,57
+Sudeste,Tipo de terapia,Quimio/terapia-alvo,10,2.74,57
+Sudeste,Tipo de terapia,Quimio/terapia-alvo,11,2.36,57
+Sudeste,Tipo de terapia,Quimio/terapia-alvo,12,1.97,57
+Sudeste,Tipo de terapia,Hormonioterapia,0,90.78,74
+Sudeste,Tipo de terapia,Hormonioterapia,1,78.44,74
+Sudeste,Tipo de terapia,Hormonioterapia,2,57.7,74
+Sudeste,Tipo de terapia,Hormonioterapia,3,41.2,74
+Sudeste,Tipo de terapia,Hormonioterapia,4,31.15,74
+Sudeste,Tipo de terapia,Hormonioterapia,5,24.66,74
+Sudeste,Tipo de terapia,Hormonioterapia,6,20.31,74
+Sudeste,Tipo de terapia,Hormonioterapia,7,16.69,74
+Sudeste,Tipo de terapia,Hormonioterapia,8,13.94,74
+Sudeste,Tipo de terapia,Hormonioterapia,9,11.68,74
+Sudeste,Tipo de terapia,Hormonioterapia,10,9.94,74
+Sudeste,Tipo de terapia,Hormonioterapia,11,8.47,74
+Sudeste,Tipo de terapia,Hormonioterapia,12,7.23,74
+Sudeste,Finalidade,Prévia,0,97.4,57
+Sudeste,Finalidade,Prévia,1,79.64,57
+Sudeste,Finalidade,Prévia,2,47.18,57
+Sudeste,Finalidade,Prévia,3,24.88,57
+Sudeste,Finalidade,Prévia,4,14.13,57
+Sudeste,Finalidade,Prévia,5,8.43,57
+Sudeste,Finalidade,Prévia,6,5.54,57
+Sudeste,Finalidade,Prévia,7,3.85,57
+Sudeste,Finalidade,Prévia,8,2.88,57
+Sudeste,Finalidade,Prévia,9,2.22,57
+Sudeste,Finalidade,Prévia,10,1.77,57
+Sudeste,Finalidade,Prévia,11,1.48,57
+Sudeste,Finalidade,Prévia,12,1.14,57
+Sudeste,Finalidade,Paliativa estádio IV,0,92.84,63
+Sudeste,Finalidade,Paliativa estádio IV,1,75.17,63
+Sudeste,Finalidade,Paliativa estádio IV,2,52.04,63
+Sudeste,Finalidade,Paliativa estádio IV,3,35.7,63
+Sudeste,Finalidade,Paliativa estádio IV,4,26.67,63
+Sudeste,Finalidade,Paliativa estádio IV,5,20.99,63
+Sudeste,Finalidade,Paliativa estádio IV,6,17.4,63
+Sudeste,Finalidade,Paliativa estádio IV,7,14.54,63
+Sudeste,Finalidade,Paliativa estádio IV,8,12.43,63
+Sudeste,Finalidade,Paliativa estádio IV,9,10.73,63
+Sudeste,Finalidade,Paliativa estádio IV,10,9.37,63
+Sudeste,Finalidade,Paliativa estádio IV,11,8.18,63
+Sudeste,Finalidade,Paliativa estádio IV,12,7.21,63
+Sul,Tipo de terapia,Quimio/terapia-alvo,0,95.28,41
+Sul,Tipo de terapia,Quimio/terapia-alvo,1,62.51,41
+Sul,Tipo de terapia,Quimio/terapia-alvo,2,31.66,41
+Sul,Tipo de terapia,Quimio/terapia-alvo,3,16.1,41
+Sul,Tipo de terapia,Quimio/terapia-alvo,4,9.3,41
+Sul,Tipo de terapia,Quimio/terapia-alvo,5,6.21,41
+Sul,Tipo de terapia,Quimio/terapia-alvo,6,4.64,41
+Sul,Tipo de terapia,Quimio/terapia-alvo,7,3.78,41
+Sul,Tipo de terapia,Quimio/terapia-alvo,8,3.13,41
+Sul,Tipo de terapia,Quimio/terapia-alvo,9,2.67,41
+Sul,Tipo de terapia,Quimio/terapia-alvo,10,2.29,41
+Sul,Tipo de terapia,Quimio/terapia-alvo,11,1.97,41
+Sul,Tipo de terapia,Quimio/terapia-alvo,12,1.64,41
+Sul,Tipo de terapia,Hormonioterapia,0,94.6,63
+Sul,Tipo de terapia,Hormonioterapia,1,74.45,63
+Sul,Tipo de terapia,Hormonioterapia,2,52.07,63
+Sul,Tipo de terapia,Hormonioterapia,3,36.66,63
+Sul,Tipo de terapia,Hormonioterapia,4,27.76,63
+Sul,Tipo de terapia,Hormonioterapia,5,21.81,63
+Sul,Tipo de terapia,Hormonioterapia,6,18.22,63
+Sul,Tipo de terapia,Hormonioterapia,7,14.7,63
+Sul,Tipo de terapia,Hormonioterapia,8,12.62,63
+Sul,Tipo de terapia,Hormonioterapia,9,10.48,63
+Sul,Tipo de terapia,Hormonioterapia,10,8.67,63
+Sul,Tipo de terapia,Hormonioterapia,11,7.43,63
+Sul,Tipo de terapia,Hormonioterapia,12,6.28,63
+Sul,Finalidade,Prévia,0,95.26,41
+Sul,Finalidade,Prévia,1,62.97,41
+Sul,Finalidade,Prévia,2,31.21,41
+Sul,Finalidade,Prévia,3,15.22,41
+Sul,Finalidade,Prévia,4,8.34,41
+Sul,Finalidade,Prévia,5,5.11,41
+Sul,Finalidade,Prévia,6,3.55,41
+Sul,Finalidade,Prévia,7,2.74,41
+Sul,Finalidade,Prévia,8,2.18,41
+Sul,Finalidade,Prévia,9,1.78,41
+Sul,Finalidade,Prévia,10,1.46,41
+Sul,Finalidade,Prévia,11,1.18,41
+Sul,Finalidade,Prévia,12,0.93,41
+Sul,Finalidade,Paliativa estádio IV,0,95.04,49
+Sul,Finalidade,Paliativa estádio IV,1,66.38,49
+Sul,Finalidade,Paliativa estádio IV,2,42.69,49
+Sul,Finalidade,Paliativa estádio IV,3,28.71,49
+Sul,Finalidade,Paliativa estádio IV,4,21.22,49
+Sul,Finalidade,Paliativa estádio IV,5,17.3,49
+Sul,Finalidade,Paliativa estádio IV,6,14.81,49
+Sul,Finalidade,Paliativa estádio IV,7,12.51,49
+Sul,Finalidade,Paliativa estádio IV,8,10.89,49
+Sul,Finalidade,Paliativa estádio IV,9,9.44,49
+Sul,Finalidade,Paliativa estádio IV,10,8.2,49
+Sul,Finalidade,Paliativa estádio IV,11,7.3,49
+Sul,Finalidade,Paliativa estádio IV,12,6.32,49
+Centro-Oeste,Tipo de terapia,Quimio/terapia-alvo,0,98.14,56
+Centro-Oeste,Tipo de terapia,Quimio/terapia-alvo,1,75.56,56
+Centro-Oeste,Tipo de terapia,Quimio/terapia-alvo,2,45.87,56
+Centro-Oeste,Tipo de terapia,Quimio/terapia-alvo,3,25.04,56
+Centro-Oeste,Tipo de terapia,Quimio/terapia-alvo,4,14.49,56
+Centro-Oeste,Tipo de terapia,Quimio/terapia-alvo,5,9.23,56
+Centro-Oeste,Tipo de terapia,Quimio/terapia-alvo,6,6.44,56
+Centro-Oeste,Tipo de terapia,Quimio/terapia-alvo,7,4.84,56
+Centro-Oeste,Tipo de terapia,Quimio/terapia-alvo,8,3.98,56
+Centro-Oeste,Tipo de terapia,Quimio/terapia-alvo,9,3.2,56
+Centro-Oeste,Tipo de terapia,Quimio/terapia-alvo,10,2.65,56
+Centro-Oeste,Tipo de terapia,Quimio/terapia-alvo,11,2.27,56
+Centro-Oeste,Tipo de terapia,Quimio/terapia-alvo,12,1.88,56
+Centro-Oeste,Tipo de terapia,Hormonioterapia,0,97.93,91
+Centro-Oeste,Tipo de terapia,Hormonioterapia,1,87.39,91
+Centro-Oeste,Tipo de terapia,Hormonioterapia,2,68.05,91
+Centro-Oeste,Tipo de terapia,Hormonioterapia,3,49.63,91
+Centro-Oeste,Tipo de terapia,Hormonioterapia,4,38.09,91
+Centro-Oeste,Tipo de terapia,Hormonioterapia,5,29.79,91
+Centro-Oeste,Tipo de terapia,Hormonioterapia,6,24.07,91
+Centro-Oeste,Tipo de terapia,Hormonioterapia,7,18.84,91
+Centro-Oeste,Tipo de terapia,Hormonioterapia,8,16.68,91
+Centro-Oeste,Tipo de terapia,Hormonioterapia,9,13.94,91
+Centro-Oeste,Tipo de terapia,Hormonioterapia,10,12.12,91
+Centro-Oeste,Tipo de terapia,Hormonioterapia,11,10.37,91
+Centro-Oeste,Tipo de terapia,Hormonioterapia,12,8.88,91
+Centro-Oeste,Finalidade,Paliativa estádio IV,0,97.73,64
+Centro-Oeste,Finalidade,Paliativa estádio IV,1,76.05,64
+Centro-Oeste,Finalidade,Paliativa estádio IV,2,52.62,64
+Centro-Oeste,Finalidade,Paliativa estádio IV,3,34.9,64
+Centro-Oeste,Finalidade,Paliativa estádio IV,4,25.29,64
+Centro-Oeste,Finalidade,Paliativa estádio IV,5,19.74,64
+Centro-Oeste,Finalidade,Paliativa estádio IV,6,16.24,64
+Centro-Oeste,Finalidade,Paliativa estádio IV,7,13.41,64
+Centro-Oeste,Finalidade,Paliativa estádio IV,8,11.85,64
+Centro-Oeste,Finalidade,Paliativa estádio IV,9,10.01,64
+Centro-Oeste,Finalidade,Paliativa estádio IV,10,8.9,64
+Centro-Oeste,Finalidade,Paliativa estádio IV,11,7.69,64
+Centro-Oeste,Finalidade,Paliativa estádio IV,12,6.73,64
+Centro-Oeste,Finalidade,Prévia,0,98.24,56
+Centro-Oeste,Finalidade,Prévia,1,76.42,56
+Centro-Oeste,Finalidade,Prévia,2,45.87,56
+Centro-Oeste,Finalidade,Prévia,3,24.38,56
+Centro-Oeste,Finalidade,Prévia,4,13.49,56
+Centro-Oeste,Finalidade,Prévia,5,8.05,56
+Centro-Oeste,Finalidade,Prévia,6,5.21,56
+Centro-Oeste,Finalidade,Prévia,7,3.65,56
+Centro-Oeste,Finalidade,Prévia,8,2.87,56
+Centro-Oeste,Finalidade,Prévia,9,2.22,56
+Centro-Oeste,Finalidade,Prévia,10,1.72,56
+Centro-Oeste,Finalidade,Prévia,11,1.45,56
+Centro-Oeste,Finalidade,Prévia,12,1.13,56

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.2.335">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Reproduzir</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1.6em;
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 20,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.16/dist/plot.umd.min.js"></script>
+<script src="comum.js"></script>
+
+
+<link rel="stylesheet" href="fontes.css">
+</head>
+
+<body class="nav-fixed fullcontent">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-dark ">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Lei dos 60 Dias no câncer de mama</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html">
+ <span class="menu-text">Início</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./pergunta.html">
+ <span class="menu-text">A pergunta</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./explorar.html">
+ <span class="menu-text">Explorar o Brasil</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-resultados" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Resultados</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-resultados">    
+        <li>
+    <a class="dropdown-item" href="./tendencia.html">
+ <span class="dropdown-text">Tendência e pandemia</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tempo.html">
+ <span class="dropdown-text">Tempo até o tratamento</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./mortalidade.html">
+ <span class="dropdown-text">Mortalidade</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./fatores.html">
+ <span class="dropdown-text">Fatores associados</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./distancia.html">
+ <span class="dropdown-text">Longe de casa</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./hospitais.html">
+ <span class="dropdown-text">Hospitais</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./equidade.html">
+ <span class="dropdown-text">Equidade</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-modelos" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Modelos</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-modelos">    
+        <li>
+    <a class="dropdown-item" href="./modelos.html">
+ <span class="dropdown-text">O que os modelos aprenderam</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./predicao.html">
+ <span class="dropdown-text">Predição</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./robustez.html">
+ <span class="dropdown-text">Robustez</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./poshoc.html">
+ <span class="dropdown-text">Pós-hoc (Andersen)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sobre" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Sobre</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sobre">    
+        <li>
+    <a class="dropdown-item" href="./metodos.html">
+ <span class="dropdown-text">Métodos e limitações</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./dados.html">
+ <span class="dropdown-text">Baixar os dados</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./reproduzir.html">
+ <span class="dropdown-text">Reproduzir</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+              <div id="quarto-search" class="" title="Search"></div>
+          </div> <!-- /navcollapse -->
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+
+<div class="kicker">
+<p>Reprodutibilidade</p>
+</div>
+<section id="refaça-tudo-do-zero-a-partir-do-datasus" class="level1 titulo">
+<h1 class="titulo">Refaça tudo do zero, a partir do DATASUS</h1>
+<div id="passos"></div>
+<p>Todo o processamento foi feito em <strong>R</strong>, com controle de versão (git), seeds fixas e pacotes registrados no <code>renv.lock</code>. Os dados brutos não estão no repositório (são grandes e já são públicos no DATASUS); o código baixa tudo do FTP oficial. A pasta local dos dados é indicada pela variável de ambiente <code>DATASUS_MAMA_DADOS</code>. Cada decisão metodológica, com data, motivo e impacto, está em <code>DECISOES.md</code>.</p>
+<div class="perguntas">
+<p><span class="ct">Perguntas para explorar</span></p>
+<ol type="1">
+<li>Abra o <code>DECISOES.md</code> no repositório e encontre a decisão que define o 1º tratamento pela finalidade SIGTAP. Qual foi o motivo?</li>
+<li>Por que fixar a seed é importante para refazer o bootstrap e a validação cruzada?</li>
+<li>Quais arquivos do repositório geram as tabelas deste site?</li>
+</ol>
+</div>
+<script>
+(function () {
+  const passos = [
+    ["Preparar o ambiente", "Instale o R 4.3 e, na pasta do repositório, rode <code>renv::restore()</code> para instalar as mesmas versões dos pacotes. Defina a pasta dos dados: <code>Sys.setenv(DATASUS_MAMA_DADOS = \"caminho/para/dados\")</code>."],
+    ["Baixar os dados públicos", "<code>Rscript R/01_download.R</code> baixa as APACs de quimioterapia (SIA/SUS), o SIM e as tabelas auxiliares do FTP do DATASUS (cerca de 6.870 arquivos)."],
+    ["Montar a coorte", "<code>Rscript R/run.R</code> lê os arquivos, filtra C50 em mulheres, liga os registros pelo CNS criptografado e cria uma linha por paciente, com o desfecho e as populações."],
+    ["Análises descritivas e séries", "<code>R/03_analises.R</code> e <code>R/04_sarima_corrigido.R</code>: proporções, Kaplan-Meier, série temporal e contrafactual da pandemia."],
+    ["Mortalidade", "<code>R/05_mortalidade.R</code>: taxas padronizadas por idade, joinpoint e análise ecológica."],
+    ["Aprendizado de máquina", "Scripts <code>ml/01</code> a <code>ml/17</code>: CNES, distâncias, base de modelagem, modelos, avaliação, interpretação, agrupamento e pós-hoc."],
+    ["Tabelas do site", "<code>Rscript site/R/gerar_dados.R</code> (agregados com supressão) e <code>Rscript site/R/gerar_mapas.R</code> (malhas); depois, <code>quarto render site</code>."],
+    ["Conferir a proteção", "<code>Rscript site/R/auditoria.R</code> varre o repositório e confirma que não há n &lt; 10, identificadores individuais nem caminhos locais."]];
+  document.getElementById("passos").innerHTML = '<div class="grid2">' + passos.map((p, i) =>
+    `<div class="card"><span class="ct">${i + 1}. ${p[0]}</span><p>${p[1]}</p></div>`).join("") + "</div>" +
+    '<p><a class="btn btn-primary" href="https://github.com/kadmielteixeira/atraso-cancer-mama-sus" target="_blank" rel="noopener">Abrir o código no GitHub</a></p>';
+})();
+</script>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    target: function(trigger) {
+      return trigger.previousElementSibling;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiada");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiada");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var filterRegex = new RegExp(/https:\/\/kadmielteixeira\.github\.io\/atraso-cancer-mama-sus\//);
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+    var links = window.document.querySelectorAll('a:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+          // target, if specified
+          link.setAttribute("target", "_blank");
+      }
+    }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">Fonte: DATASUS (SIA/SUS, CNES, SIM) e IBGE · elaboração própria. Associação, não causalidade.</div>   
+    <div class="nav-footer-right">Código MIT · dados agregados CC BY 4.0</div>
+  </div>
+</footer>
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

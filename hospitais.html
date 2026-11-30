@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.2.335">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Hospitais</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1.6em;
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 20,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.16/dist/plot.umd.min.js"></script>
+<script src="comum.js"></script>
+
+
+<link rel="stylesheet" href="fontes.css">
+</head>
+
+<body class="nav-fixed fullcontent">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-dark ">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Lei dos 60 Dias no câncer de mama</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html">
+ <span class="menu-text">Início</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./pergunta.html">
+ <span class="menu-text">A pergunta</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./explorar.html">
+ <span class="menu-text">Explorar o Brasil</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-resultados" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Resultados</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-resultados">    
+        <li>
+    <a class="dropdown-item" href="./tendencia.html">
+ <span class="dropdown-text">Tendência e pandemia</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tempo.html">
+ <span class="dropdown-text">Tempo até o tratamento</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./mortalidade.html">
+ <span class="dropdown-text">Mortalidade</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./fatores.html">
+ <span class="dropdown-text">Fatores associados</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./distancia.html">
+ <span class="dropdown-text">Longe de casa</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./hospitais.html">
+ <span class="dropdown-text">Hospitais</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./equidade.html">
+ <span class="dropdown-text">Equidade</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-modelos" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Modelos</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-modelos">    
+        <li>
+    <a class="dropdown-item" href="./modelos.html">
+ <span class="dropdown-text">O que os modelos aprenderam</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./predicao.html">
+ <span class="dropdown-text">Predição</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./robustez.html">
+ <span class="dropdown-text">Robustez</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./poshoc.html">
+ <span class="dropdown-text">Pós-hoc (Andersen)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sobre" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Sobre</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sobre">    
+        <li>
+    <a class="dropdown-item" href="./metodos.html">
+ <span class="dropdown-text">Métodos e limitações</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./dados.html">
+ <span class="dropdown-text">Baixar os dados</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./reproduzir.html">
+ <span class="dropdown-text">Reproduzir</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+              <div id="quarto-search" class="" title="Search"></div>
+          </div> <!-- /navcollapse -->
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+
+<div class="kicker">
+<p>Resultados</p>
+</div>
+<section id="o-hospital-pesa-mais-do-que-a-paciente" class="level1 titulo">
+<h1 class="titulo">O hospital pesa mais do que a paciente</h1>
+<div class="filtros"><div id="c-uf"></div><div id="c-reg"></div><div id="c-hab"></div><div id="c-nat"></div></div>
+<div id="g-rank" class="grafico"></div>
+<p class="fonte">Cada ponto é um hospital com pelo menos 30 pacientes no treino (2009–2018); a barra é o IC 95%. Eixo: chance de atraso em relação a um hospital médio, depois de considerar o perfil das pacientes e as variáveis do modelo (habilitação, natureza, volume, UF, distância). Toque em um ponto para ver o hospital.</p>
+<div id="cartao-h"></div>
+<div id="g-hano" class="grafico"></div>
+<h2 class="anchored" data-anchor-id="o-hospital-pesa-mais-do-que-a-paciente">Tabela dos hospitais</h2>
+<div id="t-hosp"></div>
+<div class="aviso">
+<p><strong>Não é um ranking de qualidade.</strong> A posição de cada hospital é uma <strong>associação ajustada</strong>: mostra quanto o atraso das suas pacientes difere do esperado para pacientes e hospitais parecidos. Ela não mede a qualidade do cuidado e pode refletir coisas fora do controle do hospital, como a fila da regulação, o encaminhamento tardio ou o perfil social das pacientes, que não estão nos dados.</p>
+</div>
+<div class="grid3">
+<div class="statbox lar">
+<p><span class="stat">1,96</span> <span class="stat-label"><strong>MOR:</strong> trocando a mesma paciente para outro hospital sorteado ao acaso, a chance de atraso dela, em mediana, quase dobra</span></p>
+</div>
+<div class="statbox">
+<p><span class="stat">13%</span> <span class="stat-label"><strong>ICC:</strong> parte de toda a variação do atraso que fica entre hospitais</span></p>
+</div>
+<div class="statbox">
+<p><span class="stat">20%</span> <span class="stat-label">da variação entre hospitais é explicada pelos fatores medidos; o resto não está nos dados públicos</span></p>
+</div>
+</div>
+<section id="tipos-de-hospital-agrupamento-k-6" class="level2">
+<h2 class="anchored" data-anchor-id="tipos-de-hospital-agrupamento-k-6">Tipos de hospital (agrupamento, k = 6)</h2>
+<div id="g-clusters" class="grafico"></div>
+<p class="fonte">312 hospitais com 30 pacientes ou mais, agrupados por PAM (k-medoides) com distância de Gower a partir de porte, habilitação, natureza jurídica, % de estádio IV e % de hormonioterapia, sem usar o atraso nem a região. O atraso de cada grupo foi calculado depois.</p>
+<p>O <strong>MOR</strong> (razão de chances mediana) compara a chance de atraso da mesma paciente em dois hospitais sorteados ao acaso; 1,96 é maior que quase todas as ORs das características da paciente. O <strong>ICC</strong> de 13% diz que uma parte importante da variação está entre hospitais, e os fatores medidos explicam só 20% dela. No agrupamento, o atraso vai de <strong>31,9%</strong> nos UNACON privados empresariais a <strong>49,2%</strong> nos UNACON públicos; o grupo sem habilitação tem 74,9%, mas são só 11 hospitais, e o grupo “CACON público” é instável (8 hospitais).</p>
+<div class="perguntas">
+<p><span class="ct">Perguntas para explorar</span></p>
+<ol type="1">
+<li>Filtre pelo seu estado. Quantos hospitais ficam acima de 1 (mais atraso que o esperado) com o IC inteiro acima de 1?</li>
+<li>Compare UNACON e CACON no filtro de habilitação. A dispersão dos hospitais é parecida?</li>
+<li>Escolha um hospital: a taxa bruta dele mudou ao longo dos anos?</li>
+<li>Por que um hospital pode ter taxa bruta alta e, mesmo assim, ficar perto de 1 no ranking ajustado?</li>
+</ol>
+</div>
+<script>
+(async function () {
+  const S = window.S60;
+  const [hosp, hano, cl, nomesL] = await Promise.all([
+    S.carregar("hospitais", ["n_total", "pct_bruta", "n_treino", "or", "or_inf", "or_sup", "taxa_aj", "taxa_aj_inf", "taxa_aj_sup"]),
+    S.carregar("hospitais_ano", ["ano", "n", "pct", "ic_inf", "ic_sup"]), S.carregar("clusters_grupos", ["n_estab", "pacientes", "atraso_ponderado", "jaccard_bootstrap"]),
+    S.carregar("municipios_nomes")]);
+  const nomes = new Map(nomesL.map(d => [d.cod_mun, d.name_muni]));
+  hosp.forEach(h => { h.mun = nomes.get(h.mun_est) || h.mun_est; h.ficha = `https://cnes.datasus.gov.br/pages/estabelecimentos/ficha/identificacao/${h.mun_est}${h.cnes}`; });
+  const rk = hosp.filter(h => h.or != null);
+  const uniq = k => [...new Set(rk.map(h => h[k]).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  const est = { uf: "Todos", reg: "Todos", hab: "Todos", nat: "Todos", sel: null };
+  S.select("c-uf", "UF", ["Todos"].concat(uniq("uf")), "Todos", v => { est.uf = v; tudo(); });
+  S.select("c-reg", "Região", ["Todos"].concat(S.REGIOES), "Todos", v => { est.reg = v; tudo(); });
+  S.select("c-hab", "Habilitação", ["Todos"].concat(uniq("habilitacao")), "Todos", v => { est.hab = v; tudo(); });
+  S.select("c-nat", "Natureza", ["Todos"].concat(uniq("natureza")), "Todos", v => { est.nat = v; tudo(); });
+  const filtro = h => (est.uf === "Todos" || h.uf === est.uf) && (est.reg === "Todos" || h.regiao === est.reg) && (est.hab === "Todos" || h.habilitacao === est.hab) && (est.nat === "Todos" || h.natureza === est.nat);
+  function rank() {
+    const d = rk.filter(filtro).sort((a, b) => a.or - b.or); d.forEach((h, i) => h.pos = i + 1);
+    const w = S.largura("g-rank");
+    const fig = Plot.plot({ width: w, height: Math.min(520, Math.max(260, w * 0.6)), x: { label: `Hospitais (${d.length}), do menor ao maior efeito`, ticks: [] },
+      y: { type: "log", label: "Chance de atraso vs hospital médio (OR)", grid: true, ticks: [0.25, 0.5, 1, 2, 4] },
+      marks: [Plot.ruleY([1], { stroke: "#111", strokeWidth: 1.5 }),
+        Plot.ruleX(d, { x: "pos", y1: "or_inf", y2: "or_sup", stroke: h => h.or_inf > 1 ? S.LA : h.or_sup < 1 ? S.AZ : "#bbb", strokeWidth: d.length > 120 ? 1 : 2 }),
+        Plot.dot(d, { x: "pos", y: "or", fill: h => h.or_inf > 1 ? S.LA : h.or_sup < 1 ? S.AZ : "#888", r: d.length > 120 ? 2.2 : 3.5 }),
+        Plot.tip(d, Plot.pointer({ x: "pos", y: "or", title: h => `CNES ${h.cnes} · ${h.mun} (${h.uf})\n${h.habilitacao} · ${h.natureza}\nOR ${S.f2(h.or)} (IC 95%: ${S.f2(h.or_inf)}–${S.f2(h.or_sup)})\nTaxa bruta: ${S.pct(h.pct_bruta)} · ${S.f0(h.n_total)} pacientes` }))] });
+    fig.addEventListener("input", () => { if (fig.value) { est.sel = fig.value.cnes; cartao(); } });
+    S.desenhar("g-rank", fig);
+  }
+  function cartao() {
+    const h = hosp.find(x => x.cnes === est.sel);
+    if (!h) { S.html("cartao-h", `<div class="selcard"><span class="muted">Toque em um hospital no gráfico ou na tabela.</span></div>`); S.html("g-hano", ""); return; }
+    S.html("cartao-h", `<div class="selcard"><div class="nome">CNES ${h.cnes} · ${h.mun} (${h.uf})</div>
+      <div class="muted">${h.habilitacao || "—"} · ${h.natureza || "—"}${h.grupo ? " · grupo: " + h.grupo : ""}</div>
+      <div>Taxa bruta (2009–2025): <b>${S.pct(h.pct_bruta)}</b> de ${S.f0(h.n_total)} pacientes · efeito ajustado: <b>OR ${S.f2(h.or)}</b>${h.or != null ? ` (IC 95%: ${S.f2(h.or_inf)}–${S.f2(h.or_sup)})` : " (fora do ranking: menos de 30 pacientes no treino)"}
+      ${h.taxa_aj != null ? `· taxa estimada para uma paciente de perfil médio: <b>${S.pct(h.taxa_aj)}</b>` : ""}</div>
+      <div class="muted"><a href="${h.ficha}" target="_blank" rel="noopener">Ver o estabelecimento na ficha oficial do CNES</a></div></div>`);
+    const a = hano.filter(x => x.cnes === h.cnes).sort((x, y) => x.ano - y.ano);
+    const w = S.largura("g-hano");
+    S.desenhar("g-hano", Plot.plot({ width: w, height: 220, y: { label: "% depois de 60 dias", domain: [0, 100], grid: true }, x: { label: "Ano do diagnóstico", tickFormat: d => String(d) },
+      marks: [Plot.ruleY([44.2], { stroke: "#999", strokeDasharray: "4,3" }), Plot.line(a, { x: "ano", y: "pct", stroke: S.LA, strokeWidth: 2.5 }),
+        Plot.dot(a, { x: "ano", y: "pct", fill: S.LA, r: 4, tip: true, title: r => `${r.ano}: ${S.f1(r.pct)}% (IC 95%: ${S.f1(r.ic_inf)}–${S.f1(r.ic_sup)}) · ${S.f0(r.n)} pacientes` })],
+      caption: a.length ? "Anos com grupos pequenos ficam fora (dados protegidos). Tracejado: Brasil (44,2%)." : "Sem anos publicáveis para este hospital (grupos pequenos)." }));
+  }
+  function tab() {
+    const ls = hosp.filter(filtro);
+    S.tabela("t-hosp", ls, [{ k: "cnes", t: "CNES", html: h => `<a href="#" data-c="${h.cnes}">${h.cnes}</a>` }, { k: "mun", t: "Município" }, { k: "uf", t: "UF" },
+      { k: "habilitacao", t: "Habilitação" }, { k: "natureza", t: "Natureza" }, { k: "n_total", t: "Pacientes", num: true, f: S.f0 },
+      { k: "pct_bruta", t: "% > 60 d (bruta)", num: true, f: S.f1 }, { k: "or", t: "OR ajustada", num: true, f: S.f2 },
+      { k: "taxa_aj", t: "Taxa p/ perfil médio (%)", num: true, f: S.f1 }], { ordem: "or", max: 15 });
+  }
+  S.el("t-hosp").addEventListener("click", e => { const c = e.target.getAttribute && e.target.getAttribute("data-c"); if (c) { e.preventDefault(); est.sel = c; cartao(); S.el("cartao-h").scrollIntoView({ behavior: "smooth", block: "center" }); } });
+  function clusters() {
+    const d = cl.map(r => ({ g: r.rotulo.replace(/^\d+ /, ""), v: 100 * r.atraso_ponderado, n: r.n_estab, p: r.pacientes, a: r.alerta })).sort((a, b) => a.v - b.v);
+    const w = S.largura("g-clusters");
+    S.desenhar("g-clusters", Plot.plot({ width: w, height: 60 + d.length * 44, marginLeft: Math.min(240, w * 0.45), x: { domain: [0, 80], label: "% depois de 60 dias", grid: true },
+      y: { domain: d.map(r => r.g), label: null },
+      marks: [Plot.barX(d, { y: "g", x: "v", fill: r => r.a ? "#bbb" : r.v > 44.2 ? S.LA : S.AZ, tip: true, title: r => `${r.g}\n${S.f1(r.v)}% · ${r.n} hospitais · ${S.f0(r.p)} pacientes${r.a ? "\nAtenção: " + r.a : ""}` }),
+        Plot.text(d, { y: "g", x: "v", text: r => S.f1(r.v) + "%" + (r.a ? " *" : ""), dx: 26 }), Plot.ruleX([44.2], { stroke: "#111", strokeDasharray: "4,3" })] }));
+  }
+  function tudo() { rank(); tab(); }
+  tudo(); cartao(); clusters(); window.addEventListener("resize", () => { rank(); clusters(); cartao(); });
+})();
+</script>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    target: function(trigger) {
+      return trigger.previousElementSibling;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiada");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiada");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var filterRegex = new RegExp(/https:\/\/kadmielteixeira\.github\.io\/atraso-cancer-mama-sus\//);
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+    var links = window.document.querySelectorAll('a:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+          // target, if specified
+          link.setAttribute("target", "_blank");
+      }
+    }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">Fonte: DATASUS (SIA/SUS, CNES, SIM) e IBGE · elaboração própria. Associação, não causalidade.</div>   
+    <div class="nav-footer-right">Código MIT · dados agregados CC BY 4.0</div>
+  </div>
+</footer>
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

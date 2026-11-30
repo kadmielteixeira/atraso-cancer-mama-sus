@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.2.335">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>O que os modelos aprenderam</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1.6em;
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 20,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.16/dist/plot.umd.min.js"></script>
+<script src="comum.js"></script>
+
+
+<link rel="stylesheet" href="fontes.css">
+</head>
+
+<body class="nav-fixed fullcontent">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-dark ">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Lei dos 60 Dias no câncer de mama</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html">
+ <span class="menu-text">Início</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./pergunta.html">
+ <span class="menu-text">A pergunta</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./explorar.html">
+ <span class="menu-text">Explorar o Brasil</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-resultados" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Resultados</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-resultados">    
+        <li>
+    <a class="dropdown-item" href="./tendencia.html">
+ <span class="dropdown-text">Tendência e pandemia</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tempo.html">
+ <span class="dropdown-text">Tempo até o tratamento</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./mortalidade.html">
+ <span class="dropdown-text">Mortalidade</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./fatores.html">
+ <span class="dropdown-text">Fatores associados</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./distancia.html">
+ <span class="dropdown-text">Longe de casa</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./hospitais.html">
+ <span class="dropdown-text">Hospitais</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./equidade.html">
+ <span class="dropdown-text">Equidade</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-modelos" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Modelos</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-modelos">    
+        <li>
+    <a class="dropdown-item" href="./modelos.html">
+ <span class="dropdown-text">O que os modelos aprenderam</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./predicao.html">
+ <span class="dropdown-text">Predição</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./robustez.html">
+ <span class="dropdown-text">Robustez</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./poshoc.html">
+ <span class="dropdown-text">Pós-hoc (Andersen)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sobre" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Sobre</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sobre">    
+        <li>
+    <a class="dropdown-item" href="./metodos.html">
+ <span class="dropdown-text">Métodos e limitações</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./dados.html">
+ <span class="dropdown-text">Baixar os dados</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./reproduzir.html">
+ <span class="dropdown-text">Reproduzir</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+              <div id="quarto-search" class="" title="Search"></div>
+          </div> <!-- /navcollapse -->
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+
+<div class="kicker">
+<p>Modelos</p>
+</div>
+<section id="os-modelos-acertam-pouco-mais-que-uma-moeda" class="level1 titulo">
+<h1 class="titulo">Os modelos acertam pouco mais que uma moeda</h1>
+<div class="filtros"><div id="c-teste"></div><div id="c-met"></div></div>
+<div id="g-auc" class="grafico"></div>
+<p class="fonte">Modelos treinados em 2009–2018 e testados em anos futuros. AUC: 0,5 = moeda; 1 = perfeito. Barras: IC 95% por bootstrap (200 reamostragens). Brier: erro médio das probabilidades (menor é melhor; 0,25 = dizer "50%" para todas).</p>
+<h2 class="anchored" data-anchor-id="os-modelos-acertam-pouco-mais-que-uma-moeda">Investigação de 2022: o desempenho ano a ano</h2>
+<div id="g-ano" class="grafico"></div>
+<div id="t-adv"></div>
+<h2 class="anchored">O que mais pesa nas previsões (SHAP)</h2>
+<div class="filtros"><div id="c-dep"></div></div>
+<div class="grid2"><div id="g-imp" class="grafico"></div><div id="g-dep" class="grafico"></div></div>
+<p class="fonte">SHAP do XGBoost (modelo A) numa amostra de 20 mil pacientes do treino. Importância: média do |SHAP|. Dependência: SHAP médio por faixa da variável (&gt; 0 empurra a previsão para mais atraso); só faixas com 10 ou mais pacientes.</p>
+<p>Foram testados seis algoritmos: regressão logística, <strong>multinível</strong> (logística que sabe em qual hospital está cada paciente), Random Forest, XGBoost, SVM e rede neural (MLP). No teste principal (2022–2025) a AUC ficou entre <strong>0,60 e 0,64</strong>; o melhor foi o multinível (0,635), porque é o único que conhece o hospital. XGBoost e Random Forest ganham só +0,01 a +0,02 sobre a logística, e SVM e MLP, nada. Para <strong>hospitais novos</strong> (ausentes do treino, 4,3% do teste principal), nenhum modelo ordena o risco melhor que o acaso (AUC de 0,46 a 0,47). O ano de 2022 se comportou como os vizinhos: a maior queda de desempenho foi em 2024, e a validação adversarial (sem o volume do hospital, que funciona como um “relógio” de hospital e ano) mostrou que o perfil das pacientes mudou pouco.</p>
+<div class="perguntas">
+<p><span class="ct">Perguntas para explorar</span></p>
+<ol type="1">
+<li>Em qual período de teste os modelos acertam mais? O ranking dos algoritmos muda entre os testes?</li>
+<li>No gráfico por ano, em qual ano a AUC do XGBoost é mais baixa? E a de 2022?</li>
+<li>Qual variável tem o maior SHAP médio? Escolha “Distância” na dependência: o efeito cresce com a distância?</li>
+<li>Se um algoritmo complexo não supera a regressão, o que isso diz sobre a informação disponível nos dados?</li>
+</ol>
+</div>
+<script>
+(async function () {
+  const S = window.S60;
+  const [boot, ano, adv, advsv, imp, dep] = await Promise.all([
+    S.carregar("desempenho_bootstrap", ["n", "prev", "valor", "ic_inf", "ic_sup"]), S.carregar("desempenho_por_ano", ["n", "prev", "valor", "ic_inf", "ic_sup"]),
+    S.carregar("validacao_adversarial", ["auc_adversarial"]), S.carregar("validacao_adversarial_sem_volume", ["auc_adversarial"]),
+    S.carregar("shap_importancia", ["media_abs_shap"]), S.carregar("shap_dependencia", ["shap_medio", "n"])]);
+  const TESTES = [{ v: "t2022_25", t: "2022–2025 (principal)" }, { v: "t2020_21", t: "2020–2021 (pandemia)" }, { v: "t2019", t: "2019 (pré-pandemia)" }];
+  const MET = [{ v: "auc", t: "AUC" }, { v: "auc_pr", t: "AUC-PR" }, { v: "brier", t: "Brier" }];
+  const est = { teste: "t2022_25", met: "auc", dep: "distancia_km" };
+  S.select("c-teste", "Teste", TESTES, est.teste, v => { est.teste = v; auc(); });
+  S.select("c-met", "Métrica", MET, est.met, v => { est.met = v; auc(); });
+  function auc() {
+    const d = boot.filter(r => r.conjunto === "A" && r.grupo === est.teste && r.metrica === est.met).sort((a, b) => est.met === "brier" ? a.valor - b.valor : b.valor - a.valor);
+    const w = S.largura("g-auc");
+    const dom = est.met === "brier" ? [0.2, 0.27] : est.met === "auc" ? [0.5, 0.7] : [0.5, 0.72];
+    S.desenhar("g-auc", Plot.plot({ width: w, height: 60 + d.length * 40, marginLeft: 120, x: { domain: dom, label: MET.find(m => m.v === est.met).t, grid: true },
+      y: { domain: d.map(r => r.modelo), label: null },
+      marks: [est.met === "auc" ? Plot.ruleX([0.5], { stroke: "#999", strokeDasharray: "4,3" }) : null,
+        Plot.ruleY(d, { y: "modelo", x1: "ic_inf", x2: "ic_sup", stroke: r => r.modelo === "Multinível" ? S.LA : S.AZ, strokeWidth: 4 }),
+        Plot.dot(d, { y: "modelo", x: "valor", fill: r => r.modelo === "Multinível" ? S.LA : S.AZ, r: 7, tip: true,
+          title: r => `${r.modelo}\n${MET.find(m => m.v === est.met).t} ${S.f3(r.valor)} (IC 95%: ${S.f3(r.ic_inf)}–${S.f3(r.ic_sup)})\n${S.f0(r.n)} pacientes no teste` }),
+        Plot.text(d, { y: "modelo", x: "ic_sup", text: r => S.f3(r.valor), dx: 26 })] }));
+  }
+  function porAno() {
+    const d = ano.filter(r => r.metrica === "auc" && /^\d+$/.test(r.grupo)).map(r => ({ ...r, ano: +r.grupo }));
+    const mods = [...new Set(d.map(r => r.modelo))];
+    const w = S.largura("g-ano");
+    S.desenhar("g-ano", Plot.plot({ width: w, height: 300, x: { label: "Ano do diagnóstico (teste)", tickFormat: d => String(d) }, y: { label: "AUC", grid: true, domain: [0.55, 0.7] },
+      color: { domain: mods, range: mods.map(m => m === "XGBoost" ? S.LA : m === "Multinível" ? S.AZ : "#bbb"), legend: true },
+      marks: [Plot.line(d, { x: "ano", y: "valor", z: "modelo", stroke: "modelo", strokeWidth: r => r.modelo === "XGBoost" || r.modelo === "Multinível" ? 3 : 1.5 }),
+        Plot.dot(d, { x: "ano", y: "valor", fill: "modelo", r: 3 }),
+        Plot.tip(d, Plot.pointer({ x: "ano", y: "valor", title: r => `${r.modelo} · ${r.ano}\nAUC ${S.f3(r.valor)} (IC 95%: ${S.f3(r.ic_inf)}–${S.f3(r.ic_sup)})` }))] }));
+    const ls = advsv.map(r => ({ c: r.comparacao.replace("vs", "×"), cj: r.conjunto, a: r.auc_adversarial })).concat(adv.map(r => ({ c: r.comparacao.replace("vs", "×"), cj: "com o volume (relógio de hospital e ano)", a: r.auc_adversarial })));
+    S.tabela("t-adv", ls, [{ k: "c", t: "Validação adversarial: períodos" }, { k: "cj", t: "Variáveis" }, { k: "a", t: "AUC para distinguir os períodos", num: true, f: S.f3 }], { busca: false, max: 12 });
+  }
+  const NOMEV = { uf_res: "UF de residência", idade: "Idade", tipo: "Tipo de terapia", volume: "Volume do hospital", regiao_res: "Região", finalidade: "Finalidade",
+    raca_cor: "Raça/cor", fora_municipio: "Fora do município", natureza: "Natureza jurídica", estadio: "Estádio", ano: "Ano", habilitacao: "Habilitação", mes: "Mês", distancia_km: "Distância" };
+  function shap() {
+    const d = imp.slice().sort((a, b) => b.media_abs_shap - a.media_abs_shap).map(r => ({ v: NOMEV[r.variavel] || r.variavel, s: r.media_abs_shap }));
+    const w = Math.max(300, S.largura("g-imp"));
+    S.desenhar("g-imp", Plot.plot({ width: w, height: 60 + d.length * 24, marginLeft: 130, x: { label: "Média |SHAP| (log-odds)", grid: true }, y: { domain: d.map(r => r.v), label: null },
+      marks: [Plot.barX(d, { y: "v", x: "s", fill: S.AZ, tip: true, title: r => `${r.v}: ${S.f3(r.s)}` })] }));
+    const vs = [...new Set(dep.map(r => r.variavel))];
+    S.select("c-dep", "Dependência SHAP", vs.map(v => ({ v, t: NOMEV[v] || v })), est.dep, v => { est.dep = v; depend(); });
+    depend();
+  }
+  function depend() {
+    let d = dep.filter(r => r.variavel === est.dep);
+    if (est.dep === "idade") d = d.sort((a, b) => parseFloat(a.faixa.slice(1)) - parseFloat(b.faixa.slice(1)));
+    if (est.dep === "ano") d = d.sort((a, b) => +a.faixa - +b.faixa);
+    if (est.dep === "distancia_km") { const o = ["0 (mesmo município)", "1–50", "50–150", "150–300", "> 300"]; d = d.sort((a, b) => o.indexOf(a.faixa) - o.indexOf(b.faixa)); }
+    const w = Math.max(300, S.largura("g-dep"));
+    S.desenhar("g-dep", Plot.plot({ width: w, height: 60 + d.length * 26, marginLeft: 150, x: { label: "SHAP médio (> 0: mais atraso)", grid: true }, y: { domain: d.map(r => r.faixa), label: null },
+      marks: [Plot.ruleX([0], { stroke: "#111" }), Plot.barX(d, { y: "faixa", x: "shap_medio", fill: r => r.shap_medio > 0 ? S.LA : S.AZ, tip: true, title: r => `${r.faixa}: ${S.f3(r.shap_medio)} · ${S.f0(r.n)} pacientes` })] }));
+  }
+  auc(); porAno(); shap(); window.addEventListener("resize", () => { auc(); porAno(); shap(); });
+})();
+</script>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    target: function(trigger) {
+      return trigger.previousElementSibling;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiada");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiada");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var filterRegex = new RegExp(/https:\/\/kadmielteixeira\.github\.io\/atraso-cancer-mama-sus\//);
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+    var links = window.document.querySelectorAll('a:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+          // target, if specified
+          link.setAttribute("target", "_blank");
+      }
+    }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">Fonte: DATASUS (SIA/SUS, CNES, SIM) e IBGE · elaboração própria. Associação, não causalidade.</div>   
+    <div class="nav-footer-right">Código MIT · dados agregados CC BY 4.0</div>
+  </div>
+</footer>
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

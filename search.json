@@ -1,0 +1,163 @@
+[
+  {
+    "objectID": "dados.html",
+    "href": "dados.html",
+    "title": "Lei dos 60 Dias no câncer de mama",
+    "section": "",
+    "text": "Dados abertos"
+  },
+  {
+    "objectID": "dados.html#dicionário-das-colunas-mais-usadas",
+    "href": "dados.html#dicionário-das-colunas-mais-usadas",
+    "title": "Lei dos 60 Dias no câncer de mama",
+    "section": "Dicionário das colunas mais usadas",
+    "text": "Dicionário das colunas mais usadas\n\n\n\n\n\n\n\nColuna\nSignificado\n\n\n\n\nnivel\nBR (Brasil), REG (região), UF, RS (região de saúde)\n\n\ngeo, nome, pai\ncódigo, nome e nível acima (ex.: a região da UF)\n\n\nperiodo\nperíodo do diagnóstico: Total, 2009–2013, 2014–2018, 2019–2021, 2022–2025\n\n\ntipo\nTodos, Quimio/terapia-alvo, Hormonioterapia\n\n\nfin\nfinalidade: Todos, Prévia, Paliativa estádio IV\n\n\nvar, cat\nvariável de corte (raca = raça/cor; faixa = faixa etária) e a categoria\n\n\nn\nnúmero de mulheres (vazio = suprimido)\n\n\npct, ic_inf, ic_sup\n% que começou depois de 60 dias e IC 95% de Wilson\n\n\nmediana\nmediana de dias entre o diagnóstico e o início\n\n\npct_eb\n% suavizada por empirical Bayes (municípios)\n\n\nsuprimido\n1 se a célula foi suprimida por proteção\n\n\ncod_mun\ncódigo IBGE do município de residência (6 dígitos)\n\n\ncnes\ncódigo do estabelecimento no CNES (instituição)\n\n\nor, or_inf, or_sup\nodds ratio e IC 95% (ranking: intercepto aleatório do multinível)\n\n\ntaxa_aj\ntaxa estimada para uma paciente de perfil médio no hospital\n\n\n\n\nPerguntas para explorar\n\nBaixe geo_resumo.csv e calcule, numa planilha, a diferença entre 2009–2013 e 2022–2025 no seu estado.\nEm municipios.csv, quantos municípios do seu estado têm valor publicado? Por que os outros não aparecem?\nEm hospitais.csv, compare pct_bruta e taxa_aj de dois hospitais. Por que elas podem ordenar os hospitais de formas diferentes?"
+  },
+  {
+    "objectID": "distancia.html",
+    "href": "distancia.html",
+    "title": "Lei dos 60 Dias no câncer de mama",
+    "section": "",
+    "text": "Resultados\n\n\nQuanto mais longe de casa, maior o atraso\n\n\nOR de começar depois de 60 dias para quem trata fora do município, por faixa de distância (centro do município de residência até o do hospital), comparado a quem trata no próprio município. Treino 2009–2018, com IC 95%.\nPor período\n\nRegressão logística no treino (2009–2018) e no teste principal (2022–2025); sem IC por faixa nesta comparação.\nTratar fora do município de residência associa-se a uma OR de 1,22 no multinível (cerca de 4 pontos percentuais a mais de atraso). A associação cresce com a distância: de 1,16 até 50 km para 1,35 acima de 300 km na logística. Ela persiste dentro do mesmo hospital (o multinível compara pacientes do mesmo hospital), então não é explicada pelo tipo de hospital de destino. Em 2022–2025 ficou mais forte: acima de 300 km, OR de 1,64. A distância é aproximada (entre os centros dos municípios), e tratar fora e a distância andam juntas; por isso os dois efeitos não entram juntos no mesmo modelo.\n\nPerguntas para explorar\n\nA partir de qual faixa de distância a OR fica claramente maior que a de quem viaja até 50 km?\nTroque de modelo. O gradiente aparece nos dois?\nEm qual faixa a diferença entre 2009–2018 e 2022–2025 é maior?\nPor que comparar pacientes do mesmo hospital ajuda a descartar a explicação “quem viaja vai para hospitais piores”?"
+  },
+  {
+    "objectID": "equidade.html",
+    "href": "equidade.html",
+    "title": "Lei dos 60 Dias no câncer de mama",
+    "section": "",
+    "text": "Resultados\n\n\nA desigualdade racial tem dois mecanismos\n\n\n% de início depois de 60 dias por grupo, com IC 95%. Grupos pequenos ficam ocultos (dados protegidos). Raça/cor como registrada na APAC.\nDentro ou entre os hospitais?\n\nOR em relação a mulheres brancas, treino 2009–2018. Logística: compara na população toda. Multinível: compara mulheres atendidas no mesmo hospital.\nOs modelos erram mais para quem?\n\n\nIntercepto de calibração no teste 2022–2025: quanto mais positivo, mais o modelo subestima o risco de atraso daquele grupo. Indígenas: poucas pacientes no teste para concluir.\nPara as mulheres pardas, a OR cai de 1,18 para 1,04 quando se compara dentro do mesmo hospital: a desvantagem vem sobretudo de onde elas são atendidas (mais frequentemente em hospitais que atrasam mais), um mecanismo de composição. Para as mulheres pretas, a OR passa de 1,26 para 1,20: a diferença persiste dentro do serviço, por processos que os dados públicos não mostram. Os modelos também erram de forma desigual: o XGBoost subestima mais o risco de pardas (+0,37) e pretas (+0,33) do que o de brancas (+0,23). Cada mecanismo pede uma ação diferente: entre os serviços (parda) e dentro deles (preta).\n\nPerguntas para explorar\n\nEscolha a sua região. Em qual grupo de raça/cor a proporção de atraso é maior? A diferença existe em todos os períodos?\nTroque para “Faixa etária”. O atraso aumenta com a idade em todas as regiões?\nNo gráfico dos mecanismos, por que a OR das mulheres pardas quase chega a 1 no multinível e a das pretas não?\nNo gráfico de justiça, qual modelo subestima menos o risco de mulheres pretas?"
+  },
+  {
+    "objectID": "explorar.html",
+    "href": "explorar.html",
+    "title": "Lei dos 60 Dias no câncer de mama",
+    "section": "",
+    "text": "Explorar o Brasil\n\n\nOnde as mulheres esperam mais de 60 dias?\n\n  \n\n\nCinza: menos de 10 pacientes, ou valor protegido para impedir a identificação de pequenos grupos. Azul: abaixo da média do Brasil no mesmo filtro; laranja: acima. Toque ou passe o mouse no mapa.\n\n\nTabela\n\nA cor de cada estado ou município mostra a proporção de mulheres que começaram o primeiro tratamento sistêmico (quimioterapia, terapia-alvo ou hormonioterapia, prévia ou paliativa no estádio IV) mais de 60 dias depois do diagnóstico, pelo local onde moram. No Brasil, foram 44,2% entre 2009 e 2025, mas a variação é enorme: de 25,2% no Paraná a 72,8% no Amazonas. Nos municípios pequenos, a taxa bruta oscila muito por acaso; a taxa suavizada (empirical Bayes) puxa esses valores para perto da média do estado, na medida da incerteza. Municípios com menos de 10 pacientes, ou cujo valor permitiria descobrir um grupo pequeno, aparecem em cinza.\n\nPerguntas para explorar\n\nQual estado tem a maior proporção de atraso em 2022–2025? Ela subiu ou desceu em relação a 2009–2013?\nProcure o seu município (ou o mais próximo). Ele está acima ou abaixo da média do Brasil? E do seu estado?\nTroque o tipo de terapia para “Hormonioterapia”. Em quantos estados mais da metade das mulheres esperou mais de 60 dias?\nCompare a taxa bruta e a suavizada de um município pequeno. Por que elas são diferentes?"
+  },
+  {
+    "objectID": "fatores.html",
+    "href": "fatores.html",
+    "title": "Lei dos 60 Dias no câncer de mama",
+    "section": "",
+    "text": "Resultados · resposta à pergunta"
+  },
+  {
+    "objectID": "fatores.html#associações-que-mudaram-no-tempo",
+    "href": "fatores.html#associações-que-mudaram-no-tempo",
+    "title": "Lei dos 60 Dias no câncer de mama",
+    "section": "Associações que mudaram no tempo",
+    "text": "Associações que mudaram no tempo\n\nRegressão logística (sem o ano), ajustada no treino (2009–2018) e reestimada no teste principal (2022–2025).\n\nPerguntas para explorar\n\nQual fator tem a maior OR? Ele é da paciente, do serviço ou do território?\nTroque de “Multinível” para “Logística”. Qual OR muda mais? Por que comparar dentro do mesmo hospital pode mudar a associação?\nNo gráfico do tempo, qual associação ficou mais forte em 2022–2025 e qual se inverteu?\nPor que a OR da hormonioterapia no gráfico (1,94) é diferente da OR do exemplo (1,86)?"
+  },
+  {
+    "objectID": "hospitais.html",
+    "href": "hospitais.html",
+    "title": "Lei dos 60 Dias no câncer de mama",
+    "section": "",
+    "text": "Resultados"
+  },
+  {
+    "objectID": "hospitais.html#tipos-de-hospital-agrupamento-k-6",
+    "href": "hospitais.html#tipos-de-hospital-agrupamento-k-6",
+    "title": "Lei dos 60 Dias no câncer de mama",
+    "section": "Tipos de hospital (agrupamento, k = 6)",
+    "text": "Tipos de hospital (agrupamento, k = 6)\n\n312 hospitais com 30 pacientes ou mais, agrupados por PAM (k-medoides) com distância de Gower a partir de porte, habilitação, natureza jurídica, % de estádio IV e % de hormonioterapia, sem usar o atraso nem a região. O atraso de cada grupo foi calculado depois.\nO MOR (razão de chances mediana) compara a chance de atraso da mesma paciente em dois hospitais sorteados ao acaso; 1,96 é maior que quase todas as ORs das características da paciente. O ICC de 13% diz que uma parte importante da variação está entre hospitais, e os fatores medidos explicam só 20% dela. No agrupamento, o atraso vai de 31,9% nos UNACON privados empresariais a 49,2% nos UNACON públicos; o grupo sem habilitação tem 74,9%, mas são só 11 hospitais, e o grupo “CACON público” é instável (8 hospitais).\n\nPerguntas para explorar\n\nFiltre pelo seu estado. Quantos hospitais ficam acima de 1 (mais atraso que o esperado) com o IC inteiro acima de 1?\nCompare UNACON e CACON no filtro de habilitação. A dispersão dos hospitais é parecida?\nEscolha um hospital: a taxa bruta dele mudou ao longo dos anos?\nPor que um hospital pode ter taxa bruta alta e, mesmo assim, ficar perto de 1 no ranking ajustado?"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Lei dos 60 Dias no câncer de mama",
+    "section": "",
+    "text": "Lei dos 60 Dias · câncer de mama · SUS, 2009–2025"
+  },
+  {
+    "objectID": "index.html#o-que-os-dados-mostram",
+    "href": "index.html#o-que-os-dados-mostram",
+    "title": "Lei dos 60 Dias no câncer de mama",
+    "section": "O que os dados mostram",
+    "text": "O que os dados mostram\n\n\nO hospital pesa mais do que a paciente A mesma paciente, em outro hospital sorteado ao acaso, teria em mediana quase o dobro de chance de atraso (MOR 1,96). O que explica essa diferença quase não aparece nas bases públicas.\n\n\nQuanto mais longe de casa, mais atraso Tratar fora do município de residência associa-se a cerca de 4 pontos percentuais a mais de atraso, e a associação cresce com a distância.\n\n\nA desigualdade racial tem dois mecanismos Mulheres pardas são atendidas com mais frequência em hospitais que atrasam mais; para mulheres pretas, a diferença persiste dentro do mesmo hospital.\n\n\nOs modelos acertam pouco Seis algoritmos, da regressão às redes neurais, ficam perto de 0,62 de AUC. O atraso não se prevê bem pela paciente: ele nasce no sistema.\n\n\n\nAs causas mais importantes do atraso, como a fila da regulação estadual, o tempo para conseguir a consulta e a situação social da paciente, não são registradas em nenhuma base pública. Isso não é defeito da tese. Mostrar até onde os dados públicos conseguem explicar, e o que fica sem explicação, também é um achado."
+  },
+  {
+    "objectID": "index.html#por-onde-começar",
+    "href": "index.html#por-onde-começar",
+    "title": "Lei dos 60 Dias no câncer de mama",
+    "section": "Por onde começar",
+    "text": "Por onde começar\n\n\n1. Entenda a pergunta A pergunta e o contexto: a lei, o problema da adjuvância e por que o indicador oficial mostra 60%.\n\n\n2. Explore o mapa Explorar o Brasil: procure o seu estado ou município e compare com a média.\n\n\n3. Veja o que está associado Fatores associados, Longe de casa, Hospitais e Equidade.\n\n\n4. O tempo e a pandemia Tendência e pandemia, Tempo até o tratamento e Mortalidade.\n\n\n5. E os modelos? O que os modelos aprenderam, Predição, Robustez e Pós-hoc.\n\n\n6. Para ir além Métodos e limitações, Baixar os dados e Reproduzir.\n\n\n\nPerguntas para explorar\n\nNo seletor acima, escolha o seu estado. Ele está acima ou abaixo dos 44,2% do Brasil?\nQual é a diferença, em pontos percentuais, entre o estado com mais e o com menos atraso?\nSe a mediana é de 54 dias, por que ainda assim 44% passam de 60 dias?"
+  },
+  {
+    "objectID": "metodos.html",
+    "href": "metodos.html",
+    "title": "Lei dos 60 Dias no câncer de mama",
+    "section": "",
+    "text": "Métodos"
+  },
+  {
+    "objectID": "metodos.html#limitações",
+    "href": "metodos.html#limitações",
+    "title": "Lei dos 60 Dias no câncer de mama",
+    "section": "Limitações",
+    "text": "Limitações\n\n\nDados\n\nA cirurgia não é observável: o 1º tratamento é inferido por um código de faturamento.\nSó entra quem iniciou o tratamento no SUS.\nDistância entre centros dos municípios; raça/cor com sub-registro e mudança de codificação depois de 2022.\nA mortalidade é ecológica (sem ligação individual SIM–APAC) e usa uma projeção populacional de 2018.\n\n\n\nAnálise\n\nAssociações, não causalidade.\nDiscriminação modesta: os modelos não servem para decisão individual; para hospitais novos, nenhum funciona.\nA calibração depende do período e da região.\nA análise pós-hoc é exploratória; o contrafactual da pandemia depende da especificação do modelo.\n\n\n\nDiretrizes de relato: RECORD/STROBE (estudos com dados rotineiros) e TRIPOD+AI (modelos de predição). O estudo usa só dados públicos, anonimizados na origem (Resolução CNS 510/2016).\n\nPerguntas para explorar\n\nNo fluxograma, qual etapa exclui mais mulheres? Por que ela é necessária?\nPor que treinar com 2009–2018 e testar em 2022–2025 é mais exigente do que sortear treino e teste?\nQual limitação você acha que mais pode afetar os resultados? Por quê?\n\n\n\n\nExcluídas no caminho: 112.596 prevalentes (já em tratamento), 58.304 com datas inválidas ou fora da janela, 6.679 intervalos negativos e 35.160 acima de 730 dias; as adjuvantes formam o desfecho secundário."
+  },
+  {
+    "objectID": "modelos.html",
+    "href": "modelos.html",
+    "title": "Lei dos 60 Dias no câncer de mama",
+    "section": "",
+    "text": "Modelos\n\n\nOs modelos acertam pouco mais que uma moeda\n\n\nModelos treinados em 2009–2018 e testados em anos futuros. AUC: 0,5 = moeda; 1 = perfeito. Barras: IC 95% por bootstrap (200 reamostragens). Brier: erro médio das probabilidades (menor é melhor; 0,25 = dizer \"50%\" para todas).\nInvestigação de 2022: o desempenho ano a ano\n\n\nO que mais pesa nas previsões (SHAP)\n\n\nSHAP do XGBoost (modelo A) numa amostra de 20 mil pacientes do treino. Importância: média do |SHAP|. Dependência: SHAP médio por faixa da variável (> 0 empurra a previsão para mais atraso); só faixas com 10 ou mais pacientes.\nForam testados seis algoritmos: regressão logística, multinível (logística que sabe em qual hospital está cada paciente), Random Forest, XGBoost, SVM e rede neural (MLP). No teste principal (2022–2025) a AUC ficou entre 0,60 e 0,64; o melhor foi o multinível (0,635), porque é o único que conhece o hospital. XGBoost e Random Forest ganham só +0,01 a +0,02 sobre a logística, e SVM e MLP, nada. Para hospitais novos (ausentes do treino, 4,3% do teste principal), nenhum modelo ordena o risco melhor que o acaso (AUC de 0,46 a 0,47). O ano de 2022 se comportou como os vizinhos: a maior queda de desempenho foi em 2024, e a validação adversarial (sem o volume do hospital, que funciona como um “relógio” de hospital e ano) mostrou que o perfil das pacientes mudou pouco.\n\nPerguntas para explorar\n\nEm qual período de teste os modelos acertam mais? O ranking dos algoritmos muda entre os testes?\nNo gráfico por ano, em qual ano a AUC do XGBoost é mais baixa? E a de 2022?\nQual variável tem o maior SHAP médio? Escolha “Distância” na dependência: o efeito cresce com a distância?\nSe um algoritmo complexo não supera a regressão, o que isso diz sobre a informação disponível nos dados?"
+  },
+  {
+    "objectID": "mortalidade.html",
+    "href": "mortalidade.html",
+    "title": "Lei dos 60 Dias no câncer de mama",
+    "section": "",
+    "text": "Resultados\n\n\nMortalidade por câncer de mama: tendência e relação com o atraso\n\n\nTaxa de mortalidade por câncer de mama em mulheres, padronizada por idade (população mundial da OMS), por 100 mil. Óbitos: SIM/DATASUS; população: projeção do IBGE por sexo e idade. 2025 é preliminar (círculo vazado). Valores com menos de 10 óbitos ficam ocultos.\n\n\nAnálise ecológica. Não é possível acompanhar a sobrevida de cada paciente com dados públicos: o SIM (óbitos) não traz o cartão do SUS e não pode ser ligado às APACs (tratamento). Por isso, a relação entre atraso e mortalidade foi analisada no nível de estado e ano. Ela mostra padrões entre estados e não permite conclusões sobre cada mulher.\n\nOs estados que atrasam mais têm mais mortes nos anos seguintes?\n\n\nPainel de 27 UFs × ano (exposição: 2009–2023). Regressão com efeitos fixos de UF e de ano e erro-padrão robusto agrupado por UF; um modelo para cada defasagem. Ponto: variação da taxa (por 100 mil) para cada 10 pontos percentuais a mais de atraso; barra: IC 95%.\nNo Brasil, a taxa padronizada subiu de 12,4 (2009) para 13,9 mortes por 100 mil mulheres (2024), em média +0,8% ao ano. A regressão joinpoint encontrou três fases: alta de 1,1% ao ano até 2018, queda de 1,5% ao ano entre 2018 e 2021 e nova alta de 2,1% ao ano até 2024. O Sul tem a taxa mais alta em todos os anos (15,2 em 2024), seguido pelo Sudeste (14,4); o Norte (+2,9% ao ano) e o Nordeste (+1,9%) crescem mais, partindo de taxas mais baixas. Na análise ecológica, nenhuma defasagem (1 a 5 anos) mostrou associação entre a proporção de atraso e a mortalidade: todos os IC 95% incluem o zero. Isso não contradiz a evidência individual de que o atraso aumenta a mortalidade: o painel tem só 27 estados, a exposição varia pouco dentro de cada estado e a mortalidade de um ano reflete diagnósticos de muitos anos.\n\nPerguntas para explorar\n\nEm “Brasil e regiões”, qual região tem a maior taxa em 2024? E a maior alta (APC/AAPC) no período?\nEscolha um estado do Norte e um do Sul. As tendências são parecidas?\nNo gráfico ecológico, alguma barra fica inteira acima do zero? O que isso quer dizer?\nPor que uma análise por estado não serve para dizer quanto o atraso aumenta o risco de morte de uma mulher?"
+  },
+  {
+    "objectID": "pergunta.html",
+    "href": "pergunta.html",
+    "title": "Lei dos 60 Dias no câncer de mama",
+    "section": "",
+    "text": "Introdução\n\n\nO indicador oficial mistura quem ainda vai operar com quem já operou\n\n\nDiagnósticos de 2013 a 2025. Coorte: terapia sistêmica como 1º tratamento (prévia ou paliativa no estádio IV). PAINEL-Oncologia: indicador oficial do Ministério da Saúde (DATASUS).\nA Lei 12.732/2012 conta o tempo até o primeiro tratamento de qualquer tipo. Na adjuvância, a cirurgia vem antes e a quimioterapia depois; o tempo até essa quimio inclui a cirurgia e a recuperação e não mede o cumprimento da lei. Quando a cirurgia não aparece nos sistemas (por exemplo, feita fora do SUS ou registrada sem o cartão do SUS), a quimio adjuvante passa a contar como “1º tratamento”. Por isso, a coorte deste estudo (44,6% em 2013–2025) fica abaixo do PAINEL-Oncologia (59,9%); somando todas as adjuvantes, ela chega a 59,3%, com estádios quase iguais aos do painel. A diferença é de composição, não de erro: o indicador oficial provavelmente superestima o descumprimento.\n\nQuais fatores da paciente, do serviço e do território estão associados ao início do 1º tratamento do câncer de mama mais de 60 dias após o diagnóstico no SUS?\n\n\nPMulheres com câncer de mama (CID C50) cuja terapia sistêmica foi o 1º tratamento no SUSquimio ou hormonioterapia prévia (antes da cirurgia), ou tratamento paliativo no estádio IV (metástase ao diagnóstico)\nIFatores investigados (exposições)Paciente: idade, raça/cor, estádio, tipo de terapia · Serviço: hospital, habilitação, natureza jurídica, volume · Território: UF/região, tratar fora do município, distância\nCCategoria de referência de cada fatorex.: raça/cor branca, CACON, serviço público, tratamento no próprio município\nOInício do tratamento > 60 dias após o diagnóstico (descumprimento da Lei 12.732/2012)\nTDiagnósticos de jan/2009 a set/2025; seguimento de até 730 dias\n\n\n\nPrévia (neoadjuvante) Remédio antes da cirurgia, para encolher o tumor. É o 1º tratamento: entra no estudo.\n\n\nPaliativa no estádio IV A doença já chegou espalhada ao diagnóstico; o remédio é o 1º tratamento: entra no estudo.\n\n\nAdjuvante Remédio depois da cirurgia. A cirurgia foi o 1º tratamento: fica fora do desfecho principal.\n\n\n\nPerguntas para explorar\n\nNo gráfico, quantos pontos separam a coorte do PAINEL-Oncologia? E quantos separam o painel da coorte somada às adjuvantes?\nPor que uma mulher operada no dia 30, que começa a quimio no dia 90, poderia ser contada como “atrasada” pelo indicador oficial?\nQue tipo de dado seria preciso para saber, com certeza, se a cirurgia aconteceu antes da quimio?"
+  },
+  {
+    "objectID": "poshoc.html",
+    "href": "poshoc.html",
+    "title": "Lei dos 60 Dias no câncer de mama",
+    "section": "",
+    "text": "Modelos · análise exploratória\n\n\nO que mais prevê o atraso é o passado do próprio hospital\n\n\nAUC a cada bloco de variáveis acrescentado, em sequência fixa (pré-registrada): A original → + paciente (HER2) → + serviço (carga, oncologistas) → + território → + taxa de atraso do hospital no ano anterior. Barras: IC 95% por bootstrap.\n\nAs associações das novas variáveis\n\n\n\nAnálise exploratória pós-hoc, pré-registrada e rodada uma única vez. As novas variáveis foram escolhidas depois de ver os resultados dos testes, guiadas pelo modelo de Andersen (fatores predisponentes, capacitantes e de necessidade). Para não “ajustar o resultado”, elas foram escritas num documento antes de qualquer cálculo, e a análise rodou uma vez. Ela gera hipóteses; não confirma.\n\nDas variáveis novas, só uma mudou o desempenho: a taxa de atraso que o próprio hospital teve no ano anterior (com encolhimento empirical Bayes para hospitais pequenos). Com ela, a AUC sobe de cerca de 0,61 para 0,70 no teste principal, e a parte explicada da variação entre hospitais vai de 20% para 77%: o atraso é uma característica persistente da instituição. Ela não diz por que o hospital atrasa, porque é a memória do próprio desfecho. As outras variáveis mostram associações coerentes, com ganho de previsão quase nulo: HER2 positivo (inferido pelo código do tratamento anti-HER2) OR 2,11; mais oncologistas no hospital, menos atraso (OR 0,90 por unidade de log); mais serviços habilitados na região, menos atraso (0,97); municípios maiores, mais atraso (1,04), talvez pelas filas nos polos; maior IDHM, menos atraso, com IC que cruza 1 no multinível.\n\nPerguntas para explorar\n\nEm qual etapa a AUC dá o maior salto? Isso acontece nos três algoritmos?\nPor que HER2 pode ter OR 2,11 e, mesmo assim, quase não melhorar a AUC?\nNo modelo “A+”, a OR dos oncologistas muda em relação ao “A+novas”? O que isso sugere?\nPor que a taxa do ano anterior serve para prever, mas não para explicar?"
+  },
+  {
+    "objectID": "predicao.html",
+    "href": "predicao.html",
+    "title": "Lei dos 60 Dias no câncer de mama",
+    "section": "",
+    "text": "Modelos\n\n\nDá para prever o atraso no dia do diagnóstico?\n\n\nModelo B: só o que se sabe da paciente no diagnóstico (antes de escolher o hospital). Modelo A: + hospital e território. B+ (pós-hoc, pré-registrado): B + taxa histórica de atraso da região de saúde. AUC no teste escolhido.\nCalibração: o modelo erra o nível do risco?\n\nBrier antes e depois de recalibrar só o intercepto (mover todas as previsões para cima ou para baixo, sem mudar a ordem). 0,25 = dizer \"50%\" para todas as mulheres.\nO modelo B usa só o que se sabe no dia do diagnóstico (idade, raça/cor, estádio, tipo de tratamento e onde a mulher mora) e chega a uma AUC de 0,58–0,60 no teste 2022–2025; o modelo A, que conhece o hospital e o território, chega a 0,60–0,64. Acrescentar o histórico de atraso da região de saúde (B+) eleva o B para 0,66. Nos anos futuros, os modelos erram o nível do risco: a logística previa, em média, 62% de atraso para 2022–2025, quando o real foi 49%, e o Brier (0,259) ficou pior que o de um “chute de 50%”. Recalibrar só o intercepto corrige quase todo esse erro (Brier 0,243). A mensagem é a mesma das outras páginas: o atraso nasce no sistema, e sem saber o hospital prever é ainda mais difícil.\n\nPerguntas para explorar\n\nEm qual teste a diferença entre A e B é maior? Em qual algoritmo?\nQuanto a região de saúde (B+) acrescenta ao modelo B no teste principal?\nNo gráfico de calibração, qual modelo ganha mais com a recalibração? Por que ele errava tanto antes?\nUm modelo com AUC 0,66 serviria para decidir o atendimento de uma paciente? Por quê?"
+  },
+  {
+    "objectID": "reproduzir.html",
+    "href": "reproduzir.html",
+    "title": "Lei dos 60 Dias no câncer de mama",
+    "section": "",
+    "text": "Reprodutibilidade\n\n\nRefaça tudo do zero, a partir do DATASUS\n\nTodo o processamento foi feito em R, com controle de versão (git), seeds fixas e pacotes registrados no renv.lock. Os dados brutos não estão no repositório (são grandes e já são públicos no DATASUS); o código baixa tudo do FTP oficial. A pasta local dos dados é indicada pela variável de ambiente DATASUS_MAMA_DADOS. Cada decisão metodológica, com data, motivo e impacto, está em DECISOES.md.\n\nPerguntas para explorar\n\nAbra o DECISOES.md no repositório e encontre a decisão que define o 1º tratamento pela finalidade SIGTAP. Qual foi o motivo?\nPor que fixar a seed é importante para refazer o bootstrap e a validação cruzada?\nQuais arquivos do repositório geram as tabelas deste site?"
+  },
+  {
+    "objectID": "robustez.html",
+    "href": "robustez.html",
+    "title": "Lei dos 60 Dias no câncer de mama",
+    "section": "",
+    "text": "Modelos\n\n\nDados faltantes e escolhas de definição não mudam os resultados\n\n\nAUC com raça/cor ausente tratada como categoria \"não informado\" (principal) e com imputação múltipla por MICE (5 imputações, ajustadas só no treino).\n\nPosição de cada variável no ranking de importância SHAP do XGBoost, sem e com MICE (1 = mais importante). Pontos sobre a diagonal: mesma posição.\nAnálises de sensibilidade\n\nRaça/cor estava em branco em 13% das pacientes. Na análise principal, essas mulheres ficaram na categoria “não informado”, sem excluir ninguém. Para conferir, os valores faltantes foram preenchidos por imputação múltipla (MICE): o computador estima o valor provável a partir das outras informações, 5 vezes, e combina os resultados; o modelo de imputação aprendeu só com os anos de treino. A AUC praticamente não mudou (0,606 contra 0,605 na logística; 0,624 contra 0,625 no XGBoost, no teste principal), e o ranking SHAP teve correlação de 0,978, com as 8 primeiras variáveis idênticas. Mudando as definições da coorte (todas as paliativas, só quimio, washout de 6 ou 24 meses, sem o limite de 730 dias), a proporção de atraso ficou entre 42,8% e 46,1%: no máximo 2 pontos de diferença.\n\nPerguntas para explorar\n\nEm qual teste e algoritmo a diferença entre “não informado” e MICE é maior? Ela é relevante?\nAlguma variável muda muito de posição no ranking SHAP com MICE?\nQual definição alternativa produz a maior proporção de atraso? Por que ela aumenta?"
+  },
+  {
+    "objectID": "tempo.html",
+    "href": "tempo.html",
+    "title": "Lei dos 60 Dias no câncer de mama",
+    "section": "",
+    "text": "Resultados\n\n\nKaplan-Meier: hormonioterapia e doença metastática esperam mais\n\n\n\nCurvas de Kaplan-Meier com tempo em meses completos desde o diagnóstico. Evento: início do tratamento (todas as mulheres da coorte iniciaram, sem censura). Tracejado: 60 dias. Cada mês só aparece se tiver pelo menos 10 mulheres em risco e 10 eventos.\nA curva de Kaplan-Meier mostra, ao longo do tempo, a porcentagem de mulheres que ainda não começaram o tratamento. Todas começam em 100% no dia do diagnóstico, e cada degrau para baixo é um grupo de mulheres que iniciou naquele mês. Quanto mais rápido a curva cai, mais cedo as mulheres daquele grupo começam. A altura da curva logo depois da linha dos 60 dias é, aproximadamente, a porcentagem que atrasou. No Brasil, a hormonioterapia (mediana de 75 dias) e a paliativa no estádio IV (61 dias) esperam mais do que a quimio/terapia-alvo e a prévia (53 dias); o teste de log-rank dá p < 0,001.\n\nPerguntas para explorar\n\nEm qual região a curva da hormonioterapia demora mais para cair abaixo de 50%?\nQuantos por cento das mulheres com quimio ainda não tinham começado aos 3 meses no Brasil? E no Norte?\nA diferença entre prévia e paliativa no estádio IV é parecida em todas as regiões?"
+  },
+  {
+    "objectID": "tendencia.html",
+    "href": "tendencia.html",
+    "title": "Lei dos 60 Dias no câncer de mama",
+    "section": "",
+    "text": "Resultados\n\n\nA pandemia reduziu o atraso em 2020; depois, ele ficou acima do esperado\n\n\nProporção mensal de início depois de 60 dias, por mês do diagnóstico. Meses com grupos pequenos ficam em branco (dados protegidos). A faixa laranja (só para o Brasil) é o \"esperado sem pandemia\" do modelo SARIMA corrigido, treinado até fev/2020, com IC 95%.\nPor ano\n\nA linha azul mostra, mês a mês, a porcentagem de mulheres que começaram o tratamento depois de 60 dias. No Brasil, a tendência é de alta: de 41% em 2009 para cerca de 50% em 2022. Para estimar o efeito da pandemia, um modelo SARIMA, que aprende a tendência e o padrão de repetição ao longo do ano, foi treinado até fevereiro de 2020 e projetou como teria sido sem a pandemia. Entre março e dezembro de 2020 o atraso ficou cerca de 6 pontos abaixo do esperado, provavelmente porque menos mulheres chegaram ao diagnóstico e o perfil mudou; de 2022 em diante, ficou 3 a 5 pontos acima, com incerteza ampla. É uma associação temporal, não um efeito causal comprovado.\n\nPerguntas para explorar\n\nEm que mês de 2020 o atraso no Brasil foi mais baixo? Ele ficou dentro ou fora da faixa do esperado?\nEscolha a sua região. A queda de 2020 também aparece? E a alta depois de 2022?\nCompare dois estados de regiões diferentes: qual teve a maior alta entre 2009 e 2024?\nPor que a média móvel de 12 meses ajuda a ler a série?"
+  }
+]

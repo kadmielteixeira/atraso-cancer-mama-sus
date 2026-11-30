@@ -1,0 +1,7 @@
+comparacao,conjunto,auc_adversarial,principais_variaveis
+2019 vs 2022,sem volume,0.633446443145593,dist_km_imp (0.13); raca_corNão informado (0.09); estadioIV (0.07); uf_resGO (0.06); idade (0.06)
+2022 vs 2023-2025,sem volume,0.637931274436748,raca_corNão informado (0.58); dist_km_imp (0.07); naturezaPública (0.03); uf_resRN (0.03); idade (0.03)
+2019 vs 2023-2025,sem volume,0.727518234221172,raca_corNão informado (0.53); dist_km_imp (0.06); naturezaPública (0.04); uf_resRJ (0.02); habilitacaoUNACON (0.02)
+2019 vs 2022,sem volume e sem raça,0.586206899522445,dist_km_imp (0.21); idade (0.11); estadioIV (0.09); uf_resGO (0.09); finalidadePrévia (0.08)
+2022 vs 2023-2025,sem volume e sem raça,0.586588519366869,dist_km_imp (0.24); idade (0.09); uf_resSP (0.08); naturezaPública (0.06); habilitacaoUNACON (0.05)
+2019 vs 2023-2025,sem volume e sem raça,0.636056683069797,dist_km_imp (0.24); naturezaPública (0.08); finalidadePrévia (0.06); uf_resGO (0.05); habilitacaoCACON (0.05)
