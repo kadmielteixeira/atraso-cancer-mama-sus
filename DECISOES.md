@@ -459,3 +459,27 @@ Formato: data · decisão · motivo · impacto · status (tomada / **aguardando 
   - parágrafos, cartões de OR/MOR/ICC e avisos das páginas de análise → "Como ler este gráfico" (texto escondido), com no máximo 2 frases visíveis;
   - gráficos secundários de cada página → abas no mesmo espaço do gráfico.
 - **Menu:** barra superior com "Como ler", "Análises", "Baixar dados" e "Copiar link". As análises têm um índice com 12 cartões, na ordem pedida.
+
+## 2026-11-30 · D52 · Correções do painel (mapa, celular) a pedido do autor
+
+- **Mapa:**
+  - camadas na ordem UFs → municípios sem valor (pontinhos de 1 px, #D9D9D9, sem contorno) → municípios com valor, do maior para o menor n → anel de seleção;
+  - 5 classes de cor, com cortes relativos ao Brasil no mesmo filtro: ±3 e ±10 pp nas visões em %; ±5 e ±15 dias na mediana; ±0,5 e ±1,5 por 100 mil na mortalidade; na mudança no tempo, ±3 e ±10 pp em torno de 0;
+  - contorno branco de 0,6 px e opacidade de 0,85.
+- **Cor pela taxa suavizada** (`pct_eb`, empirical Bayes de D47) nos municípios, nas visões "Atraso" e "Mudança no tempo". "Fora do município" e as regiões de saúde usam a taxa bruta, porque não há versão suavizada publicada. A ficha e a tabela mostram a taxa bruta com IC 95%. Explicado em "Como ler o painel". Só muda a exibição; nenhum número novo.
+- **Visão por região de saúde:** usa as tabelas por região de saúde já publicadas (D47). O centroide é a média dos centroides dos seus municípios. São 422 regiões com dado no período total.
+- **Distrito Federal:** 13 códigos do SIA para regiões administrativas do DF (5300xx) têm valor publicado, mas não têm centroide no IBGE. Passaram a ser desenhados em volta do centroide de Brasília, identificados pelo código, e o mapa passou de 1.331 para os 1.344 municípios com dados no período total.
+- **Celular (≤ 768 px):**
+  - barra superior de uma linha com botão de menu (`collapse-below: lg`; nome completo só a partir de 992 px);
+  - placar 2×2 compacto;
+  - chips das visões com rolagem e degradê, mais um botão "Filtros" que abre uma janela de baixo (unidade, período, estado e busca);
+  - mapa com altura entre 55 e 65 dvh, sem os botões + e −;
+  - 1 dedo rola a página e 2 dedos movem e dão zoom no mapa, com um aviso na tela;
+  - ficha como janela de baixo (máximo de 70 dvh, com × e arrastar para fechar);
+  - tabela com 3 colunas e rodapé em uma coluna.
+- **Tabela:** ordenação corrigida; valores ausentes sempre por último.
+- **Teste (360, 390 e 1440 px; Brasil no total e em 2022–25, SP e a ficha de Campinas):**
+  - sem erros de JavaScript;
+  - no celular, o mapa aparece inteiro na primeira tela (base em 773 de 844 px e em 738 de 780 px);
+  - os pontos coloridos são desenhados depois de todos os pontos sem dado.
+- **Auditoria:** aprovada antes de publicar (126 arquivos, 44 CSVs).

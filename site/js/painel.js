@@ -109,12 +109,14 @@
   // ---------------- mapa
   const wrap = S.el("mapa-wrap"), svg = d3.select("#mapa"), dica = S.el("dica");
   const mqCel = window.matchMedia("(max-width: 768px)");
-  let W, H, proj, path, g, gUF, gVazio, gPts, gSel, zoom, kAtual = 1, rEsc, qt, unidades = [];
+  let W, H, proj, path, g, gUF, gVazio, gPts, zoom, kAtual = 1, rEsc, qt, unidades = [], comVAtual = [];
+  const EXP = 0.35;   // raio na tela = raio_base × k^0,35: aproximar separa os pontos (D53)
+  const rTela = n => rEsc(n) * Math.pow(kAtual, EXP);
   const maxN = Math.max(d3.max(pm.filter(r => r.periodo === "Total"), r => r.n) || 1000, 1000);
   function montarMapa() {
     W = wrap.clientWidth; H = wrap.clientHeight; svg.selectAll("*").remove(); kAtual = 1;
     proj = d3.geoMercator().fitExtent([[8, 8], [W - 8, H - 8]], ufs); path = d3.geoPath(proj);
-    g = svg.append("g"); gUF = g.append("g"); gVazio = g.append("g"); gPts = g.append("g"); gSel = g.append("g");
+    g = svg.append("g"); gUF = g.append("g"); gVazio = g.append("g"); gPts = g.append("g");
     gUF.selectAll("path").data(ufs.features).join("path").attr("d", path).attr("vector-effect", "non-scaling-stroke");
     rEsc = d3.scaleSqrt().domain([10, maxN]).range([2.2, 20]).clamp(true);
     zoom = d3.zoom().scaleExtent([1, 60]).translateExtent([[-W, -H], [2 * W, 2 * H]])
@@ -122,12 +124,18 @@
       .on("zoom", e => { g.attr("transform", e.transform); kAtual = e.transform.k; raios(); esconderDica(); });
     svg.call(zoom).on("dblclick.zoom", null);
     svg.style("touch-action", mqCel.matches ? "pan-y" : "none");
-    // toque/clique: seleciona a unidade mais próxima (pontos pequenos são difíceis de acertar)
-    svg.on("click", e => { const u = maisProximo(e, 18); if (u) selecionar({ nivel: est.u === "mun" ? "MUN" : "RS", id: u.id }, false);
-      else if (est.v === "mort") { const f = ufSob(e); if (f) selecionar({ nivel: "UF", id: f }, true); } });
-    svg.on("mousemove", e => { if (mqCel.matches) return; const u = maisProximo(e, 12);
+    // toque/clique: todos os pontos cujo círculo contém o ponto tocado; 1 → seleciona; 2+ → mini-lista (D53)
+    svg.on("click", e => { fecharEscolha();
+      const sob = sobOPonteiro(e), nuc = nucleo(e, sob);
+      if (sob.length === 1) selecionar({ nivel: est.u === "mun" ? "MUN" : "RS", id: sob[0].id }, false);
+      else if (nuc) selecionar({ nivel: est.u === "mun" ? "MUN" : "RS", id: nuc.id }, false);   // toque no miolo de um só ponto
+      else if (sob.length > 1) abrirEscolha(e, sob);
+      else { const u = maisProximo(e, 14); if (u) selecionar({ nivel: est.u === "mun" ? "MUN" : "RS", id: u.id }, false);
+        else if (est.v === "mort") { const f = ufSob(e); if (f) selecionar({ nivel: "UF", id: f }, true); }
+        else if (est.sel.nivel === "MUN" || est.sel.nivel === "RS") fecharFicha(); } });
+    svg.on("mousemove", e => { if (mqCel.matches) return; const sob = sobOPonteiro(e), nuc = nucleo(e, sob); const u = nuc || (sob.length ? sob[sob.length - 1] : maisProximo(e, 8));
       if (u) { const v = valorBruto(est.u === "mun" ? "MUN" : "RS", u.id), n = nU(est.u, u.id);
-        mostrarDica(e, `<b>${u.nome}</b><br>${v == null ? "sem dados suficientes" : V().fmt(v)}${n && v != null ? "<br>" + S.f0(n) + " mulheres" : ""}`); }
+        mostrarDica(e, `<b>${u.nome}</b><br>${v == null ? "sem dados suficientes" : V().fmt(v)}${n && v != null ? "<br>" + S.f0(n) + " mulheres" : ""}${sob.length > 1 ? `<br><i>+ ${sob.length - 1} ${sob.length - 1 === 1 ? "município" : "municípios"} aqui (clique para escolher)</i>` : ""}`); }
       else if (est.v === "mort") { const f = ufSob(e); if (f) { const v = valorBruto("UF", f); mostrarDica(e, `<b>${S.UF_NOME[f]}</b><br>${v == null ? "sem valor" : V().fmt(v)}`); } else esconderDica(); }
       else esconderDica(); });
     svg.on("mouseleave", esconderDica);
@@ -135,6 +143,14 @@
     desenharPontos();
   }
   function ufSob(e) { const [x, y] = d3.pointer(e, g.node()); const ll = proj.invert([x, y]); const f = ufs.features.find(f => d3.geoContains(f, ll)); return f ? f.properties.abbrev_state : null; }
+  // pontos com valor cujo círculo (na tela) contém o ponteiro, na ordem de desenho (o último fica por cima)
+  function sobOPonteiro(e) { if (est.v === "mort") return []; const [x, y] = d3.pointer(e, g.node()); const tol = 2 / kAtual;
+    return comVAtual.filter(d => Math.hypot(d.x - x, d.y - y) <= rTela(d.n) / kAtual + tol); }
+  // miolo: se o toque cai na metade central de um ponto (distância ≤ 50% do raio), ele é o escolhido (D53)
+  function nucleo(e, sob) { if (sob.length < 2) return null; const [x, y] = d3.pointer(e, g.node());
+    const rel = d => Math.hypot(d.x - x, d.y - y) / (rTela(d.n) / kAtual);   // distância ao centro em proporção ao raio
+    const n = sob.filter(d => rel(d) <= 0.5);
+    return n.length ? n.reduce((m, d) => rel(d) < rel(m) ? d : m) : null; }   // vários miolos: vale o centro mais próximo do toque
   function maisProximo(e, px) { if (est.v === "mort" || !qt) return null; const [x, y] = d3.pointer(e, g.node()); return qt.find(x, y, px / Math.sqrt(kAtual)) || null; }
   function desenharPontos() {
     if (!proj) return;
@@ -144,10 +160,8 @@
     qt = d3.quadtree().x(d => d.x).y(d => d.y).addAll(unidades);
   }
   function raios() {
-    const k = Math.sqrt(kAtual);
-    gVazio.selectAll("circle").attr("r", 1 / kAtual);
-    gPts.selectAll("circle").attr("r", d => rEsc(d.n) / k);
-    gSel.selectAll("circle").attr("r", d => (rEsc(d.n || 10) + 4) / k);
+    gVazio.selectAll("circle").attr("r", d => (d.id === idSel() ? 4 : 1) / kAtual);
+    gPts.selectAll("circle").attr("r", d => rTela(d.n) / kAtual);
   }
   function pintar() {
     const mortV = est.v === "mort";
@@ -158,20 +172,47 @@
     const comV = [], semV = [];
     unidades.forEach(d => { const v = valorCor(est.u, d.id), n = nU(est.u, d.id); if (v == null || !n) semV.push(d); else comV.push(Object.assign({}, d, { v, n })); });
     comV.sort((a, b) => b.n - a.n);       // do maior para o menor: os pequenos ficam por cima
+    comVAtual = comV;
     gVazio.style("display", mortV ? "none" : null).selectAll("circle").data(semV, d => d.id).join("circle")
       .attr("cx", d => d.x).attr("cy", d => d.y).attr("fill", "#D9D9D9").attr("stroke", "none").style("pointer-events", "none");
     gPts.style("display", mortV ? "none" : null).selectAll("circle").data(comV, d => d.id).join("circle")
       .attr("cx", d => d.x).attr("cy", d => d.y).attr("fill", d => cor(d.v)).attr("fill-opacity", 0.85)
       .attr("stroke", "#FFFFFF").attr("stroke-width", 0.6).attr("vector-effect", "non-scaling-stroke").style("pointer-events", "none").order();
-    raios(); anel(); legenda(comV.length);
+    raios(); destaque(); legenda(comV.length);
   }
-  function anel() {
-    const nivelU = est.u === "mun" ? "MUN" : "RS";
-    const d = est.sel.nivel === nivelU ? unidades.find(x => x.id === est.sel.id) : null;
-    gSel.selectAll("circle").data(d ? [Object.assign({}, d, { n: nU(est.u, d.id) })] : [], x => x.id).join("circle")
-      .attr("cx", x => x.x).attr("cy", x => x.y).attr("fill", "none").attr("stroke", "#111").attr("stroke-width", 2.5).attr("vector-effect", "non-scaling-stroke").style("pointer-events", "none");
+  // seleção: destaque no próprio ponto (contorno #111 de 2 px, à frente); os demais ficam mais claros (D53)
+  function idSel() { const nivelU = est.u === "mun" ? "MUN" : "RS"; return est.sel.nivel === nivelU ? est.sel.id : null; }
+  function destaque() {
+    const id = idSel();
+    gPts.selectAll("circle").attr("fill-opacity", d => id == null || d.id === id ? 0.85 : 0.35)
+      .attr("stroke", d => d.id === id ? "#111" : "#FFFFFF").attr("stroke-width", d => d.id === id ? 2 : 0.6);
+    gVazio.selectAll("circle").attr("fill", d => d.id === id ? "#fff" : "#D9D9D9").attr("stroke", d => d.id === id ? "#111" : "none").attr("stroke-width", d => d.id === id ? 2 : 0);
+    if (id != null) { gPts.selectAll("circle").filter(d => d.id === id).raise(); gVazio.selectAll("circle").filter(d => d.id === id).raise(); }
     raios();
   }
+  // mini-lista para escolher entre pontos sobrepostos
+  const esc = document.createElement("div"); esc.className = "escolha"; esc.id = "escolha"; esc.setAttribute("role", "dialog"); esc.setAttribute("aria-label", "Escolha o município");
+  wrap.appendChild(esc);
+  function fecharEscolha() { esc.classList.remove("aberta"); }
+  function abrirEscolha(e, sob) {
+    const itens = sob.slice().sort((a, b) => b.n - a.n).slice(0, 8);
+    const per = perEf(), lin = id => est.u === "mun" ? linhaMun(id, per) : linhaGeo("RS", id, per);
+    esc.innerHTML = `<div class="esc-topo"><b>${sob.length} ${est.u === "mun" ? "municípios" : "regiões"} aqui</b><button class="fechar" aria-label="Fechar">×</button></div>
+      <ul>${itens.map(d => { const r = lin(d.id); return `<li><button data-id="${d.id}"><span class="esc-nome">${d.nome}</span><span class="esc-num">${S.f0(r ? r.n : null)} mulheres · ${r && r.pct != null ? S.f1(r.pct) + "%" : "—"} &gt; 60 dias</span></button></li>`; }).join("")}</ul>
+      ${sob.length > 8 ? `<div class="esc-mais">+ ${sob.length - 8}: aproxime o mapa para separar</div>` : ""}`;
+    if (mqCel.matches) { if (esc.parentElement !== document.body) document.body.appendChild(esc); esc.style.left = esc.style.top = ""; }
+    else { if (esc.parentElement !== wrap) wrap.appendChild(esc); const r = wrap.getBoundingClientRect();
+      let x = e.clientX - r.left + 12, y = e.clientY - r.top + 12; if (x + 300 > r.width) x = Math.max(8, e.clientX - r.left - 312); if (y + 330 > r.height) y = Math.max(8, r.height - 340);
+      esc.style.left = x + "px"; esc.style.top = y + "px"; }
+    esc.classList.add("aberta");
+    esc.querySelector(".fechar").addEventListener("click", ev => { ev.stopPropagation(); fecharEscolha(); });
+    esc.querySelectorAll("button[data-id]").forEach(b => b.addEventListener("click", ev => { ev.stopPropagation(); fecharEscolha();
+      selecionar({ nivel: est.u === "mun" ? "MUN" : "RS", id: b.dataset.id }, false); }));
+  }
+  document.addEventListener("click", ev => { if (esc.classList.contains("aberta") && !esc.contains(ev.target) && !svg.node().contains(ev.target)) fecharEscolha(); });
+  // gancho de teste: centraliza num município com zoom k
+  window.painelZoom = (cod, k) => { const d = unidades.find(x => x.id === cod); if (!d) return false;
+    svg.call(zoom.transform, d3.zoomIdentity.translate(W / 2 - k * d.x, H / 2 - k * d.y).scale(k)); return true; };
   function mostrarDica(e, h) { const r = wrap.getBoundingClientRect(); dica.innerHTML = h; dica.style.display = "block";
     let x = e.clientX - r.left + 14, y = e.clientY - r.top + 14; if (x + 240 > r.width) x = e.clientX - r.left - 250; if (y + 80 > r.height) y = e.clientY - r.top - 80;
     dica.style.left = x + "px"; dica.style.top = y + "px"; }
@@ -304,6 +345,17 @@
     }
     if (s.nivel === "MUN" || s.nivel === "RS") abrirFicha(s);
     atualizar();
+    if (!comZoom && (s.nivel === "MUN" || s.nivel === "RS")) mostrarAcimaDaFicha(s.id);
+  }
+  // celular: a ficha sobe de baixo e cobriria o ponto; desloca o mapa para o ponto ficar acima dela
+  function mostrarAcimaDaFicha(id) {
+    if (!mqCel.matches || !ficha.classList.contains("aberta")) return;
+    const d = unidades.find(x => x.id === id); if (!d) return;
+    const t = d3.zoomTransform(svg.node()), m = wrap.getBoundingClientRect(), topo = ficha.getBoundingClientRect().top;
+    const yTela = m.top + t.applyY(d.y), xTela = m.left + t.applyX(d.x);
+    const alvoY = (Math.max(m.top, 0) + Math.min(topo, m.bottom)) / 2, alvoX = m.left + m.width / 2;
+    if (yTela < topo - 24 && yTela > Math.max(m.top, 0) + 24) return;
+    svg.transition().duration(350).call(zoom.translateBy, (alvoX - xTela) / t.k, (alvoY - yTela) / t.k);
   }
   function hash() {
     const p = new URLSearchParams(); p.set("v", est.v); p.set("p", est.p); if (est.u === "rs") p.set("u", "rs");
