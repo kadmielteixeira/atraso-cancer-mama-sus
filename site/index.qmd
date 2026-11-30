@@ -7,8 +7,8 @@ body-classes: painel
 ```{=html}
 <div class="p-topo">
   <div>
-    <h1>Quem começa o tratamento depois de 60 dias?</h1>
-    <p class="sub">Câncer de mama · SUS · 2009–2025</p>
+    <h1>Em quais municípios o tratamento começa depois de 60 dias?</h1>
+    <p class="sub"><span class="sub-longa">% de mulheres com câncer de mama que iniciaram o 1º tratamento após o prazo, pelo município onde moram · </span><span class="sub-curta">% de mulheres que começaram após o prazo · câncer de mama · </span>SUS · 2009–2025</p>
   </div>
   <div style="flex:1 1 520px">
     <div class="onde" id="pl-onde">Brasil</div>

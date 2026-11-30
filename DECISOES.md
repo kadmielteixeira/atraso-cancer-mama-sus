@@ -502,3 +502,10 @@ Formato: data · decisão · motivo · impacto · status (tomada / **aguardando 
   - no zoom 4×, o toque no centro da capital seleciona São Paulo direto;
   - vizinhos mais próximos selecionados com 1 toque: São Paulo 5 de 6 (computador) e 6 de 6 (celular); Salvador 6 de 6 nos dois;
   - auditoria aprovada.
+
+## 2026-11-30 · D54 · Frase-síntese: "defeito da análise"
+
+- **Pedido do autor:** na frase-síntese, "Isso não é defeito da tese" passa a "Isso não é defeito da análise".
+- **Onde mudou:** site (página "Análises"), slide 41 da nova apresentação, discussão da tese (`tese/04-discussao.qmd`), roteiro e deck antigo (`apresentacao/ROTEIRO.md`, `apresentacao/apresentacao.qmd`/`.html`).
+- **Gerados de novo e conferidos:** site, slides (HTML e PDF, 45 páginas) e tese (HTML, DOCX e PDF).
+- **Mantido sem mudar:** `apresentacao/nova/apresentacao_original_zip.qmd`, cópia de referência do arquivo recebido.

@@ -259,3 +259,6 @@ a.cartao-a .card.lar .num { color: $orange; }
 @media (max-width: 768px) {
   body > .escolha { position: fixed; left: 0; right: 0; bottom: 0; top: auto; width: 100%; max-width: none; max-height: 60dvh; overflow-y: auto; border-radius: 14px 14px 0 0; border-width: 2px 0 0 0; z-index: 1550; }
 }
+
+.sub-curta { display: none; }
+@media (max-width: 768px) { .sub-longa { display: none; } .sub-curta { display: inline; } }
